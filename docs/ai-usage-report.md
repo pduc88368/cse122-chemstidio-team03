@@ -27,3 +27,7 @@ Theo yêu cầu làm và đồng bộ TASK-08, OpenAI Codex hỗ trợ viết kh
 ### TASK-03 · Bổ sung thư viện
 
 OpenAI Codex hỗ trợ bổ sung màu H, O, C, N, tài liệu và bản thiết kế Figma theo yêu cầu hoàn thiện TASK-03. Đã đối chiếu bảng màu với CSS, xem ảnh xuất từ Figma và mở lại tệp dự phòng bằng OpenPencil để kiểm tra 52 lớp chữ. Chưa thử nhập tệp dự phòng vào Figma. Thành viên phụ trách tự ghi nhận phần chỉnh sửa và kinh nghiệm sau khi kiểm tra.
+
+### TASK-19 · Soạn bài giảng
+
+Codex hỗ trợ triển khai S09 theo Trello và tài liệu luồng người dùng, kết nối API và mô hình 3D. Đã kiểm tra bằng Chrome với json-server trong bộ nhớ, sửa lỗi tràn mô hình ở 320 px, thử mất kết nối khi lưu và kiểm tra trạng thái đóng bài. SV2 cần tự rà soát và ghi hình OBS.

@@ -1,0 +1,59 @@
+.le { --line: var(--color-border); --ink: var(--color-text); color: var(--ink); line-height: 1.5; }
+.le [hidden] { display: none !important; }
+.le h1, .le h2, .le p { margin: 0; }
+.le h1 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.035em; }
+.le h2 { font-size: 19px; }
+.le-row, .le-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+.le button, .le input, .le textarea, .le select {
+  border: 1px solid var(--line); border-radius: 9px; background: var(--color-surface);
+  color: inherit; font: inherit; padding: 10px 12px; min-height: 44px; max-width: 100%;
+}
+.le button { cursor: pointer; font-weight: 600; font-size: 14px; }
+.le button:hover { border-color: var(--color-primary); }
+.le button.primary { color: white; background: #1d4ed8; border-color: transparent; padding-inline: 18px; }
+.le button.primary:hover { background: #153991; }
+.le button:disabled { opacity: .6; cursor: wait; }
+.le :focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+.le input, .le textarea, .le select { display: block; width: 100%; }
+.le textarea { resize: vertical; min-height: 130px; }
+.le #workspace { display: grid; gap: 20px; grid-template-columns: minmax(235px, 28%) minmax(0,1fr); align-items: start; margin: 20px 0; }
+.le aside, .le form, .le dialog, .le #failure, .le #loading {
+  border: 1px solid var(--line); background: var(--color-surface); color: inherit;
+  border-radius: 16px; padding: clamp(14px, 2vw, 26px); min-width: 0;
+}
+.le #failure, .le #loading { margin-top: 18px; }
+.le #failure button, .le aside > * + * { margin-top: 12px; }
+.le aside { padding: 16px; }
+.le #lessons { display: grid; gap: 6px; overflow: auto; max-height: 62vh; padding: 5px; }
+.le #lessons button { text-align: left; border-color: transparent; overflow-wrap: anywhere; }
+.le #lessons button:is(:hover,[aria-current]) { background: #eff6ff; color: #173f96; border-color: #93b9ff; }
+.le [data-state], .le #count { display: table; padding: 3px 9px; color: #475569; background: #f1f5f9; font-size: 12px; border-radius: 20px; font-weight: bold; }
+.le #lessons span { margin-top: 6px; }
+.le [data-state="published"] { color: #076144; background: #d7f8ea; }
+.le [data-state="draft"] { color: #88450d; background: #fff2cc; }
+.le fieldset { min-width: 0; border: none; padding: 0; margin: 0; }
+.le label { display: block; font-size: 14px; font-weight: bold; margin: 15px 0 6px; }
+.le-actions { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 18px; justify-content: flex-end; }
+.le #archive { margin-right: auto; }
+.le #archive, .le #error { color: var(--color-danger); }
+.le #viewer:not(:empty), .le p:not(:empty) { margin-top: 14px; }
+.le [aria-invalid="true"] { border-color: var(--color-danger); }
+.le dialog { width: min(720px, 94vw); max-height: 90dvh; margin: auto; overflow-wrap: anywhere; }
+.le dialog::backdrop { background: #08183399; }
+.le #heading { font-size: 26px; }
+.le #bodyText { white-space: pre-wrap; line-height: 1.75; margin-bottom: 18px; }
+@media (max-width: 850px) {
+  .le #workspace { grid-template-columns: minmax(0,1fr); }
+  .le #lessons { max-height: 165px; }
+  .le-actions button { flex: 1 1 auto; }
+}
+
+.le .mol-viewer { grid-template-columns: minmax(0, 1fr); }
+.le .mol-stage { width: 100%; min-height: 0; }
+.le .mol-stage svg { max-width: 100%; }
+.le .le-columns > div { min-width: 0; }
+.le #editor { container-type: inline-size; }
+@container (min-width: 630px) {
+  .le-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .le #content { min-height: 248px; }
+}
