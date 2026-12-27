@@ -66,6 +66,17 @@ Tích hợp TASK-26 bằng cách cung cấp window.ChemSession gồm user (id, r
 
 [Thẻ TASK-12](https://trello.com/c/1yiNMQvf) · [Mockup S02](design/mockups/sv1/task-04.svg)
 
+### Làm đề kiểm tra TASK-17
+
+Chạy `npm run api` và mở [Làm đề](pages/exam-taking.html?demo=student) bằng Live Server trên localhost. Khi chưa có ChemSession, demo cục bộ dùng sinh viên 3 thuộc HH01. Chọn đề chưa nộp. Trong db.json ban đầu, đề 1 đã chấm và đề 5 đang chờ chấm.
+
+- Trang đọc exams, questions và attempts. Chỉ mở đề published hoặc open đúng lớp, trong thời gian cho phép. Đồng hồ dùng hạn sớm hơn giữa thời lượng và hạn đóng đề.
+- Chọn đáp án, chuyển câu và tải lại để thử khôi phục bản nháp trên cùng trình duyệt. Mỗi sinh viên có một bản nháp đang làm. Khi trang đóng, đồng hồ vẫn tính theo thời gian thực và bài hết giờ được gửi lúc mở lại.
+- Xác nhận nộp hoặc để hết giờ. Trang gửi POST attempts với examId, studentId, answers, submittedAt, score null và status submitted. Câu bỏ trống có optionIndex null. Khi giảng viên chấm, tải lại để xem điểm và nhận xét.
+- Nếu mất phản hồi, thử lại để kiểm tra lượt đã nộp trước khi gửi. Web Locks phối hợp các tab cùng nguồn khi trình duyệt hỗ trợ. JSON Server mô phỏng không thể bảo đảm duy nhất giữa nhiều thiết bị. Máy chủ thực tế cần xác thực, kiểm soát thời hạn, loại đáp án đúng khỏi dữ liệu đề và ràng buộc duy nhất theo sinh viên và đề.
+
+[Thẻ TASK-17](https://trello.com/c/VXYOdJSP) · [Mockup S07](design/mockups/sv1/task-04.svg)
+
 ## Quy tắc làm việc với Git
 
 ### Nhánh
@@ -178,3 +189,13 @@ Chạy npm run api, mở [thư viện](pages/molecule-library.html) bằng Live 
 - Thử từ khóa không khớp, tắt API rồi tải lại, bật lại và chọn Thử lại. Liên kết đăng nhập và bài học phụ thuộc TASK-26 và TASK-14.
 
 [Thẻ TASK-13](https://trello.com/c/c18OXbKB) · [Mockup S03](design/mockups/sv1/task-04.svg)
+
+### Cân bằng phương trình TASK-15
+
+Chạy `npm run api` và mở [trang S05](pages/equation-balancer.html?demo=student) bằng Live Server trên localhost. Khi chưa tích hợp ChemSession, tham số demo=student chỉ dùng trên máy cục bộ với sinh viên mẫu 3. JSON Server giả lập không kiểm soát quyền ở máy chủ.
+
+- Chọn Fe + O₂ → Fe₂O₃ rồi bấm Cân bằng. Kiểm tra tỉ lệ 4 : 3 : 2 và số nguyên tử mỗi vế (4 Fe, 6 O). Thử sao chép và dùng lại từ lịch sử.
+- Nhập tối đa 8 chất trung hòa mỗi vế, không kèm hệ số. Hỗ trợ ngoặc tròn, ngoặc vuông và chỉ số Unicode. Chưa hỗ trợ ion, hiđrat hoặc hệ có nhiều tỉ lệ độc lập. Công cụ kiểm tra bảo toàn nguyên tử, không dự đoán phản ứng có xảy ra hay không.
+- Thử Xx, ngoặc sai hoặc thiếu nguyên tố ở một vế. Tắt API để kiểm tra lỗi lưu, bật lại rồi thử lại. GET và POST balancerHistory dùng studentId, left, right, result, createdAt. Trang hiển thị 5 kết quả mới nhất của sinh viên.
+
+[Thẻ TASK-15](https://trello.com/c/w3YypBSL) · [Mockup S05](design/mockups/sv1/task-04.svg)

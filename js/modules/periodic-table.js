@@ -34,6 +34,17 @@
     return 'd';
   };
 
+  // Hóa trị trong các ví dụ phổ thông, không phải danh sách số oxi hóa.
+  const VALENCES = {
+    H:'I', He:'0', Li:'I', Be:'II', B:'III', C:'II, IV', N:'III, V', O:'II', F:'I', Ne:'0',
+    Na:'I', Mg:'II', Al:'III', Si:'IV', P:'III, V', S:'II, IV, VI', Cl:'I, III, V, VII', Ar:'0',
+    K:'I', Ca:'II', Sc:'III', Ti:'III, IV', V:'III, IV, V', Cr:'II, III, VI', Mn:'II, IV, VII',
+    Fe:'II, III', Co:'II, III', Ni:'II, III', Cu:'I, II', Zn:'II', Ga:'III', Ge:'II, IV',
+    As:'III, V', Se:'II, IV, VI', Br:'I, III, V, VII', Rb:'I', Sr:'II', Y:'III', Zr:'IV',
+    Ag:'I', Cd:'II', In:'III', Sn:'II, IV', Sb:'III, V', Te:'II, IV, VI', I:'I, III, V, VII',
+    Cs:'I', Ba:'II', La:'III', Pt:'II, IV', Au:'I, III', Hg:'I, II', Pb:'II, IV', Bi:'III, V', Ra:'II'
+  };
+
   let BASE = null; // danh sách chuẩn, dựng một lần từ window.CHEM_ELEMENT_ROWS
   function baseElements() {
     if (BASE) return BASE;
@@ -42,6 +53,7 @@
     BASE = rows.map(([number, symbol, name, nameVi, atomicMass, estimated, category, period, group, x, y, config]) => {
       const el = { number, symbol, name, nameVi, atomicMass, massIsEstimated: !!estimated, category, period, group: group || null, x, y, electronConfiguration: config };
       el.block = BLOCK_OF(el);
+      el.valency = VALENCES[symbol] ?? null;
       return el;
     });
     return BASE;
@@ -81,6 +93,25 @@
   /** Tìm nguyên tố theo ký hiệu ("Fe"), số hiệu (26) hoặc tên ("sắt", "iron"). */
   const get = (query, apiElements) => findIn(apiElements ? mergeElements(apiElements) : baseElements(), query);
 
+  // Quy tắc định tính cho các chất đơn giản. Không suy ra cấu trúc chỉ từ hai ký hiệu.
+  function predictBond(first, second) {
+    const a = get(first), b = get(second);
+    if (!a || !b) throw new Error('Hãy chọn hai nguyên tố hợp lệ.');
+    const pair = [a, b];
+    const metal = e => e.category.endsWith('-metal');
+    const nonmetal = e => ['nonmetal', 'halogen'].includes(e.category);
+    if (pair.some(e => e.category === 'noble-gas')) return 'Khí hiếm thường ít phản ứng. Cần biết chất cụ thể.';
+    if (pair.every(nonmetal)) return a.number === b.number
+      ? 'Cộng hóa trị không phân cực khi hai nguyên tử giống nhau dùng chung electron.'
+      : 'Thường là cộng hóa trị. Hai phi kim có xu hướng dùng chung electron.';
+    if (pair.every(metal)) return 'Thường là liên kết kim loại trong mạng tinh thể kim loại.';
+    if (pair.some(e => ['Li','Na','K','Rb','Cs','Mg','Ca','Sr','Ba'].includes(e.symbol)) &&
+        pair.some(e => ['F','Cl','Br','I','O','S'].includes(e.symbol))) {
+      return 'Thường là liên kết ion trong muối hoặc oxit đơn giản do lực hút giữa các ion trái dấu.';
+    }
+    return 'Chưa đủ dữ liệu để dự đoán. Cần biết công thức và cấu trúc của chất.';
+  }
+
   /** Tìm gần đúng cho ô tìm kiếm: ký hiệu, số hiệu, tên Việt/Anh (không dấu). */
   function search(query, list = baseElements()) {
     const q = normalizeText(query);
@@ -103,13 +134,18 @@
    */
   function parseFormula(formula) {
     let text = String(formula ?? '').replace(/[₀-₉]/g, ch => SUBSCRIPT[ch]).replace(/\s+/g, '');
-    text = text.replace(/\^?\d*[+-]$/, ''); // bỏ điện tích ở cuối: SO4^2-, NH4+
+    // Giữ chỉ số trong NH4+, dùng ^ cho điện tích đa nguyên tử như SO4^2-.
+    text = text.replace(/\^\d*[+-]$/, '')
+      .replace(/^([A-Z][a-z]?|\[.+\])\d+[+-]$/, '$1')
+      .replace(/[+-]$/, '');
     if (!text) throw new Error('Chưa nhập công thức.');
     const parts = text.split(/[·.*]/); // hiđrat: CuSO4·5H2O
     const counts = {};
     const order = [];
     const known = new Set(baseElements().map(e => e.symbol));
     parts.forEach(part => {
+      if (!part || /(^|\D)0/.test(part)) throw new Error('Kiểm tra chỉ số và dấu phân cách trong công thức.');
+      const brackets = [];
       const lead = part.match(/^(\d+)(?=[A-Z([])/);
       const factor = lead ? Number(lead[1]) : 1;
       const body = lead ? part.slice(lead[1].length) : part;
@@ -122,10 +158,12 @@
           const top = stack[stack.length - 1];
           top[m[1]] = (top[m[1]] || 0) + Number(m[2] || 1);
           if (!order.includes(m[1])) order.push(m[1]);
-        } else if (m[3]) stack.push({});
+        } else if (m[3]) { brackets.push(m[3]); stack.push({}); }
         else if (m[4]) {
           if (stack.length < 2) throw new Error('Thừa dấu đóng ngoặc.');
+          if (brackets.pop() !== (m[4] === ')' ? '(' : '[')) throw new Error('Dấu ngoặc không khớp.');
           const group = stack.pop();
+          if (!Object.keys(group).length) throw new Error('Nhóm nguyên tố trống.');
           const top = stack[stack.length - 1];
           Object.entries(group).forEach(([el, n]) => { top[el] = (top[el] || 0) + n * Number(m[5] || 1); });
         } else throw new Error('Ký tự "' + m[6] + '" không hợp lệ trong công thức.');
@@ -287,12 +325,29 @@
         ['Chu kỳ', el.period],
         ['Nhóm (cột)', el.group || '3 (họ ' + (el.category === 'actinide' ? 'Actini' : 'Lantan') + ')'],
         ['Khối', el.block],
+        ['Hóa trị thường gặp', escapeHTML(el.valency ?? 'Chưa có dữ liệu')],
         ['Cấu hình electron', configHTML(el.electronConfiguration)]
       ];
       detail.innerHTML =
         '<div class="ptb-detail-head ptb-c-' + el.category + '"><span>' + el.number + '</span><strong>' + escapeHTML(el.symbol) + '</strong></div>' +
         '<h3 class="ptb-detail-title">' + escapeHTML(el.nameVi) + ' <small>' + escapeHTML(el.name) + '</small></h3>' +
         '<dl class="ptb-detail-list">' + rows.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl>';
+      const label = document.createElement('label');
+      label.className = 'ptb-pair';
+      label.textContent = 'Dự đoán liên kết của ' + el.symbol + ' với';
+      const partner = document.createElement('select');
+      partner.add(new Option('Chọn nguyên tố thứ hai', ''));
+      for (const item of list) partner.add(new Option(item.symbol + ' · ' + item.nameVi, item.symbol));
+      const result = document.createElement('output');
+      result.setAttribute('aria-live', 'polite');
+      partner.value = state.partner || '';
+      partner.onchange = () => {
+        state.partner = partner.value;
+        result.textContent = partner.value ? predictBond(el.symbol, partner.value) : '';
+      };
+      partner.onchange();
+      label.append(partner);
+      detail.append(label, result);
     }
 
     function select(query, { focus = false, silent = false } = {}) {
@@ -411,6 +466,7 @@
     all: apiElements => mergeElements(apiElements),
     parseFormula,
     molarMass,
+    predictBond,
     CATEGORIES
   };
 })();
