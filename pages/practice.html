@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Luyện tập | ChemStudio</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/practice.css" />
+    <script defer src="../js/main.js"></script>
+    <script defer src="../js/api.js"></script>
+    <script defer src="../assets/data/elements.js"></script>
+    <script defer src="../js/modules/periodic-table.js"></script>
+    <script defer src="../js/modules/practice.js"></script>
+  </head>
+  <body>
+    <main id="practice">
+      <div class="row">
+        <h1>Luyện tập hóa học</h1>
+        <button id="theme">Chế độ tối</button>
+      </div>
+      <p id="demo" hidden>Bản thử nghiệm · Sinh viên 03</p>
+      <p id="gate">
+        Hãy đăng nhập bằng tài khoản sinh viên đang hoạt động để luyện tập.
+      </p>
+      <div id="tool" hidden>
+        <div id="filters">
+          <label>Chương<select id="chapter"></select></label>
+          <label>Bài tập<select id="assignment"></select></label>
+        </div>
+        <div class="row">
+          <p id="state" role="status"></p>
+          <button id="retry" hidden>Thử lại</button>
+        </div>
+        <div class="grid">
+          <section aria-label="Làm bài">
+            <form id="quiz" novalidate>
+              <div class="row">
+                <span id="count"></span><span id="score"></span>
+              </div>
+              <progress id="bar" aria-label="Tiến độ làm bài"></progress>
+              <fieldset id="fields">
+                <legend id="prompt" tabindex="-1"></legend>
+                <div id="choices"></div>
+              </fieldset>
+              <p id="warning" role="alert"></p>
+              <div id="feedback" role="status" hidden>
+                <h2 id="verdict"></h2>
+                <p id="solution"></p>
+              </div>
+              <div class="row">
+                <button id="check" class="primary">Kiểm tra đáp án</button>
+                <button type="button" id="next" class="primary" hidden>
+                  Câu tiếp theo →
+                </button>
+                <button type="button" id="again" hidden>Làm lại</button>
+              </div>
+            </form>
+            <p id="saved" role="status"></p>
+            <button id="resend" hidden>Thử lưu lại</button>
+          </section>
+          <aside>
+            <h2>Máy tính hóa học</h2>
+            <p>Tính số mol và nồng độ mol từ khối lượng chất tan.</p>
+            <form id="calc" novalidate>
+              <label
+                >Công thức hóa học<input
+                  id="formula"
+                  required
+                  maxlength="80"
+                  placeholder="NaCl"
+                  spellcheck="false"
+              /></label>
+              <label
+                >Khối lượng (g)<input
+                  required
+                  id="mass"
+                  inputmode="decimal"
+                  placeholder="5,844"
+              /></label>
+              <label
+                >Thể tích dung dịch (mL)<input
+                  id="volume"
+                  inputmode="decimal"
+                  placeholder="Tùy chọn"
+              /></label>
+              <div class="row">
+                <button class="primary">Tính kết quả</button
+                ><button type="reset">Xóa</button>
+              </div>
+              <output id="result" aria-live="polite"></output>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
