@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Học bài tương tác · ChemStudio</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/molecule.css" />
+    <link rel="stylesheet" href="../css/periodic-table.css" />
+    <link rel="stylesheet" href="../css/lesson-view.css" />
+    <script defer src="../js/main.js"></script>
+    <script defer src="../js/api.js"></script>
+    <script defer src="../assets/data/elements.js"></script>
+    <script defer src="../js/modules/molecule.js"></script>
+    <script defer src="../js/modules/periodic-table.js"></script>
+    <script defer src="../js/modules/lesson-view.js"></script>
+  </head>
+  <body>
+    <main id="study">
+      <header class="line">
+        <a id="catalog" href="courses.html">← Danh sách khóa học</a>
+        <span id="demo" hidden>Sinh viên mẫu · #3</span>
+        <button class="control" id="theme">Chế độ tối</button>
+      </header>
+      <p id="status" role="status">Đang tải bài giảng…</p>
+      <button class="control" id="retry" hidden>Thử lại</button>
+      <a id="login" href="login.html" hidden>Đăng nhập</a>
+      <div id="workspace" hidden>
+        <aside>
+          <label for="course">Khóa học của tôi</label>
+          <select id="course"></select>
+          <p id="count"></p>
+          <progress
+            id="progress"
+            aria-label="Tiến độ khóa học"
+            max="1"
+            value="0"
+          ></progress>
+          <nav id="outline" aria-label="Mục lục chương"></nav>
+        </aside>
+        <article id="lesson" hidden>
+          <span id="chapter"></span>
+          <h1 tabindex="-1" id="title"></h1>
+          <p id="content"></p>
+          <div
+            class="line"
+            id="tools"
+            role="group"
+            aria-label="Học liệu tương tác"
+          >
+            <button class="control" data-panel="model" aria-pressed="true">
+              Phân tử 3D
+            </button>
+            <button class="control" data-panel="periodic" aria-pressed="false">
+              Bảng tuần hoàn
+            </button>
+            <button class="control" data-panel="lab" aria-pressed="false">
+              Thí nghiệm ảo
+            </button>
+          </div>
+          <section id="model" aria-label="Mô hình phân tử">
+            <h2 id="modelName"></h2>
+            <div id="viewer"></div>
+          </section>
+          <section id="periodic" aria-label="Bảng tuần hoàn" hidden>
+            <p id="highlight"></p>
+            <div id="table"></div>
+          </section>
+          <section id="lab" aria-label="Thí nghiệm ảo" hidden>
+            <label for="example">Chọn mô phỏng</label>
+            <select id="example">
+              <option>Trung hòa acid và base</option>
+              <option>Tạo khí carbon dioxide</option>
+            </select>
+            <div id="scene" aria-live="polite">
+              <strong id="step"></strong>
+              <svg viewBox="0 0 360 178" aria-hidden="true">
+                <path
+                  d="M66 67H294V137Q294 153 278 153H82Q66 153 66 137Z"
+                  fill="#b8defb"
+                  opacity=".7"
+                />
+                <path
+                  d="M55 30H66V137Q66 153 82 153H278Q294 153 294 137V30H305"
+                  stroke="#6687ad"
+                  stroke-width="3"
+                  fill="none"
+                />
+                <g id="particles"></g>
+              </svg>
+              <b id="equation"></b>
+              <p id="explain"></p>
+            </div>
+            <div class="line">
+              <button class="control" id="prev">Bước trước</button
+              ><button class="control primary" id="next">Bước tiếp</button>
+            </div>
+            <p class="note">
+              Mô phỏng định tính trên màn hình. Các hạt minh họa sự biến đổi,
+              không biểu diễn nồng độ thực.
+            </p>
+          </section>
+          <footer>
+            <div class="line">
+              <button id="done" class="control primary">Đánh dấu đã học</button
+              ><button class="control" id="forward">Bài tiếp theo →</button>
+            </div>
+            <p id="saved" role="status"></p>
+            <nav id="more" aria-label="Sau bài học" hidden>
+              <a href="equation-balancer.html">Cân bằng phương trình</a
+              ><a href="practice.html">Làm bài tập</a
+              ><a href="my-progress.html">Xem tiến độ</a>
+            </nav>
+          </footer>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>
