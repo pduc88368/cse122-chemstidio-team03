@@ -178,3 +178,13 @@ Chạy npm run api, mở [thư viện](pages/molecule-library.html) bằng Live 
 - Thử từ khóa không khớp, tắt API rồi tải lại, bật lại và chọn Thử lại. Liên kết đăng nhập và bài học phụ thuộc TASK-26 và TASK-14.
 
 [Thẻ TASK-13](https://trello.com/c/c18OXbKB) · [Mockup S03](design/mockups/sv1/task-04.svg)
+
+### Cân bằng phương trình TASK-15
+
+Chạy `npm run api` và mở [trang S05](pages/equation-balancer.html?demo=student) bằng Live Server trên localhost. Khi chưa tích hợp ChemSession, tham số demo=student chỉ dùng trên máy cục bộ với sinh viên mẫu 3. JSON Server giả lập không kiểm soát quyền ở máy chủ.
+
+- Chọn Fe + O₂ → Fe₂O₃ rồi bấm Cân bằng. Kiểm tra tỉ lệ 4 : 3 : 2 và số nguyên tử mỗi vế (4 Fe, 6 O). Thử sao chép và dùng lại từ lịch sử.
+- Nhập tối đa 8 chất trung hòa mỗi vế, không kèm hệ số. Hỗ trợ ngoặc tròn, ngoặc vuông và chỉ số Unicode. Chưa hỗ trợ ion, hiđrat hoặc hệ có nhiều tỉ lệ độc lập. Công cụ kiểm tra bảo toàn nguyên tử, không dự đoán phản ứng có xảy ra hay không.
+- Thử Xx, ngoặc sai hoặc thiếu nguyên tố ở một vế. Tắt API để kiểm tra lỗi lưu, bật lại rồi thử lại. GET và POST balancerHistory dùng studentId, left, right, result, createdAt. Trang hiển thị 5 kết quả mới nhất của sinh viên.
+
+[Thẻ TASK-15](https://trello.com/c/w3YypBSL) · [Mockup S05](design/mockups/sv1/task-04.svg)
