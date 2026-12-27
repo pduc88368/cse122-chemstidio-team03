@@ -1,1 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S16 – Đăng nhập · ChemStudio (TASK-06)</title>
+  <link rel="stylesheet" href="mockups.css">
+</head>
+<body data-view="mockup" data-viewport="desktop">
+  <div class="mockup-toolbar" role="region" aria-label="Thanh điều khiển bản thiết kế">
+    <div class="mockup-toolbar__title">
+      <span class="mockup-toolbar__tag">S16</span>
+      <span>Đăng nhập</span>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Chế độ:</span>
+      <button class="tb-btn" type="button" data-set-view="mockup" aria-pressed="true">Mockup</button>
+      <button class="tb-btn" type="button" data-set-view="wireframe" aria-pressed="false">Wireframe</button>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Khung:</span>
+      <button class="tb-btn" type="button" data-set-viewport="desktop" aria-pressed="true">Desktop</button>
+      <button class="tb-btn" type="button" data-set-viewport="mobile" aria-pressed="false">Mobile 375px</button>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Trạng thái:</span>
+      <button class="tb-btn is-active" type="button" data-set-state="default">Mặc định</button>
+      <button class="tb-btn" type="button" data-set-state="error">Sai thông tin</button>
+      <button class="tb-btn" type="button" data-set-state="pending">Chờ duyệt</button>
+      <button class="tb-btn" type="button" data-set-state="disabled">Bị khóa</button>
+    </div>
+    <button class="tb-btn" type="button" data-action="toggle-theme" data-label-light="🌙 Tối" data-label-dark="☀️ Sáng">🌙 Tối</button>
+  </div>
 
+  <div class="mockup-stage">
+    <div class="auth-shell">
+      <header class="app-header">
+        <a class="brand" href="admin-dashboard.html">
+          <span class="brand__icon" aria-hidden="true">⚗</span>
+          <span>ChemStudio <span class="header-brand-sub">Học Hóa trực quan</span></span>
+        </a>
+        <div class="header-actions">
+          <a class="btn btn--secondary btn--sm" href="register.html">Đăng ký</a>
+        </div>
+      </header>
+
+      <main class="auth-main">
+        <section class="auth-card" aria-labelledby="login-heading">
+          <div class="auth-card__head">
+            <span class="brand__icon" style="width: 48px; height: 48px; font-size: 22px;" aria-hidden="true">⚗</span>
+            <h1 id="login-heading">Đăng nhập ChemStudio</h1>
+            <p class="text-muted">Nhập email và mật khẩu để truy cập theo vai trò của bạn.</p>
+          </div>
+
+          <div data-state-panel="error">
+            <div class="error-message" role="alert">
+              <span><strong>Email hoặc mật khẩu không đúng.</strong> Vui lòng kiểm tra lại và thử lại.</span>
+            </div>
+          </div>
+
+          <div data-state-panel="pending">
+            <div class="alert alert-warning" role="status">
+              <span><strong>Tài khoản đang chờ Admin duyệt.</strong> Bạn sẽ nhận được thông báo khi tài khoản được kích hoạt.</span>
+            </div>
+          </div>
+
+          <div data-state-panel="disabled">
+            <div class="error-message" role="alert">
+              <span><strong>Tài khoản đã bị vô hiệu hóa.</strong> Vui lòng liên hệ quản trị viên để được hỗ trợ.</span>
+            </div>
+          </div>
+
+          <form class="form-stack" data-demo-form data-submit-message="Đăng nhập mô phỏng thành công — đang chuyển tới S15.">
+            <div class="form-group">
+              <label class="form-label" for="login-email">Email</label>
+              <input class="form-control" id="login-email" type="email" placeholder="ten@example.test" value="demo1@example.test" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="login-password">Mật khẩu</label>
+              <input class="form-control" id="login-password" type="password" placeholder="Nhập mật khẩu" value="Demo123!" required>
+            </div>
+            <div class="form-row-inline">
+              <label class="checkbox-row">
+                <input type="checkbox" checked>
+                <span>Ghi nhớ đăng nhập</span>
+              </label>
+              <a href="forgot-password.html">Quên mật khẩu?</a>
+            </div>
+            <button class="btn btn--block" type="submit">Đăng nhập</button>
+          </form>
+
+          <p class="text-muted" style="margin-top: var(--space-3); text-align: center;">
+            Xem nhanh giao diện sau đăng nhập:
+            <a href="admin-dashboard.html">Admin (S15)</a> ·
+            <a href="profile.html">Hồ sơ (S20)</a>
+          </p>
+
+          <div class="auth-links">
+            <span>Chưa có tài khoản?</span>
+            <a href="register.html"><strong>Tạo tài khoản mới (S17)</strong></a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>ChemStudio · BTL-05 CSE122 Nhóm 03</span>
+        <span>S16 · Mockup xác thực (TASK-06)</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="mockups.js"></script>
+</body>
+</html>

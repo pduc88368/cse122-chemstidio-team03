@@ -1,1 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S22 – Thông báo · ChemStudio (TASK-06)</title>
+  <link rel="stylesheet" href="mockups.css">
+</head>
+<body data-view="mockup" data-viewport="desktop">
+  <div class="mockup-toolbar" role="region" aria-label="Thanh điều khiển bản thiết kế">
+    <div class="mockup-toolbar__title">
+      <span class="mockup-toolbar__tag">S22</span>
+      <span>Thông báo</span>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Chế độ:</span>
+      <button class="tb-btn" type="button" data-set-view="mockup" aria-pressed="true">Mockup</button>
+      <button class="tb-btn" type="button" data-set-view="wireframe" aria-pressed="false">Wireframe</button>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Khung:</span>
+      <button class="tb-btn" type="button" data-set-viewport="desktop" aria-pressed="true">Desktop</button>
+      <button class="tb-btn" type="button" data-set-viewport="mobile" aria-pressed="false">Mobile 375px</button>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Trạng thái:</span>
+      <button class="tb-btn is-active" type="button" data-set-state="default">Mặc định</button>
+      <button class="tb-btn" type="button" data-set-state="loading">Đang tải</button>
+      <button class="tb-btn" type="button" data-set-state="empty">Rỗng</button>
+      <button class="tb-btn" type="button" data-set-state="error">Lỗi</button>
+    </div>
+    <button class="tb-btn" type="button" data-action="toggle-theme" data-label-light="🌙 Tối" data-label-dark="☀️ Sáng">🌙 Tối</button>
+  </div>
 
+  <div class="mockup-stage">
+    <div class="app-shell">
+      <header class="app-header">
+        <button class="menu-toggle" type="button" data-action="open-drawer" aria-label="Mở menu">☰</button>
+        <a class="brand" href="admin-dashboard.html">
+          <span class="brand__icon" aria-hidden="true">⚗</span>
+          <span>ChemStudio <span class="header-brand-sub">Trang dùng chung · SV3</span></span>
+        </a>
+        <div class="header-actions">
+          <a class="icon-btn" href="notifications.html" aria-label="Thông báo">🔔<span class="notif-dot" aria-hidden="true"></span></a>
+          <a class="icon-btn" href="profile.html">
+            <span class="avatar" aria-hidden="true">AN</span>
+            <span class="header-user-name">Nguyễn Đức An</span>
+          </a>
+        </div>
+      </header>
+
+      <aside class="app-sidebar" aria-label="Điều hướng chính">
+        <div>
+          <p class="nav-section__title">Quản trị viên</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="admin-dashboard.html"><span class="nav-link__inner">📊 Bảng điều khiển</span></a></li>
+            <li><a class="nav-link" href="admin-users.html"><span class="nav-link__inner">👥 Tài khoản</span><span class="nav-count">3</span></a></li>
+            <li><a class="nav-link" href="admin-topics.html"><span class="nav-link__inner">📚 Chương học</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-section__title">Tài khoản</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="profile.html"><span class="nav-link__inner">👤 Hồ sơ</span></a></li>
+            <li><a class="nav-link" href="settings.html"><span class="nav-link__inner">⚙️ Cài đặt</span></a></li>
+            <li><a class="nav-link" href="notifications.html" aria-current="page"><span class="nav-link__inner">🔔 Thông báo</span><span class="nav-count">2</span></a></li>
+            <li><a class="nav-link" href="login.html"><span class="nav-link__inner">↪ Đăng xuất</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="app-main">
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+          <a href="admin-dashboard.html">Trang chính</a>
+          <span aria-hidden="true">/</span>
+          <span>Thông báo (S22)</span>
+        </nav>
+
+        <div class="page-header">
+          <div class="page-header__meta">
+            <h1>Thông báo</h1>
+            <p class="text-muted">Xem, lọc và đánh dấu đã đọc các thông báo hệ thống (nguồn: <code>notifications</code>).</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-toast="Đã đánh dấu tất cả thông báo là đã đọc.">✓ Đánh dấu tất cả đã đọc</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="tabs" role="tablist" aria-label="Lọc thông báo">
+            <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-toast="Đang xem tất cả thông báo.">Tất cả (4)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-toast="Đang lọc thông báo chưa đọc.">Chưa đọc (2)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-toast="Đang lọc thông báo đã đọc.">Đã đọc (2)</button>
+          </div>
+
+          <div data-state-panel="loading" class="loading" role="status">
+            <div class="spinner" aria-hidden="true"></div>
+            <p><strong>Đang tải thông báo…</strong></p>
+          </div>
+
+          <div data-state-panel="empty" class="empty-state">
+            <p><strong>Bạn chưa có thông báo nào.</strong></p>
+            <p class="text-muted">Các cập nhật về tài khoản, bài giảng và đề kiểm tra sẽ xuất hiện tại đây.</p>
+            <button class="btn btn--secondary" type="button" data-set-state="default">Xem dữ liệu mẫu</button>
+          </div>
+
+          <div data-state-panel="error">
+            <div class="error-message" role="alert">
+              <span><strong>Không tải được thông báo.</strong> Vui lòng kiểm tra kết nối và thử lại.</span>
+              <button class="btn btn--sm btn--danger" type="button" data-set-state="default">Thử lại</button>
+            </div>
+          </div>
+
+          <div data-state-panel="default" class="notif-list">
+            <article class="notif-item notif-item--unread">
+              <div class="item-lead">
+                <span class="badge badge-warning">Chưa đọc</span>
+                <div>
+                  <h3>Có 3 tài khoản mới chờ duyệt</h3>
+                  <p class="text-muted">Trần Minh Khoa và 2 người dùng khác vừa đăng ký vai trò Sinh viên / Giảng viên.</p>
+                  <p class="text-muted" style="margin-top: 4px;">10 phút trước · <a href="admin-users.html">Mở Quản lý tài khoản (S13)</a></p>
+                </div>
+              </div>
+              <button class="btn btn--sm btn--secondary" type="button" data-toast="Đã đánh dấu đã đọc.">Đánh dấu đã đọc</button>
+            </article>
+
+            <article class="notif-item notif-item--unread">
+              <div class="item-lead">
+                <span class="badge badge-primary">Chưa đọc</span>
+                <div>
+                  <h3>Giảng viên vừa xuất bản chương mới</h3>
+                  <p class="text-muted">Chương 3: Cân bằng phương trình và tính theo mol đã có thêm 2 bài giảng mẫu.</p>
+                  <p class="text-muted" style="margin-top: 4px;">1 giờ trước · <a href="admin-topics.html">Xem Quản lý chương (S14)</a></p>
+                </div>
+              </div>
+              <button class="btn btn--sm btn--secondary" type="button" data-toast="Đã đánh dấu đã đọc.">Đánh dấu đã đọc</button>
+            </article>
+
+            <article class="notif-item">
+              <div class="item-lead">
+                <span class="badge badge-success">Đã đọc</span>
+                <div>
+                  <h3>Cập nhật cấu hình hệ thống thành công</h3>
+                  <p class="text-muted">Điểm đạt mặc định được thiết lập là 5.0 / 10 cho học kỳ 1.</p>
+                  <p class="text-muted" style="margin-top: 4px;">Hôm qua · <a href="admin-dashboard.html">Xem Bảng điều khiển (S15)</a></p>
+                </div>
+              </div>
+            </article>
+
+            <article class="notif-item">
+              <div class="item-lead">
+                <span class="badge badge-muted">Đã đọc</span>
+                <div>
+                  <h3>Đã đồng bộ giao diện sáng / tối</h3>
+                  <p class="text-muted">Bạn có thể bật tắt Dark Mode bất kỳ lúc nào tại trang Cài đặt.</p>
+                  <p class="text-muted" style="margin-top: 4px;">2 ngày trước · <a href="settings.html">Mở Cài đặt (S21)</a></p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>ChemStudio · BTL-05 CSE122 Nhóm 03</span>
+        <span>TASK-06 Mockup · SV3 Nguyễn Đức An</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
+    <div class="mobile-drawer__backdrop" data-action="close-drawer"></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__head">
+        <strong>ChemStudio</strong>
+        <button class="icon-btn" type="button" data-action="close-drawer" aria-label="Đóng menu">✕</button>
+      </div>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="admin-dashboard.html">📊 Bảng điều khiển (S15)</a></li>
+        <li><a class="nav-link" href="admin-users.html">👥 Tài khoản (S13)</a></li>
+        <li><a class="nav-link" href="admin-topics.html">📚 Chương học (S14)</a></li>
+        <li><a class="nav-link" href="profile.html">👤 Hồ sơ (S20)</a></li>
+        <li><a class="nav-link" href="settings.html">⚙️ Cài đặt (S21)</a></li>
+        <li><a class="nav-link" href="notifications.html" aria-current="page">🔔 Thông báo (S22)</a></li>
+        <li><a class="nav-link" href="login.html">↪ Đăng xuất (S16)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="mockups.js"></script>
+</body>
+</html>
