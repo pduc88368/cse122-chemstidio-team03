@@ -11,6 +11,8 @@
   <script defer src="../js/main.js"></script>
   <script defer src="../js/api.js"></script>
   <script defer src="../js/modules/molecule.js"></script>
+  <link rel="stylesheet" href="../css/molecule-editor.css">
+  <script defer src="../js/modules/molecule-editor.js"></script>
   <script defer src="../js/modules/lesson-editor.js"></script>
 </head>
 <body>
@@ -49,6 +51,7 @@
         <div>
         <label for="model">Mô hình phân tử</label>
         <select id="model"></select>
+        <button type="button" id="design">＋ Tạo mô hình</button>
         <div id="viewer"></div>
         </div>
         </div>
@@ -70,5 +73,6 @@
     <div id="modelPreview"></div>
   </dialog>
 </main>
+<dialog id="designer" aria-label="Thiết kế phân tử"></dialog>
 </body>
 </html>

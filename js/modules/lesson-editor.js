@@ -66,7 +66,11 @@
     $('title').value = item?.title ?? '';
     $('content').value = item?.content ?? '';
     $('chapter').value = item?.chapterId ?? ($('filter').value || chapters[0].id);
-    $('model').querySelector('[data-missing]')?.remove();
+    $('model').replaceChildren(new Option('Không nhúng mô hình', ''));
+    for (const m of molecules) {
+      if (m.status === 'closed' && String(item?.moleculeId) !== String(m.id)) continue;
+      $('model').add(new Option(m.name + ' · ' + m.formula + (m.status === 'closed' ? ' (đã đóng)' : ''), m.id));
+    }
     if (item?.moleculeId != null && !find(molecules, item.moleculeId)) {
       const missing = new Option('Mô hình không còn tồn tại', item.moleculeId);
       missing.dataset.missing = 'true';
@@ -107,8 +111,6 @@
         const title = course ? course.title + ' · ' + chapter.title : chapter.title;
         for (const id of ['filter', 'chapter']) $(id).add(new Option(title, chapter.id));
       }
-      $('model').replaceChildren(new Option('Không nhúng mô hình', ''));
-      for (const m of models) $('model').add(new Option(m.name + ' · ' + m.formula, m.id));
       $('workspace').hidden = false;
       $('create').disabled = false;
       openLesson(find(lessons, new URLSearchParams(location.search).get('id')) ?? lessons[0] ?? null);
@@ -184,6 +186,26 @@
     }
   }
 
+  $('design').onclick = () => {
+    const dialog = $('designer');
+    dialog.showModal();
+    const editor = window.ChemMoleculeEditor.mount(dialog, saved => {
+      molecules = [saved, ...molecules.filter(m => m.id !== saved.id)];
+      const model = $('model');
+      let option = Array.from(model.options).find(o => o.value === String(saved.id));
+      if (!option) {
+        option = new Option('', saved.id);
+        model.add(option);
+      }
+      option.text = saved.name + ' · ' + saved.formula;
+      model.value = saved.id;
+      model.dispatchEvent(new Event('input', { bubbles: true }));
+      draw('viewer');
+      dialog.close();
+    });
+    dialog.oncancel = event => { if (!editor.leave()) event.preventDefault(); };
+    dialog.onclose = () => editor.destroy();
+  };
   $('retry').onclick = load;
   $('filter').onchange = list;
   $('search').oninput = list;
