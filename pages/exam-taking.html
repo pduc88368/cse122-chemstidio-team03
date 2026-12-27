@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Làm đề kiểm tra | ChemStudio</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/exam-taking.css" />
+    <script defer src="../js/main.js"></script>
+    <script defer src="../js/api.js"></script>
+    <script defer src="../js/modules/exam-taking.js"></script>
+  </head>
+  <body>
+    <main id="exam">
+      <div class="row">
+        <h1>Làm đề kiểm tra</h1>
+        <button id="theme">Chế độ tối</button>
+      </div>
+      <p id="demo" hidden>Bản thử nghiệm · Sinh viên 03</p>
+      <p id="gate">
+        Hãy đăng nhập bằng tài khoản sinh viên đang hoạt động để làm bài.
+      </p>
+      <div id="tool" hidden>
+        <p role="status" id="message"></p>
+        <button id="retry" hidden>Thử lại</button>
+        <section id="catalog" hidden>
+          <div class="row">
+            <h2>Đề kiểm tra của lớp</h2>
+            <button id="refresh">Tải lại</button>
+          </div>
+          <p>
+            Mỗi đề được nộp một lần. Khi bắt đầu, đồng hồ vẫn chạy nếu bạn tải
+            lại trang. Hết giờ, trang tự nộp các câu đã chọn.
+          </p>
+          <div id="list"></div>
+        </section>
+        <div id="paper" hidden>
+          <div class="row head">
+            <h2 id="title"></h2>
+            <div id="clock">
+              Còn lại <strong id="time" role="timer"></strong>
+            </div>
+          </div>
+          <div class="grid">
+            <section>
+              <p id="counter"></p>
+              <fieldset id="fields">
+                <legend id="prompt" tabindex="-1"></legend>
+                <div id="choices"></div>
+              </fieldset>
+              <div class="row">
+                <button id="back">← Câu trước</button
+                ><button id="next" class="primary">Câu tiếp theo →</button>
+              </div>
+            </section>
+            <aside>
+              <h2>Tiến độ làm bài</h2>
+              <p id="progress"></p>
+              <progress id="bar" aria-label="Số câu đã trả lời"></progress>
+              <nav id="numbers" aria-label="Chọn câu hỏi"></nav>
+              <p id="storage" role="status"></p>
+              <button id="submit" class="primary">Nộp bài</button>
+            </aside>
+          </div>
+        </div>
+        <section id="receipt" hidden tabindex="-1">
+          <h2 id="outcome"></h2>
+          <h3 id="name"></h3>
+          <p id="detail"></p>
+          <p id="feedback"></p>
+          <button id="return">Về danh sách đề</button>
+        </section>
+        <dialog
+          id="confirm"
+          aria-labelledby="dialogTitle"
+          aria-describedby="summary"
+        >
+          <h2 id="dialogTitle">Xác nhận nộp bài</h2>
+          <p id="summary"></p>
+          <div class="row">
+            <button id="cancel" autofocus>Kiểm tra lại</button
+            ><button id="send" class="primary">Xác nhận nộp</button>
+          </div>
+        </dialog>
+      </div>
+    </main>
+  </body>
+</html>
