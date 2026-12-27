@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>404 – Không tìm thấy trang · ChemStudio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/shared-pages.css">
+  <script defer src="../js/modules/shared-pages.js"></script>
+</head>
+<body class="err404-page" data-shared-page="404">
+  <header class="err404-header">
+    <a class="err404-brand" href="../index.html">
+      <span class="err404-brand-icon" aria-hidden="true">⚗</span>
+      <span>ChemStudio</span>
+    </a>
+    <button type="button" class="btn btn-secondary btn-sm" id="theme-toggle" aria-pressed="false">Chế độ tối</button>
+  </header>
+
+  <main id="main" class="err404-main">
+    <section class="err404-card" aria-labelledby="err404-heading">
+      <!-- Minh họa phân tử nước H2O theo bảng màu nguyên tố TASK-03 -->
+      <svg width="168" height="100" viewBox="0 0 168 100" role="img" aria-label="Minh họa phân tử nước H2O">
+        <line x1="42" y1="66" x2="84" y2="34" stroke="var(--color-muted)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="126" y1="66" x2="84" y2="34" stroke="var(--color-muted)" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="84" cy="34" r="22" fill="var(--atom-o)"/>
+        <text x="84" y="40" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">O</text>
+        <circle cx="42" cy="68" r="16" fill="var(--atom-h)" stroke="#64748b" stroke-width="2"/>
+        <text x="42" y="74" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">H</text>
+        <circle cx="126" cy="68" r="16" fill="var(--atom-h)" stroke="#64748b" stroke-width="2"/>
+        <text x="126" y="74" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">H</text>
+      </svg>
+
+      <p class="err404-code">404</p>
+      <h1 id="err404-heading">Không tìm thấy trang bạn yêu cầu</h1>
+      <p>Đường dẫn có thể đã bị di chuyển, đổi tên hoặc không tồn tại trong hệ thống ChemStudio.</p>
+
+      <div class="err404-actions">
+        <a class="btn" id="btn-404-home" href="../index.html">Về trang chủ</a>
+        <button type="button" class="btn btn-secondary" id="btn-404-back">← Quay lại</button>
+        <a class="btn btn-secondary" href="notifications.html">Thông báo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="err404-footer">
+    <span>ChemStudio · BTL-05 CSE122 Nhóm 03</span>
+    <span>Trang lỗi 404 (TASK-27)</span>
+  </footer>
+</body>
+</html>
