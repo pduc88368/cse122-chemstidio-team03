@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thống kê lớp học · ChemStudio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/class-stats.css">
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/modules/class-stats.js"></script>
+</head>
+<body>
+<main id="main" class="stats">
+  <header><h1>Thống kê lớp học</h1><a href="assignment-manager.html#attempts">Chấm bài →</a></header>
+  <p role="status" id="message">Đang tải số liệu…</p>
+  <button id="retry" hidden>Thử lại</button>
+  <div id="dashboard" hidden>
+    <div class="filters">
+      <label>Lớp<select id="class-filter"></select></label>
+      <label>Bài tập hoặc đề kiểm tra<select id="task-filter"></select></label>
+      <button id="refresh">Làm mới</button>
+    </div>
+    <section id="cards" aria-label="Tổng quan" aria-live="polite"></section>
+    <p id="empty" role="status" hidden></p>
+    <div id="reports">
+      <div class="overview">
+        <section>
+          <h2>Phân bố điểm</h2>
+          <p>Số lượt làm đã chấm theo khoảng điểm</p>
+          <div id="chart" role="list" aria-label="Số bài theo khoảng điểm"></div>
+        </section>
+        <section>
+          <h2>Sinh viên cần hỗ trợ</h2>
+          <div class="limits">
+            <label>Chương<select id="chapter-filter"></select></label>
+            <label>Điểm TB dưới<select id="threshold">
+              <option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option>
+            </select></label>
+          </div>
+          <div id="support"></div>
+        </section>
+      </div>
+      <section>
+        <h2>Độ khó từng câu hỏi</h2>
+        <p>Xếp theo tỷ lệ trả lời sai, tính cả câu bỏ trống trong các bài đã chấm.</p>
+        <div id="difficulty"></div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>
