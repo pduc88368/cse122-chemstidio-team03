@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luyện tập · Tính số mol | ChemStudio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/periodic-table.css">
+  <script defer src="../js/main.js"></script>
+  <script defer src="../assets/data/elements.js"></script>
+  <script defer src="../js/modules/periodic-table.js"></script>
+  <script defer src="../js/modules/periodic-study.js"></script>
+</head>
+<body>
+<main id="main">
+  <section class="ptb-study">
+    <div>
+      <strong>LUYỆN TẬP · KHỐI LƯỢNG MOL</strong>
+      <h1>36,03 g nước có bao nhiêu mol?</h1>
+      <p>Tra H và O trong bảng rồi dùng công thức n = m / M. Làm tròn đến hai chữ số thập phân.</p>
+      <form id="exercise">
+        <label>Số mol H₂O <input required name="answer" inputmode="decimal" placeholder="Nhập số mol"></label>
+        <button class="btn btn-primary">Kiểm tra</button>
+      </form>
+      <p id="feedback" role="status"></p>
+      <a href="lesson-view.html">Ôn lại bài học</a>
+    </div>
+    <form id="mass-tool">
+      <label>Công thức hóa học <input required name="formula" value="H2O" maxlength="80"></label>
+      <label>Khối lượng (g, tùy chọn) <input name="grams" inputmode="decimal" placeholder="Ví dụ 36,03"></label>
+      <button class="btn btn-primary">Tính</button>
+      <output aria-live="polite"></output>
+    </form>
+  </section>
+  <h2>Bảng tuần hoàn</h2>
+  <div id="elements"></div>
+</main>
+</body>
+</html>

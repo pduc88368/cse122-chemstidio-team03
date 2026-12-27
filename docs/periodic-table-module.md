@@ -77,3 +77,14 @@ ChemPeriodicTable.molarMass('CuSO4·5H2O')     // { mass: 249.677, parts: [{ sym
 - Node: đủ 118 nguyên tố, không trùng vị trí; khối s 14, p 36, d 40, f 28; H2O 18,015, H2SO4 98,072, CuSO4·5H2O 249,677 g/mol; 5 công thức sai báo lỗi đúng.
 - Chrome với `npm run api`: dữ liệu API được gộp (Cl lấy từ db.json), tìm "sat" ra Sắt, lọc Halogen còn 6 ô, phím mũi tên Fe→Ru→Rh, Ba→Hf, Og→Lu, đánh dấu NH3 ra H, N; không lỗi console.
 - Giao diện 375 px, 1000 px, 1536 px và chế độ tối.
+
+## Bài học và luyện tập
+
+Mở [bài học](../pages/lesson-view.html) hoặc [bài tập](../pages/practice.html) trực tiếp từ thư mục dự án. Hai trang dùng dữ liệu cục bộ và menu sinh viên. Đây là phần tích hợp TASK-10 cho SV1 tiếp tục trên TASK-14 và TASK-16. Chưa ghi tiến độ hay điểm.
+
+- Chọn một ô để xem hóa trị thường gặp. `get('Fe').valency` trả về chuỗi hoặc null nếu chưa có dữ liệu. Có 55 mục phổ thông, không suy diễn hóa trị từ số oxi hóa.
+- Chọn nguyên tố thứ hai để xem gợi ý như `ChemPeriodicTable.predictBond('Na', 'Cl')`. Quy tắc định tính cho các trường hợp đơn giản không xác định được cấu trúc hay độ phân cực của mọi hợp chất.
+- Nhập công thức và khối lượng tính bằng gam để tính n = m / M. Dùng SO4^2- cho ion đa nguyên tử, Fe3+ cho ion đơn nguyên tử. Kết quả dựa trên khối lượng mol làm tròn đến 0,001 g/mol.
+- Kiểm thử bằng `node tests/periodic-table.cjs`. Trên trình duyệt, kiểm tra H2O với 36,03 g cho 2 mol, nhập công thức sai rồi sửa lại, đổi cặp nguyên tố và kiểm tra kết quả bài tập.
+
+Tham khảo [bảng hóa trị phổ thông](https://luatminhkhue.vn/cach-hoc-thuoc-bang-hoa-tri-lop-8-nhanh-nhat.aspx) và [Chemistry LibreTexts về độ âm điện](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Physical_Properties_of_Matter/Atomic_and_Molecular_Properties/Electronegativity).

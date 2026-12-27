@@ -1,0 +1,56 @@
+.am { line-height: 1.5; color: var(--color-text); }
+.am [hidden] { display: none !important; }
+.am h1, .am h2, .am p { margin: 0; }
+.am h1 { font-size: clamp(24px,3vw,32px); letter-spacing: -.035em; }
+.am h2 { font-size: 22px; }
+.am-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
+.am :is(input,select,textarea,button) {
+  border: 1px solid var(--color-border); background: var(--color-surface); color: inherit;
+  padding: 10px 13px; font: inherit; border-radius: 9px; max-width: 100%; min-width: 0;
+}
+.am :is(input:not([type=checkbox]),select,textarea) { width: 100%; min-height: 44px; font-size: 16px; font-weight: normal; }
+.am textarea { resize: vertical; }
+.am button { font-weight: bold; font-size: 14px; cursor: pointer; min-height: 42px; }
+.am button:hover { border-color: var(--color-primary); }
+.am button:disabled { opacity: .6; cursor: wait; }
+.am :focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+.am .am-primary { background: #1d4ed8; color: white; border-color: transparent; }
+.am .am-primary:hover { background: #153992; }
+.am #sections { display: flex; flex-wrap: wrap; margin: 22px 0; border-bottom: 1px solid var(--color-border); }
+.am #sections button { border: none; background: transparent; border-radius: 0; border-bottom: 3px solid transparent; }
+.am #sections button:is([aria-current],:hover) { color: var(--cs-link,#2563eb); border-color: currentColor; }
+.am #pending { display: inline-block; background: #1d4ed8; color: white; min-width: 22px; border-radius: 12px; }
+.am-box, .am #modal { background: var(--color-surface); color: inherit; border-radius: 16px; border: 1px solid var(--color-border); overflow-wrap: anywhere; }
+.am-controls { padding: 18px; }
+.am .am-controls #search { flex: 1 1 230px; }
+.am .am-controls #filter { flex: 0 1 220px; }
+.am table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.am :is(th,td) { text-align: left; padding: 14px; border-top: 1px solid var(--color-border); }
+.am th { background: var(--color-bg); }
+.am td:first-child { font-weight: bold; width: 32%; }
+.am td:last-child { text-align: right; }
+.am td button { color: var(--cs-link,#1d4ed8); margin: 2px; }
+.am td button.cancel, .am #error { color: var(--color-danger); }
+.am .pill { font-size: 13px; font-weight: bold; padding: 5px 9px; background: #e2e8f0; color: #334155; border-radius: 16px; display: inline-block; }
+.am .ok { background: #d1fae5; color: #065f46; }
+.am .wait { background: #fef3c7; color: #854d0e; }
+.am #empty, .am #loading, .am #notice:not(:empty) { padding: 22px; text-align: center; }
+.am #notice:not(:empty) { background: #fff5cd; color: #713f12; margin-bottom: 16px; border-radius: 12px; }
+.am #modal { width: min(640px,95vw); margin: auto; max-height: 92dvh; padding: clamp(14px,3vw,26px); }
+.am #modal::backdrop { background: #08183399; }
+.am #fields { display: grid; grid-template-columns: minmax(0,1fr); gap: 13px; margin: 16px 0; }
+.am label { display: grid; gap: 5px; font-size: 14px; font-weight: bold; min-width: 0; }
+.am fieldset, .am article { border: 1px solid var(--color-border); border-radius: 10px; padding: 12px; min-width: 0; }
+.am legend { font-weight: bold; padding: 0 6px; }
+.am .choice { display: flex; align-items: center; gap: 10px; font-weight: normal; padding: 8px; }
+.am .choice:has(:checked) { background: var(--color-bg); }
+.am input[type=checkbox] { width: 18px; height: 18px; flex: none; accent-color: #1d4ed8; }
+.am footer { margin-top: 14px; }
+@media(max-width: 980px) {
+  .am table, .am tbody { display: block; }
+  .am thead { position: absolute; clip-path: inset(100%); width: 1px; overflow: hidden; }
+  .am tr { display: grid; grid-template-columns: minmax(0,1fr); padding: 14px; border-top: 1px solid var(--color-border); }
+  .am td, .am td:first-child { display: block; width: auto; border: 0; padding: 4px; }
+  .am td:not(:first-child,:last-child)::before { content: attr(data-title) ' · '; font-weight: bold; }
+  .am #sections { display: grid; grid-template-columns: 1fr 1fr; }
+}
