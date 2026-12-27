@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../css/assignment-manager.css">
   <script defer src="../js/main.js"></script>
   <script defer src="../js/api.js"></script>
+  <script defer src="../js/modules/question-generator.js"></script>
   <script defer src="../js/modules/assignment-manager.js"></script>
 </head>
 <body>
@@ -23,6 +24,25 @@
       <button data-page="exams">Đề kiểm tra</button>
       <button data-page="attempts">Chấm bài <span id="pending"></span></button>
     </nav>
+    <section id="generator" hidden aria-labelledby="gen-title">
+      <h2 id="gen-title">Gợi ý câu hỏi Hóa học</h2>
+      <form id="gen-form">
+        <label>Chương<select id="gen-chapter" required></select></label>
+        <label>Dạng bài<select id="gen-type">
+          <option value="balance">Cân bằng phương trình</option><option value="calculate">Tính toán hóa học</option>
+        </select></label>
+        <label>Độ khó<select id="gen-level">
+          <option value="easy">Dễ</option><option value="medium">Trung bình</option><option value="hard">Khó</option>
+        </select></label>
+        <label>Nguồn<select id="gen-source">
+          <option value="sample">Mẫu có sẵn</option><option value="ollama">AI cục bộ · Ollama</option>
+        </select></label>
+        <label id="model-field" hidden>Tên mô hình Ollama<input id="gen-model" placeholder="Ví dụ qwen2.5:3b" maxlength="100"></label>
+        <button id="generate" class="am-primary">Tạo câu hỏi</button>
+        <button type="button" id="stop" hidden>Hủy tạo</button>
+      </form>
+      <p id="gen-status" role="status"></p>
+    </section>
     <div id="notice" role="alert"></div>
     <div class="am-box">
       <div class="am-row am-controls">

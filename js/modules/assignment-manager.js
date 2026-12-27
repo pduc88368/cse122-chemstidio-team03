@@ -42,7 +42,9 @@
   }
   function navigate(key) {
     if (busy) return;
+    stopGeneration();
     page = key;
+    $('generator').hidden = key !== 'questions';
     $('search').value = '';
     $('search').placeholder = key === 'attempts' ? 'Tìm sinh viên hoặc bài nộp' : 'Tìm theo nội dung hoặc tên';
     $('create').hidden = !sections[key][0];
@@ -127,7 +129,7 @@
       answers.push([i,letter]);
     }
     field('Đáp án đúng','correctIndex',item.correctIndex ?? 0,'select', answers);
-    field('Giải thích (tùy chọn)','explanation',item.explanation,'textarea').required = false;
+    field(draft ? 'Giải thích' : 'Giải thích (tùy chọn)','explanation',item.explanation,'textarea').required = !!draft;
     if (item.id != null && [...db.exams,...db.assignments].some(a=>a.questionIds.includes(item.id))) {
       fields.append(elem('p','Câu hỏi đang được sử dụng. Nếu đã có lượt làm, bạn có thể lưu thành bản sao.'));
     }
@@ -174,7 +176,62 @@
   }
 
   function snapshot() { return JSON.stringify([...new FormData(form)]); }
-  function edit(item = {}) {
+  let request = null, draft = null;
+  const status = (text, error = false) => {
+    $('gen-status').textContent = text;
+    $('gen-status').toggleAttribute('data-error',error);
+  };
+  function sourceChanged() {
+    const ai = $('gen-source').value === 'ollama';
+    $('model-field').hidden = !ai;
+    $('gen-model').required = ai;
+    status(ai ? 'Cần Ollama trên máy. Chỉ gửi tên chương, dạng bài và độ khó tới 127.0.0.1. Hãy kiểm tra đáp án trước khi lưu.'
+      : 'Tạo theo mẫu, không dùng AI. Bạn có thể sửa hoặc từ chối trước khi lưu.');
+  }
+  function stopGeneration() {
+    if (request) request.abort();
+  }
+  $('gen-source').onchange = sourceChanged;
+  $('stop').onclick = stopGeneration;
+  $('gen-form').onsubmit = async event => {
+    event.preventDefault();
+    if (busy || request || page !== 'questions' || modal.open) return;
+    const chapter = byId('chapters',$('gen-chapter').value);
+    const type = $('gen-type').value, level = $('gen-level').value;
+    const model = $('gen-source').value === 'ollama' ? $('gen-model').value.trim() : '';
+    if (!chapter) return status('Hãy chọn chương.',true);
+    if (!model && $('gen-source').value === 'ollama') return status('Nhập tên mô hình Ollama đã cài.',true);
+    request = new AbortController();
+    const { signal } = request;
+    const timer = setTimeout(()=>request.abort('timeout'),60000);
+    for (const control of $('gen-form').elements) control.disabled = control !== $('stop');
+    $('stop').hidden = false;
+    status('Đang tạo câu hỏi…');
+    try {
+      const question = await window.ChemQuestionGenerator.generate({chapter,type,level,model,signal});
+      if (signal.aborted || page !== 'questions' || modal.open) return;
+      const meta = { source:model ? 'ollama' : 'sample', difficulty:level, type };
+      status('Bản gợi ý chưa được lưu.');
+      edit({ ...question, chapterId:chapter.id },meta);
+    } catch (error) {
+      if (signal.aborted) status(signal.reason === 'timeout' ? 'Quá thời gian chờ. Hãy thử lại.' : 'Đã hủy tạo câu hỏi.');
+      else status(error instanceof TypeError || error instanceof SyntaxError ?
+        'Không nhận được câu hỏi hợp lệ từ Ollama. Kiểm tra dịch vụ hoặc chọn Mẫu có sẵn.' : error.message,true);
+    } finally {
+      clearTimeout(timer);
+      request = null;
+      for (const control of $('gen-form').elements) control.disabled = false;
+      $('stop').hidden = true;
+    }
+  };
+  modal.onclose = () => {
+    if (draft) status('Đã bỏ bản gợi ý. Ngân hàng câu hỏi không thay đổi.');
+    draft = null;
+  };
+  function edit(item = {}, suggestion = null) {
+    if (!suggestion) stopGeneration();
+    draft = suggestion;
+    $('back').textContent = draft ? 'Từ chối' : 'Quay lại';
     editing = item;
     fields.replaceChildren();
     $('error').textContent = '';
@@ -186,6 +243,13 @@
       const chapter = field('Chương','chapterId',item.chapterId ?? db.chapters[0]?.id,'select',db.chapters.map(c=>[c.id,c.title]));
       if (page === 'questions') questionFields(item);
       else taskFields(item,chapter);
+    }
+    if (draft) {
+      $('heading').textContent = 'Duyệt câu hỏi · ' + (draft.source === 'sample' ? 'Mẫu có sẵn' : 'AI cục bộ');
+      $('save').textContent = 'Chấp nhận và lưu';
+      fields.prepend(elem('p','Sửa trực tiếp các trường bên dưới. Kiểm tra dữ kiện, đáp án và lời giải trước khi chấp nhận.','review-note'));
+      form.elements.prompt.rows = 4;
+      form.elements.explanation.rows = 3;
     }
     original = snapshot();
     modal.showModal();
@@ -277,6 +341,17 @@
     let data;
     try { data = payload(); }
     catch (error) { $('error').textContent = error.message; return; }
+    if (draft) {
+      if (!data.explanation) {
+        $('error').textContent = 'Hãy nhập lời giải cho câu hỏi.';
+        return;
+      }
+      if (db.questions.some(q => q.chapterId === data.chapterId && q.prompt.trim().toLowerCase() === data.prompt.toLowerCase())) {
+        $('error').textContent = 'Câu hỏi đã tồn tại trong chương. Hãy sửa nội dung hoặc từ chối.';
+        return;
+      }
+      data.generation = { ...draft, edited:original !== snapshot() };
+    }
     const key = page;
     let isNew = editing.id == null;
     // Preserve the meaning of option indices on previously submitted answers.
@@ -296,6 +371,10 @@
     try {
       const saved = isNew ? await api.post(key,data) : await api.patch(key + '/' + encodeURIComponent(editing.id),data);
       replace(key,saved);
+      if (draft) {
+        draft = null;
+        status('Đã thêm câu hỏi vào ngân hàng.');
+      }
       modal.close();
       $('search').value = $('filter').value = '';
       render();
@@ -336,6 +415,8 @@
       await Promise.all([...Object.keys(sections),'users','courses','chapters'].map(async key => {
         db[key] = await api.get(key);
       }));
+      $('gen-chapter').replaceChildren(...db.chapters.map(c=>new Option(c.title,c.id)));
+      sourceChanged();
       const hash = location.hash.slice(1);
       navigate(Object.hasOwn(sections,hash) ? hash : 'questions');
       $('loading').hidden = true;
