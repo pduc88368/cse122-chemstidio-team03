@@ -11,6 +11,8 @@
     <script defer src="../js/api.js"></script>
     <script defer src="../assets/data/elements.js"></script>
     <script defer src="../js/modules/periodic-table.js"></script>
+    <script defer src="../js/modules/auth.js"></script>
+    <script defer src="../js/modules/ai-balancer.js"></script>
     <script defer src="../js/modules/equation-balancer.js"></script>
   </head>
   <body>
@@ -64,6 +66,23 @@
             ><button type="button">H₂ + O₂ → H₂O</button
             ><button type="button">Ca(OH)₂ + HCl → CaCl₂ + H₂O</button>
           </div>
+          <details id="assistant">
+            <summary>Trợ lý giải thích phương trình</summary>
+            <p>Nhập hai vế ở trên hoặc chọn một mẫu. Trợ lý sẽ tạo bản nháp để bạn duyệt trước khi lưu.</p>
+            <div class="line">
+              <label>Nguồn giải thích
+                <select id="source">
+                  <option value="rules">Quy tắc hóa học · không dùng AI</option>
+                  <option value="ollama">AI cục bộ · Ollama</option>
+                </select>
+              </label>
+              <label id="model-field" hidden>Tên mô hình đã cài
+                <input id="model" maxlength="100" placeholder="Ví dụ: qwen2.5:3b" />
+              </label>
+              <button id="explain" type="submit">Cân bằng và giải thích</button>
+            </div>
+            <p id="privacy" hidden>Chỉ gửi phương trình và bảng đếm nguyên tử tới Ollama trên máy này. Kiểm tra lại nhận xét của AI trước khi lưu.</p>
+          </details>
         </form>
         <section id="output" hidden>
           <div class="line">
@@ -91,6 +110,21 @@
               <tbody id="atoms"></tbody>
             </table>
           </div>
+        </section>
+        <section id="review" hidden aria-labelledby="draft-title">
+          <div class="line"><h2 id="draft-title" tabindex="-1">Lời giải của trợ lý</h2><strong id="origin"></strong></div>
+          <p role="status" id="analysis-status"></p>
+          <div id="draft" hidden>
+            <p id="conservation"></p>
+            <label for="explanation">Nhận xét về phản ứng và vai trò oxi hóa – khử</label>
+            <textarea id="explanation" rows="5" maxlength="1800" readonly></textarea>
+            <div class="line">
+              <button id="accept" class="primary">Chấp nhận và lưu</button>
+              <button id="edit">Chỉnh sửa</button>
+              <button id="reject">Từ chối</button>
+            </div>
+          </div>
+          <button id="retry-ai" hidden>Thử lại</button>
         </section>
         <section>
           <div class="line">
