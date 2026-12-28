@@ -1,1 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S23 – 404 Không tìm thấy trang · ChemStudio (TASK-06)</title>
+  <link rel="stylesheet" href="mockups.css">
+</head>
+<body data-view="mockup" data-viewport="desktop">
+  <div class="mockup-toolbar" role="region" aria-label="Thanh điều khiển bản thiết kế">
+    <div class="mockup-toolbar__title">
+      <span class="mockup-toolbar__tag">S23</span>
+      <span>404 – Không tìm thấy trang</span>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Chế độ:</span>
+      <button class="tb-btn" type="button" data-set-view="mockup" aria-pressed="true">Mockup</button>
+      <button class="tb-btn" type="button" data-set-view="wireframe" aria-pressed="false">Wireframe</button>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Khung:</span>
+      <button class="tb-btn" type="button" data-set-viewport="desktop" aria-pressed="true">Desktop</button>
+      <button class="tb-btn" type="button" data-set-viewport="mobile" aria-pressed="false">Mobile 375px</button>
+    </div>
+    <button class="tb-btn" type="button" data-action="toggle-theme" data-label-light="🌙 Tối" data-label-dark="☀️ Sáng">🌙 Tối</button>
+  </div>
 
+  <div class="mockup-stage">
+    <div class="error-shell">
+      <header class="app-header">
+        <a class="brand" href="admin-dashboard.html">
+          <span class="brand__icon" aria-hidden="true">⚗</span>
+          <span>ChemStudio <span class="header-brand-sub">Học Hóa trực quan</span></span>
+        </a>
+        <div class="header-actions">
+          <a class="btn btn--secondary btn--sm" href="login.html">Đăng nhập</a>
+        </div>
+      </header>
+
+      <main class="error-main">
+        <section class="error-card" aria-labelledby="err404-title">
+          <!-- Minh họa phân tử H2O theo biến màu TASK-03 -->
+          <svg width="160" height="96" viewBox="0 0 160 96" role="img" aria-label="Minh họa phân tử nước H2O">
+            <line x1="40" y1="62" x2="80" y2="34" stroke="var(--color-muted)" stroke-width="5" stroke-linecap="round"/>
+            <line x1="120" y1="62" x2="80" y2="34" stroke="var(--color-muted)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="80" cy="34" r="22" fill="var(--atom-o)"/>
+            <text x="80" y="40" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">O</text>
+            <circle cx="40" cy="64" r="16" fill="var(--atom-h)" stroke="#64748b" stroke-width="2"/>
+            <text x="40" y="70" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">H</text>
+            <circle cx="120" cy="64" r="16" fill="var(--atom-h)" stroke="#64748b" stroke-width="2"/>
+            <text x="120" y="70" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">H</text>
+          </svg>
+          <p class="error-code">404</p>
+          <h1 id="err404-title">Không tìm thấy trang bạn yêu cầu</h1>
+          <p class="text-muted">Đường dẫn có thể đã bị di chuyển, đổi tên hoặc không tồn tại trong hệ thống ChemStudio.</p>
+          <div class="error-actions">
+            <a class="btn" href="admin-dashboard.html">Về trang chủ</a>
+            <a class="btn btn--secondary" href="notifications.html">Xem thông báo</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>ChemStudio · BTL-05 CSE122 Nhóm 03</span>
+        <span>S23 · Trang không tồn tại (TASK-06)</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="mockups.js"></script>
+</body>
+</html>
