@@ -169,6 +169,17 @@ Ví dụ trong thư mục `pages/`
 - ID dạng số. `correctIndex` và `optionIndex` tính từ 0. Điểm theo thang 10, `null` khi chờ chấm.
 - Tài khoản thử gồm `demo1@example.test` (admin), `demo2@example.test` (teacher), `demo3@example.test` (student), mật khẩu mẫu `Demo123!`. Chỉ dùng dữ liệu giả trên máy cá nhân vì JSON Server không kiểm soát quyền truy cập.
 
+### Làm bài tập TASK-16
+
+Chạy `npm run api`, mở [Luyện tập](pages/practice.html?demo=student) bằng Live Server trên localhost. Khi chưa có ChemSession, demo cục bộ sử dụng sinh viên 3, lớp HH01.
+
+- Tự luyện có 3 câu nhập số và lời giải, không gửi điểm. Nhập 0,10 cho bài NaCl đầu tiên. Máy tính dùng ChemPeriodicTable của TASK-10. Thử NaCl, 5,844 g và 250 mL để nhận 0,1 mol và 0,4 mol/L.
+- Chọn chương để làm bài đã công bố cho lớp và còn hạn. Trang đọc chapters, assignments, questions và elements. Sau câu cuối, trang gửi POST attempts gồm studentId, assignmentId, answers, score (0–10), status graded và submittedAt. Làm lại tạo lượt mới. Đổi bài sẽ bỏ câu trả lời chưa lưu.
+- Thử bỏ trống, nhập công thức sai hoặc thể tích 0. Tắt API để thử tải lỗi, bật lại và chọn Thử lại. Nếu lỗi lưu, chọn Thử lưu lại trước khi đổi bài.
+- Phần lọc theo lớp và chấm điểm chạy trên trình duyệt cho bản mô phỏng. Khi triển khai thực tế, máy chủ cần xác thực, kiểm tra quyền, hạn và chấm điểm.
+
+[Thẻ TASK-16](https://trello.com/c/ogaiZR6H) · [Mockup S06](design/mockups/sv1/task-04.svg)
+
 ### Thư viện phân tử TASK-13
 
 Chạy npm run api, mở [thư viện](pages/molecule-library.html) bằng Live Server hoặc chọn Thư viện phân tử trên trang chủ. Trang dùng API molecules và elements, ChemLayout và [module TASK-09](docs/molecule-module.md). Năm bản ghi mẫu chưa có trường công khai nên được hiển thị. Bộ lọc phía trình duyệt không thay cho kiểm soát quyền ở máy chủ.
