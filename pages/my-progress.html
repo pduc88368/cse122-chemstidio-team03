@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bảng điểm và tiến độ | ChemStudio</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/my-progress.css" />
+    <script defer src="../js/main.js"></script>
+    <script defer src="../js/api.js"></script>
+    <script defer src="../js/modules/my-progress.js"></script>
+  </head>
+  <body>
+    <main id="report">
+      <div class="line">
+        <h1>Bảng điểm và tiến độ</h1>
+        <button id="theme">Chế độ tối</button>
+      </div>
+      <p id="demo" hidden>Bản thử nghiệm · Sinh viên 03</p>
+      <p id="gate">
+        Hãy đăng nhập bằng tài khoản sinh viên đang hoạt động để xem bảng điểm.
+      </p>
+      <div id="tool" hidden>
+        <div class="line filters">
+          <label
+            >Chương<select id="chapter" disabled>
+              <option value="">Tất cả chương</option>
+            </select></label
+          ><button id="reload">Tải lại</button>
+        </div>
+        <p id="status" role="status"></p>
+        <div id="data" hidden>
+          <div class="stats">
+            <section>
+              <h2>Điểm trung bình</h2>
+              <strong id="average"></strong>
+              <p id="graded"></p>
+            </section>
+            <section>
+              <h2>Tiến độ học tập</h2>
+              <strong id="percent"></strong>
+              <p id="completed"></p>
+            </section>
+            <section>
+              <h2>Lượt làm bài</h2>
+              <strong id="attempts"></strong>
+              <p id="pending"></p>
+            </section>
+          </div>
+          <section class="panel">
+            <div class="line">
+              <h2>Tiến độ theo chương</h2>
+              <a href="#history">Xem bảng điểm ↓</a>
+            </div>
+            <div id="courses"></div>
+            <a id="continue" class="primary" href="courses.html"
+              >Chọn khóa học</a
+            >
+          </section>
+          <section id="history" class="panel" tabindex="-1">
+            <div class="line">
+              <h2>Lịch sử làm bài</h2>
+              <label
+                >Trạng thái<select id="state">
+                  <option value="">Tất cả</option>
+                  <option value="graded">Đã chấm</option>
+                  <option value="submitted">Chờ chấm</option>
+                  <option value="cancelled">Đã hủy</option>
+                </select></label
+              >
+            </div>
+            <p id="empty" role="status"></p>
+            <table aria-label="Lịch sử làm bài" id="table">
+              <thead>
+                <tr>
+                  <th scope="col">Bài làm</th>
+                  <th scope="col">Ngày nộp</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Điểm</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

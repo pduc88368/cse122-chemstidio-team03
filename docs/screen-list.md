@@ -92,3 +92,13 @@ Cột **Trạng thái** liệt kê các trạng thái giao diện bắt buộc p
 - Trang của vai trò nào thì kiểm tra vai trò đó khi tải trang; sai vai trò → chuyển tới `403.html`, chưa đăng nhập → chuyển tới `login.html`.
 - Mọi danh sách lấy từ mock API đều có trạng thái **Đang tải**, **Rỗng**, **Lỗi**.
 - Với dữ liệu nghiệp vụ, thay "Xóa" bằng **Hủy / Lưu trữ / Đóng / Vô hiệu hóa**.
+
+## 5. Hướng dẫn kiểm thử S08 · Bảng điểm và tiến độ TASK-18
+
+Chạy `npm run api` và mở [trang S08](../pages/my-progress.html?demo=student) bằng Live Server trên localhost. Bản thử dùng sinh viên 3 khi chưa có ChemSession. Trang chỉ đọc dữ liệu. JSON Server mô phỏng cần được thay bằng máy chủ kiểm tra quyền khi triển khai.
+
+- Chọn chương để lọc cả trang. Điểm trung bình tính theo các lượt đã chấm có điểm từ 0 đến 10, kể cả lần làm lại. Bộ lọc trạng thái chỉ áp dụng cho lịch sử. Chọn tên bài để xem chi tiết và nhận xét.
+- Tiến độ tính theo bài đang xuất bản trong các khóa đã đăng ký. Mỗi bài có completedAt được tính một lần. Chưa có bài giảng thì không tính phần trăm. Nút Tiếp tục học dẫn tới bài chưa hoàn thành của TASK-14.
+- Dữ liệu ban đầu có điểm thi nhưng chưa có đăng ký. Thử đăng ký qua TASK-12, đánh dấu đã học qua TASK-14 rồi tải lại. Tắt API để kiểm tra lỗi và bật lại để thử lại.
+
+[Thẻ TASK-18](https://trello.com/c/jfXc4UTs) · [Mockup S08](../design/mockups/sv1/task-04.svg)
