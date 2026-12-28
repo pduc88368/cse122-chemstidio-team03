@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cài đặt · ChemStudio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/shared-pages.css">
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/modules/shared-pages.js"></script>
+</head>
+<body data-shared-page="settings">
+<main id="main" class="shared-page">
+  <header class="sp-header">
+    <div>
+      <h1>Cài đặt tài khoản</h1>
+      <p class="sp-subtitle">Đổi mật khẩu, bật/tắt chế độ tối và quản lý tùy chọn nhận thông báo.</p>
+    </div>
+    <div class="sp-header-actions">
+      <button type="button" class="btn btn-secondary" id="theme-toggle" aria-pressed="false">Chế độ tối</button>
+      <a class="btn btn-secondary" href="profile.html">← Quay lại Hồ sơ</a>
+    </div>
+  </header>
+
+  <div class="sp-alert sp-alert-info" id="demo-notice" role="status" hidden></div>
+
+  <div class="loading sp-state" id="state-loading" role="status" aria-live="polite" hidden>
+    <span class="sp-spinner" aria-hidden="true"></span>
+    <span>Đang đồng bộ cài đặt từ mock API…</span>
+  </div>
+
+  <div class="error-message sp-state" id="state-error" role="alert" hidden>
+    <div>
+      <strong>Không kết nối được mock API.</strong>
+      <p id="error-detail">Chế độ sáng/tối vẫn lưu và hoạt động bình thường trên trình duyệt.</p>
+    </div>
+    <button type="button" class="btn btn-danger btn-sm" id="btn-retry">Thử lại</button>
+  </div>
+
+  <div class="sp-grid-2">
+    <section class="card sp-card" aria-labelledby="pwd-heading">
+      <h2 id="pwd-heading">Đổi mật khẩu</h2>
+      <div class="sp-alert" id="pwd-alert" role="alert" hidden></div>
+
+      <form id="password-form" class="sp-form" novalidate>
+        <div class="sp-field">
+          <label for="old-password">Mật khẩu hiện tại <span aria-hidden="true">*</span></label>
+          <div class="sp-password-row">
+            <input class="form-control" id="old-password" type="password" autocomplete="current-password" required aria-describedby="err-old-pwd">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-old" aria-pressed="false">Hiện</button>
+          </div>
+          <span class="sp-field-error" id="err-old-pwd" role="alert"></span>
+        </div>
+
+        <div class="sp-field">
+          <label for="new-password">Mật khẩu mới <span aria-hidden="true">*</span></label>
+          <div class="sp-password-row">
+            <input class="form-control" id="new-password" type="password" minlength="6" autocomplete="new-password" required aria-describedby="err-new-pwd">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-new" aria-pressed="false">Hiện</button>
+          </div>
+          <span class="sp-field-error" id="err-new-pwd" role="alert"></span>
+        </div>
+
+        <div class="sp-field">
+          <label for="confirm-password">Nhập lại mật khẩu mới <span aria-hidden="true">*</span></label>
+          <div class="sp-password-row">
+            <input class="form-control" id="confirm-password" type="password" minlength="6" autocomplete="new-password" required aria-describedby="err-confirm-pwd">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-confirm" aria-pressed="false">Hiện</button>
+          </div>
+          <span class="sp-field-error" id="err-confirm-pwd" role="alert"></span>
+        </div>
+
+        <p class="sp-hint">Tài khoản demo trên mock API có mật khẩu mặc định là <code>Demo123!</code>.</p>
+
+        <div class="sp-form-actions">
+          <button type="submit" class="btn" id="btn-save-pwd">Cập nhật mật khẩu</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card sp-card" aria-labelledby="pref-heading">
+      <h2 id="pref-heading">Giao diện &amp; thông báo</h2>
+      <div class="sp-alert" id="prefs-alert" role="status" hidden></div>
+
+      <div class="sp-switches">
+        <label class="sp-switch">
+          <span>
+            <strong>Chế độ tối (Dark Mode)</strong>
+            <small>Kích hoạt <code>data-theme="dark"</code> và lưu trong LocalStorage.</small>
+          </span>
+          <input id="dark-mode-toggle" type="checkbox">
+        </label>
+        <label class="sp-switch">
+          <span>
+            <strong>Thông báo đề kiểm tra mới</strong>
+            <small>Cập nhật khi giảng viên mở đề mới.</small>
+          </span>
+          <input id="pref-exam" type="checkbox" checked>
+        </label>
+        <label class="sp-switch">
+          <span>
+            <strong>Thông báo điểm &amp; nhận xét</strong>
+            <small>Hiển thị khi bài làm đã được chấm.</small>
+          </span>
+          <input id="pref-grade" type="checkbox" checked>
+        </label>
+        <label class="sp-switch">
+          <span>
+            <strong>Thông báo tài khoản &amp; duyệt</strong>
+            <small>Dành cho quản trị viên khi có yêu cầu đăng ký.</small>
+          </span>
+          <input id="pref-account" type="checkbox" checked>
+        </label>
+        <label class="sp-switch">
+          <span>
+            <strong>Tóm tắt hoạt động qua email</strong>
+            <small>Tùy chọn mô phỏng (không gửi email thật).</small>
+          </span>
+          <input id="pref-digest" type="checkbox">
+        </label>
+      </div>
+
+      <div class="sp-form-actions">
+        <button type="button" class="btn" id="btn-save-prefs">Lưu tùy chọn thông báo</button>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
