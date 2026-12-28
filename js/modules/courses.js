@@ -56,7 +56,8 @@
       .sort((a, b) => a.order - b.order);
   const active = (c) => joined.has(String(c.id));
   const records = () => "enrollments?studentId=" + enc(user.id);
-  const lesson = (c) => "lesson-view.html?courseId=" + enc(c.id);
+  const lesson = (c) =>
+    "lesson-view.html?courseId=" + enc(c.id) + (demo ? "&demo=student" : "");
   el("demo").hidden = !demo || !!session?.user;
   ChemLayout.mount({
     role: user?.role || "guest",

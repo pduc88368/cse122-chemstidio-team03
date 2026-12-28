@@ -186,9 +186,17 @@ Chạy npm run api, mở [thư viện](pages/molecule-library.html) bằng Live 
 
 - Thử nước, nuoc, H2O hoặc H₂O. Chọn Thẳng để so sánh CO₂ và O₂. Xóa bộ lọc để xem đủ năm mẫu.
 - Chọn 2D để xem sơ đồ liên kết, dùng Tab hoặc chạm vào nguyên tử. Mô hình 3D hỗ trợ kéo, phím mũi tên, phóng to và đặt lại. Sơ đồ phẳng minh họa liên kết, không dùng để đo góc.
-- Thử từ khóa không khớp, tắt API rồi tải lại, bật lại và chọn Thử lại. Liên kết đăng nhập và bài học phụ thuộc TASK-26 và TASK-14.
+- Thử từ khóa không khớp, tắt API rồi tải lại, bật lại và chọn Thử lại. Đăng nhập chờ TASK-26. Học bài do TASK-14 cung cấp.
 
 [Thẻ TASK-13](https://trello.com/c/c18OXbKB) · [Mockup S03](design/mockups/sv1/task-04.svg)
+
+### Học bài tương tác · TASK-14
+
+Chạy npm run api và Live Server. Trên localhost, mở [khóa học mẫu](pages/courses.html?demo=student), đăng ký một khóa rồi chọn Vào học. Phiên sinh viên mẫu dùng ID 3. Đăng ký và tiến độ ghi vào db.json, nên dùng bản sao khi thử. Khi tích hợp TASK-26, cung cấp window.ChemSession.user và logout như TASK-12. JSON Server không thay thế kiểm soát quyền trên máy chủ.
+
+- [Trang bài học](pages/lesson-view.html) chỉ hiển thị bài đã xuất bản của khóa đã đăng ký. Chọn chương và bài, xoay phân tử, tra nguyên tố và xem hai thí nghiệm ảo từng bước.
+- Chọn Đánh dấu đã học và tải lại. Trang lưu completedAt trong lessonProgress theo studentId và lessonId. Chỉ tính bài đang xuất bản, mỗi bài một lần. Mở [bài liên kết trong nước và máy tính mol](pages/lesson-water.html) từ đầu trang để dùng học liệu TASK-10.
+- [Trello TASK-14](https://trello.com/c/sP3vTUzU) · [Thiết kế S04](design/mockups/sv1/task-04.svg)
 
 ### Cân bằng phương trình TASK-15
 
