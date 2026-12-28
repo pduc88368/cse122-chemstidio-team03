@@ -4,7 +4,7 @@ Bài tập lớn **BTL-05 · CSE122 – Phát triển ứng dụng Web cơ bản
 
 ChemStudio giúp giảng viên dựng học liệu Hóa học trực quan (mô hình phân tử, mô phỏng phản ứng, cân bằng phương trình) và giúp sinh viên học dễ hiểu, sinh động. Sản phẩm là **website frontend nhiều trang, nhiều vai trò**, sử dụng **mock API (JSON Server)**.
 
-> TASK-28 · Bảng kiểm kê ghi nhận các tệp trên `dev` tại `e2afd0c`. Việc có tệp HTML chưa xác nhận mọi chức năng đã qua kiểm thử.
+> Cập nhật bảng kiểm kê sau khi toàn bộ 23/23 màn hình (bao gồm PR #36 – S10) đã được gộp vào nhánh `dev` (28/12/2026). Việc có tệp HTML chưa xác nhận mọi chức năng đã qua kiểm thử runtime đa trình duyệt.
 
 ## Mục lục
 
@@ -249,33 +249,43 @@ Chạy `npm run api` và mở [trang S05](pages/equation-balancer.html?demo=stud
 
 Tổng cộng **23 màn hình** (SV1: 8 · SV2: 4 · SV3: 11). Chi tiết thành phần, trạng thái bắt buộc và liên kết dữ liệu xem tại [docs/screen-list.md](docs/screen-list.md).
 
-| Mã | Vai trò | Màn hình | Tệp HTML | CRUD | Phụ trách | Trello | Trên `dev` tại `e2afd0c` |
+| Mã | Vai trò | Màn hình | Tệp HTML | CRUD | Phụ trách | Trello | Trên `dev` (28/12/2026) |
 |---|---|---|---|---|---|---|---|
 | S01 | Khách | Trang chủ | `index.html` | R | SV1 | [TASK-11](https://trello.com/c/t8kLKzA9) | [Có tệp](index.html) |
-| S02 | Khách | Danh sách khóa học | `pages/courses.html` | R/C | SV1 | TASK-12 | [Có tệp](pages/courses.html) |
-| S03 | Khách | Thư viện phân tử | `pages/molecule-library.html` | R | SV1 | TASK-13 | [Có tệp](pages/molecule-library.html) |
-| S04 | Sinh viên | Học bài tương tác | `pages/lesson-view.html` | R/C/U | SV1 | TASK-14 | [Có tệp](pages/lesson-view.html) |
-| S05 | Sinh viên | Cân bằng phương trình | `pages/equation-balancer.html` | R/C/U | SV1 | TASK-15 | [Có tệp](pages/equation-balancer.html) |
-| S06 | Sinh viên | Làm bài tập | `pages/practice.html` | R/C | SV1 | TASK-16 | [Có tệp](pages/practice.html) |
-| S07 | Sinh viên | Làm đề kiểm tra | `pages/exam-taking.html` | R/C | SV1 | TASK-17 | [Có tệp](pages/exam-taking.html) |
-| S08 | Sinh viên | Bảng điểm & tiến độ | `pages/my-progress.html` | R | SV1 | TASK-18 | [Có tệp](pages/my-progress.html) |
+| S02 | Khách | Danh sách khóa học | `pages/courses.html` | R/C | SV1 | [TASK-12](https://trello.com/c/1yiNMQvf) | [Có tệp](pages/courses.html) |
+| S03 | Khách | Thư viện phân tử | `pages/molecule-library.html` | R | SV1 | [TASK-13](https://trello.com/c/c18OXbKB) | [Có tệp](pages/molecule-library.html) |
+| S04 | Sinh viên | Học bài tương tác | `pages/lesson-view.html` | R/C/U | SV1 | [TASK-14](https://trello.com/c/sP3vTUzU) | [Có tệp](pages/lesson-view.html) |
+| S05 | Sinh viên | Cân bằng phương trình | `pages/equation-balancer.html` | R/C/U | SV1 | [TASK-15](https://trello.com/c/w3YypBSL) | [Có tệp](pages/equation-balancer.html) |
+| S06 | Sinh viên | Làm bài tập | `pages/practice.html` | R/C | SV1 | [TASK-16](https://trello.com/c/ogaiZR6H) | [Có tệp](pages/practice.html) |
+| S07 | Sinh viên | Làm đề kiểm tra | `pages/exam-taking.html` | R/C | SV1 | [TASK-17](https://trello.com/c/VXYOdJSP) | [Có tệp](pages/exam-taking.html) |
+| S08 | Sinh viên | Bảng điểm & tiến độ | `pages/my-progress.html` | R | SV1 | [TASK-18](https://trello.com/c/jfXc4UTs) | [Có tệp](pages/my-progress.html) |
 | S09 | Giảng viên | Soạn bài giảng | `pages/lesson-editor.html` | C/R/U/D | SV2 | TASK-19 | [Có tệp](pages/lesson-editor.html) |
-| S10 | Giảng viên | Thiết kế phân tử | `pages/molecule-editor.html` | C/R/U/D | SV2 | TASK-20 | Chờ PR #36 |
+| S10 | Giảng viên | Thiết kế phân tử | `pages/molecule-editor.html` | C/R/U/D | SV2 | TASK-20 | [Có tệp](pages/molecule-editor.html) (PR #36) |
 | S11 | Giảng viên | Quản lý bài & chấm | `pages/assignment-manager.html` | C/R/U | SV2 | TASK-21 | [Có tệp](pages/assignment-manager.html) |
 | S12 | Giảng viên | Thống kê lớp học | `pages/class-stats.html` | R | SV2 | TASK-22 | [Có tệp](pages/class-stats.html) |
-| S13 | Quản trị viên | Quản lý tài khoản | `pages/admin-users.html` | C/R/U/D | SV3 | TASK-23 | [Có tệp](pages/admin-users.html) |
-| S14 | Quản trị viên | Quản lý chương | `pages/admin-topics.html` | C/R/U/D | SV3 | TASK-24 | [Có tệp](pages/admin-topics.html) |
-| S15 | Quản trị viên | Bảng điều khiển admin | `pages/admin-dashboard.html` | R/U | SV3 | TASK-25 | [Có tệp](pages/admin-dashboard.html) |
-| S16 | Dùng chung | Đăng nhập | `pages/login.html` | R | SV3 | TASK-26 | [Có tệp](pages/login.html) |
-| S17 | Dùng chung | Đăng ký | `pages/register.html` | C | SV3 | TASK-26 | [Có tệp](pages/register.html) |
-| S18 | Dùng chung | Quên mật khẩu | `pages/forgot-password.html` | C | SV3 | TASK-26 | [Có tệp](pages/forgot-password.html) |
-| S19 | Dùng chung | 403 Không có quyền | `pages/403.html` | – | SV3 | TASK-26 | [Có tệp](pages/403.html) |
-| S20 | Dùng chung | Hồ sơ cá nhân | `pages/profile.html` | R/U | SV3 | TASK-27 | [Có tệp](pages/profile.html) |
-| S21 | Dùng chung | Cài đặt | `pages/settings.html` | R/U | SV3 | TASK-27 | [Có tệp](pages/settings.html) |
-| S22 | Dùng chung | Thông báo | `pages/notifications.html` | R/U | SV3 | TASK-27 | [Có tệp](pages/notifications.html) |
-| S23 | Dùng chung | 404 Không tìm thấy trang | `pages/404.html` | – | SV3 | TASK-27 | [Có tệp](pages/404.html) |
+| S13 | Quản trị viên | Quản lý tài khoản | `pages/admin-users.html` | C/R/U/D | SV3 | [TASK-23](https://trello.com/c/7GSF13h1) | [Có tệp](pages/admin-users.html) (PR #29) |
+| S14 | Quản trị viên | Quản lý chương | `pages/admin-topics.html` | C/R/U/D | SV3 | [TASK-24](https://trello.com/c/BebJLvnW) | [Có tệp](pages/admin-topics.html) (PR #30) |
+| S15 | Quản trị viên | Bảng điều khiển admin | `pages/admin-dashboard.html` | R/U | SV3 | [TASK-25](https://trello.com/c/c4sSFqZv) | [Có tệp](pages/admin-dashboard.html) (PR #32) |
+| S16 | Dùng chung | Đăng nhập | `pages/login.html` | R | SV3 | [TASK-26](https://trello.com/c/cadTpCs8) | [Có tệp](pages/login.html) (PR #33) |
+| S17 | Dùng chung | Đăng ký | `pages/register.html` | C | SV3 | [TASK-26](https://trello.com/c/cadTpCs8) | [Có tệp](pages/register.html) (PR #33) |
+| S18 | Dùng chung | Quên mật khẩu | `pages/forgot-password.html` | C | SV3 | [TASK-26](https://trello.com/c/cadTpCs8) | [Có tệp](pages/forgot-password.html) (PR #33) |
+| S19 | Dùng chung | 403 Không có quyền | `pages/403.html` | – | SV3 | [TASK-26](https://trello.com/c/cadTpCs8) | [Có tệp](pages/403.html) (PR #33) |
+| S20 | Dùng chung | Hồ sơ cá nhân | `pages/profile.html` | R/U | SV3 | [TASK-27](https://trello.com/c/5DpfKpNj) | [Có tệp](pages/profile.html) (PR #34) |
+| S21 | Dùng chung | Cài đặt | `pages/settings.html` | R/U | SV3 | [TASK-27](https://trello.com/c/5DpfKpNj) | [Có tệp](pages/settings.html) (PR #34) |
+| S22 | Dùng chung | Thông báo | `pages/notifications.html` | R/U | SV3 | [TASK-27](https://trello.com/c/5DpfKpNj) | [Có tệp](pages/notifications.html) (PR #34) |
+| S23 | Dùng chung | 404 Không tìm thấy trang | `pages/404.html` | – | SV3 | [TASK-27](https://trello.com/c/5DpfKpNj) | [Có tệp](pages/404.html) (PR #34) |
 
-Xem [hướng dẫn soạn bài](docs/lesson-editor.md), [quản lý bài](docs/assignment-manager.md), [thống kê](docs/class-stats.md) và [sinh câu hỏi](docs/ai-question-gen.md).
+Xem [hướng dẫn soạn bài](docs/lesson-editor.md), [quản lý bài](docs/assignment-manager.md), [thống kê](docs/class-stats.md), [sinh câu hỏi](docs/ai-question-gen.md) và [báo cáo kiểm thử v1](docs/qa-report-v1.md).
+
+### Nhóm màn hình Quản trị viên & Dùng chung (SV3 · TASK-23 → TASK-27)
+
+Chạy `npm run api` và mở từng trang bằng Live Server trên localhost. Tất cả trang dùng `ChemLayout`, `window.api`, biến màu TASK-03 và hỗ trợ **chế độ sáng / tối** (`data-theme="dark"` lưu `localStorage`).
+
+- **TASK-23 · Quản lý tài khoản ([`pages/admin-users.html`](pages/admin-users.html)):** kèm `css/admin-users.css`, `js/modules/admin-users.js`. Thử tìm kiếm tiếng Việt không dấu, lọc vai trò/trạng thái, thêm/sửa tài khoản (`POST`/`PATCH /users`), gán vai trò, duyệt / từ chối / vô hiệu hóa / kích hoạt lại qua hộp thoại xác nhận `<dialog>`, bảo vệ admin cuối cùng và xóa vĩnh viễn chỉ cho tài khoản `disabled`/`rejected`. ([PR #29](https://github.com/pduc88368/se122-chemstudio--team03/pull/29) · [Trello](https://trello.com/c/7GSF13h1))
+- **TASK-24 · Quản lý chương ([`pages/admin-topics.html`](pages/admin-topics.html)):** kèm `css/admin-topics.css`, `js/modules/admin-topics.js`. Thử lọc theo khóa học/trạng thái, thêm/sửa chương (`POST`/`PATCH /chapters`), hủy/lưu trữ/khôi phục có xác nhận, kéo thả hoặc bấm `↑ / ↓` để sắp xếp thứ tự chương và bài giảng trong từng chương (`PATCH /lessons/:id`). ([PR #30](https://github.com/pduc88368/se122-chemstudio--team03/pull/30) · [Trello](https://trello.com/c/BebJLvnW))
+- **TASK-25 · Bảng điều khiển quản trị ([`pages/admin-dashboard.html`](pages/admin-dashboard.html)):** kèm `css/admin-dashboard.css`, `js/modules/admin-dashboard.js`. Xem 4 thẻ KPI, thanh tỷ lệ người dùng theo vai trò, biểu đồ cột SVG (**Bài nộp** / **Học liệu**), 5 lượt làm bài gần đây và chỉnh cấu hình hệ thống (`PUT /settings`) có validation và khôi phục đã lưu. ([PR #32](https://github.com/pduc88368/se122-chemstudio--team03/pull/32) · [Trello](https://trello.com/c/c4sSFqZv))
+- **TASK-26 · Xác thực & phân quyền ([`pages/login.html`](pages/login.html), [`register.html`](pages/register.html), [`forgot-password.html`](pages/forgot-password.html), [`403.html`](pages/403.html)):** kèm `css/auth.css`, `js/modules/auth.js` (`window.ChemAuth`). Dùng 5 chip tài khoản mẫu (`Demo123!`) để thử đăng nhập theo vai trò / chờ duyệt / bị khóa; lưu phiên vào `localStorage` (`chemstudio-session`); đăng ký kiểm tra email trùng & tạo tài khoản chờ duyệt; quên mật khẩu gửi thông báo cho Admin; chặn sai vai trò chuyển tới `403.html`. ([PR #33](https://github.com/pduc88368/se122-chemstudio--team03/pull/33) · [Trello](https://trello.com/c/cadTpCs8))
+- **TASK-27 · Màn hình dùng chung ([`pages/profile.html`](pages/profile.html), [`settings.html`](pages/settings.html), [`notifications.html`](pages/notifications.html), [`404.html`](pages/404.html)):** kèm `css/shared-pages.css`, `js/modules/shared-pages.js`. Xem/sửa hồ sơ cá nhân (`PATCH /users/:id`), đổi mật khẩu, công tắc Dark Mode & tùy chọn thông báo, lọc & đánh dấu đã đọc thông báo (`PATCH /notifications/:id`), trang lỗi 404 kèm minh họa phân tử H₂O SVG. Khi chưa đăng nhập, trang tự dùng tài khoản mẫu `#3` để xem thử. ([PR #34](https://github.com/pduc88368/se122-chemstudio--team03/pull/34) · [Trello](https://trello.com/c/5DpfKpNj))
 
 ## Kiểm tra video OBS (`SVx-yy-screen-name.mp4`)
 
