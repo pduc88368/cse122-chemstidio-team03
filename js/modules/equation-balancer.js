@@ -1,6 +1,10 @@
 (() => {
   const $ = (id) => document.getElementById(id);
-  const session = window.ChemSession;
+  const account = window.ChemAuth?.getSession();
+  const session = window.ChemSession || (account && {
+    user: account,
+    logout: () => { window.ChemAuth.clearSession(); location.assign("login.html"); },
+  });
   const local = (host) => ["localhost", "127.0.0.1", "[::1]"].includes(host);
   const demo =
     !session &&
@@ -197,13 +201,16 @@
   }
 
   const form = document.querySelector("#balancer form");
+  const assistant = window.ChemBalancerAssistant({ user, loadHistory });
   let revision = 0,
     request = 0;
   function clearResult() {
     revision++;
+    assistant.clear();
     $("output").hidden = true;
     $("notice").textContent = "";
     $("error").textContent = "";
+    $("model").removeAttribute("aria-invalid");
     for (const id of ["left", "right"]) $(id).removeAttribute("aria-invalid");
   }
   form.onreset = form.oninput = clearResult;
@@ -251,12 +258,12 @@
         ...items.map((x) => {
           const btn = node("button", x.result + "  ·  Dùng lại");
           btn.onclick = () => fill(x.left, x.right);
-          return btn;
+          return assistant.historyItem(x, btn);
         }),
       );
       $("status").textContent = items.length
         ? ""
-        : "Chưa có phương trình nào. Kết quả sẽ được lưu tự động.";
+        : "Chưa có phương trình nào. Nút Cân bằng tự lưu kết quả. Lời giải của trợ lý chỉ lưu sau khi bạn chấp nhận.";
     } catch {
       if (current === request)
         $("status").textContent =
@@ -270,10 +277,15 @@
     const current = revision,
       left = $("left").value.trim(),
       right = $("right").value.trim();
-    let field = $("left"),
+    let field = null,
       result;
+    const explain = e.submitter === $("explain");
+    let reactants;
     try {
+      if (explain) { field = $("model"); assistant.validate(); }
+      field = $("left");
       const a = parseSide(left);
+      reactants = a.map(x => x.formula);
       field = $("right");
       const b = parseSide(right);
       field = null;
@@ -283,6 +295,11 @@
       field?.setAttribute("aria-invalid", "true");
       field?.focus();
       return;
+    }
+    if (explain) {
+      const atoms = Array.from($("atoms").rows, row =>
+        Array.from(row.cells, cell => cell.textContent));
+      return assistant.start({left, right, result, reactants, atoms});
     }
     $("notice").textContent = "Đang lưu…";
     try {
