@@ -4,7 +4,7 @@ Bài tập lớn **BTL-05 · CSE122 – Phát triển ứng dụng Web cơ bản
 
 ChemStudio giúp giảng viên dựng học liệu Hóa học trực quan (mô hình phân tử, mô phỏng phản ứng, cân bằng phương trình) và giúp sinh viên học dễ hiểu, sinh động. Sản phẩm là **website frontend nhiều trang, nhiều vai trò**, sử dụng **mock API (JSON Server)**.
 
-> **Trạng thái cập nhật (`docs/final` – TASK-30):** Tài liệu này tổng hợp hiện trạng từ nhánh `dev` (commit `2138ab5`) và đối chiếu 7 Pull Request đang mở tính đến **25/12/2026**. Các mục chưa có liên kết chính thức hoặc chưa có video OBS được đánh dấu rõ để nhóm bổ sung trước khi gộp `dev → main`.
+> TASK-28 · Bảng kiểm kê ghi nhận các tệp trên `dev` tại `e2afd0c`. Việc có tệp HTML chưa xác nhận mọi chức năng đã qua kiểm thử.
 
 ## Mục lục
 
@@ -34,14 +34,13 @@ Tài liệu chi tiết: [docs/team-assignment.md](docs/team-assignment.md) · [d
 |---|---|---|
 | GitHub Repository | https://github.com/pduc88368/se122-chemstudio--team03 | Hoạt động |
 | Bảng công việc Trello | https://trello.com/b/ihLLrFIX | Hoạt động |
-| Figma – Design System (TASK-03) | https://www.figma.com/design/DhQTm7bmYsMsuelvJCQWWL/ChemStudio?node-id=2-116 | Có ở PR #8 (`design/task-03-completion`) |
+| Figma – Design System (TASK-03) | https://www.figma.com/design/DhQTm7bmYsMsuelvJCQWWL/ChemStudio?node-id=2-116 | Xem design/figma-link.txt |
 | Figma – Khách & Sinh viên (TASK-04, SV1) | https://www.figma.com/design/VnnNO4kCYEaryOn7X02Eap/ChemStudio---TASK-04-Mockups--SV1--Kh%C3%A1ch---Sinh-vi%C3%AAn-?node-id=32-5 | Đã có link ([design/mockups/sv1/README.md](design/mockups/sv1/README.md)) |
-| Figma – Giảng viên (TASK-05, SV2) | _Chưa có link Figma trực tuyến_ (có tệp `.fig` & `prototype.html` ở PR #1) | Cần bổ sung link Figma |
-| Figma – Quản trị & Dùng chung (TASK-06, SV3) | _Chưa có link Figma trực tuyến_ | Cần bổ sung link Figma & hoàn thiện tệp mockup |
-| Bản demo (GitHub Pages) | _Cập nhật khi hoàn tất TASK-29_ | Chưa phát hành |
-| Thư mục / Playlist video OBS | _Cập nhật link Drive/YouTube tại đây_ | **0/23 video** trên repo (xem bảng kiểm tra bên dưới) |
+| Giảng viên (TASK-05) | [Tệp Figma](design/mockups/sv2/ChemStudio-TASK-05.fig) · [Bản mẫu](design/mockups/sv2/prototype.html) | Chưa xác nhận link trực tuyến |
+| Quản trị và dùng chung (TASK-06) | [Mockup HTML](design/mockups/sv3/README.md) | Chưa xác nhận link Figma |
+| Video OBS | Chưa có danh sách liên kết trong bảng dưới | Cần bổ sung |
 
-> Lưu ý: Tệp [design/figma-link.txt](design/figma-link.txt) trên nhánh `dev` hiện vẫn là placeholder `(dán link Figma của nhóm vào đây)`. Nhóm cần cập nhật đồng bộ sau khi merge PR #8 và bổ sung link TASK-05, TASK-06.
+Tham khảo [danh mục thiết kế](design/figma-link.txt).
 
 ## Cấu trúc thư mục
 
@@ -74,7 +73,7 @@ se122-chemstudio--team03/
 │   ├── style.css             # CSS Variables & component dùng chung
 │   └── responsive.css        # Responsive breakpoints
 ├── js/
-│   ├── api.js                # Wrapper gọi mock API (bản đầy đủ ở PR #7)
+│   ├── api.js                # Wrapper gọi mock API
 │   ├── main.js               # Script khởi tạo chung
 │   └── modules/              # Các module chức năng (phân tử, bảng tuần hoàn, ...)
 ├── pages/                    # Các trang HTML S02–S23
@@ -127,9 +126,9 @@ curl http://localhost:3000/molecules
 
 ### 5. Trạng thái dữ liệu `db.json` & `js/api.js`
 
-- **Trên nhánh `dev` hiện tại:** `db.json` mới có khung 13 nhóm rỗng (`users`, `courses`, `chapters`, `lessons`, `elements`, `molecules`, `assignments`, `exams`, `questions`, `attempts`, `notifications`, `balancerHistory`, `settings`).
-- **Trên PR #7 (`feature/mock-api` – đang chờ duyệt):** bổ sung **63 bản ghi giả lập** (`users: 8`, `courses: 5`, `chapters: 5`, `lessons: 5`, `elements: 6`, `molecules: 5`, `assignments: 5`, `exams: 5`, `questions: 5`, `attempts: 7`, `notifications: 7`, `balancerHistory: 0`, `settings: object`) và wrapper `window.api` hỗ trợ `get`, `post`, `put`, `patch`, `delete`, sự kiện `api:loading` / `api:error`, tùy chọn `{ signal }`.
-- **Tài khoản demo (sau khi merge PR #7):**
+Dữ liệu mẫu trong [db.json](db.json) gồm 15 nhóm. Xem [API dùng chung](#api-dùng-chung-task-07) để gọi API và xử lý lỗi.
+
+**Tài khoản thử cục bộ**
 
 | Email | Vai trò | Mật khẩu mẫu |
 |---|---|---|
@@ -146,40 +145,137 @@ curl http://localhost:3000/molecules
 | `Port 3000 is already in use` | Tắt tiến trình cũ đang dùng cổng 3000, hoặc chạy `npx json-server --watch db.json --port 3001` và đặt `window.CHEM_API_URL = "http://localhost:3001"` trước khi nạp `js/api.js`. |
 | `json-server` không được nhận diện | Chạy lại `npm install` tại thư mục gốc (nơi có `package.json`). |
 | Không tải được JSON / lỗi CORS | Đảm bảo mở trang qua Live Server (`http://127.0.0.1:5500`), không mở bằng `file://`. |
-| Đã ghi nhầm dữ liệu vào `db.json` | Khôi phục bằng `git checkout -- db.json` trước khi commit. |
+| Đã ghi nhầm dữ liệu | Dừng API, sao lưu `db.json` và so sánh bằng `git diff -- db.json` trước khi sửa. |
+
+### Trang chủ TASK-11
+
+Mở [index.html](index.html) bằng Live Server từ thư mục gốc. Trang đọc [dữ liệu mẫu](assets/data/home.json) qua HTTP, độc lập với JSON Server. Mở trực tiếp bằng file:// có thể khiến trình duyệt chặn tải JSON.
+
+- Chọn H₂O, CO₂ hoặc O₂ để xem cấu trúc. Mở bài học thử, chọn đáp án và đọc phản hồi.
+- Tìm “huu co” để lọc không dấu. Tìm “xyz” rồi xóa bộ lọc để kiểm tra trạng thái rỗng. Nếu tải dữ liệu thất bại, chọn **Thử lại**.
+- Mở đề cương và chọn **Đăng ký học**. Biểu mẫu kiểm tra email và chỉ lưu tên khóa trong localStorage. Chức năng tạo tài khoản thuộc TASK-26.
+- [Thẻ Trello](https://trello.com/c/t8kLKzA9) · [Thiết kế](https://www.figma.com/design/VnnNO4kCYEaryOn7X02Eap?node-id=32-5)
+
+### Danh sách khóa học TASK-12
+
+Chạy npm run api rồi mở [Danh sách khóa học](pages/courses.html) bằng Live Server. Thử tìm “huu co”, chọn học kỳ và mở đề cương. Dữ liệu lấy từ courses và chapters. Khi thiếu semester, 5 khóa mẫu dùng học kỳ minh họa (1, 2, 5 thuộc kỳ 1, còn lại kỳ 2).
+
+Trên localhost, [thử vai trò sinh viên mẫu](pages/courses.html?demo=student) với ID 3. Đánh dấu xác nhận rồi đăng ký. JSON Server ghi vào enrollments trong db.json. Tải lại để kiểm tra nút Vào học. Dùng bản sao dữ liệu khi thử, không commit dữ liệu thử nghiệm.
+
+Tích hợp TASK-26 bằng cách cung cấp window.ChemSession gồm user (id, role, status) và logout trước courses.js. Khách đến login.html hoặc register.html, sinh viên đã đăng ký đến lesson-view.html?courseId=… (TASK-14). Các trang đích và xác thực do task riêng triển khai. JSON Server chỉ dùng để mô phỏng, chưa đảm bảo phân quyền hoặc tính duy nhất giữa các thiết bị.
+
+[Thẻ TASK-12](https://trello.com/c/1yiNMQvf) · [Mockup S02](design/mockups/sv1/task-04.svg)
+
+### Làm đề kiểm tra TASK-17
+
+Chạy `npm run api` và mở [Làm đề](pages/exam-taking.html?demo=student) bằng Live Server trên localhost. Khi chưa có ChemSession, demo cục bộ dùng sinh viên 3 thuộc HH01. Chọn đề chưa nộp. Trong db.json ban đầu, đề 1 đã chấm và đề 5 đang chờ chấm.
+
+- Trang đọc exams, questions và attempts. Chỉ mở đề published hoặc open đúng lớp, trong thời gian cho phép. Đồng hồ dùng hạn sớm hơn giữa thời lượng và hạn đóng đề.
+- Chọn đáp án, chuyển câu và tải lại để thử khôi phục bản nháp trên cùng trình duyệt. Mỗi sinh viên có một bản nháp đang làm. Khi trang đóng, đồng hồ vẫn tính theo thời gian thực và bài hết giờ được gửi lúc mở lại.
+- Xác nhận nộp hoặc để hết giờ. Trang gửi POST attempts với examId, studentId, answers, submittedAt, score null và status submitted. Câu bỏ trống có optionIndex null. Khi giảng viên chấm, tải lại để xem điểm và nhận xét.
+- Nếu mất phản hồi, thử lại để kiểm tra lượt đã nộp trước khi gửi. Web Locks phối hợp các tab cùng nguồn khi trình duyệt hỗ trợ. JSON Server mô phỏng không thể bảo đảm duy nhất giữa nhiều thiết bị. Máy chủ thực tế cần xác thực, kiểm soát thời hạn, loại đáp án đúng khỏi dữ liệu đề và ràng buộc duy nhất theo sinh viên và đề.
+
+[Thẻ TASK-17](https://trello.com/c/VXYOdJSP) · [Mockup S07](design/mockups/sv1/task-04.svg)
+
+## API dùng chung (TASK-07)
+
+Sau khi chạy `npm run api`, nạp `js/api.js` trước script của trang.
+Nếu cần đổi máy chủ, đặt `window.CHEM_API_URL` trước khi nạp.
+Ví dụ trong thư mục `pages/`
+
+```html
+<p id="status" role="status"></p>
+<script src="../js/api.js"></script>
+<script type="module">
+  const status = document.querySelector("#status");
+  window.addEventListener("api:loading", ({ detail }) => {
+    status.setAttribute("aria-busy", String(detail.loading));
+    if (detail.loading) status.textContent = "Đang tải…";
+  });
+  try {
+    const lessons = await window.api.get("lessons?chapterId=1");
+    status.textContent = lessons.length ? lessons[0].title : "Chưa có bài giảng";
+  } catch (error) {
+    status.textContent = error.status ? error.message : "Kiểm tra kết nối đến API";
+  }
+</script>
+```
+
+- `api.post("lessons", data)` tạo mới. Dùng `api.put("lessons/1", data)` để thay toàn bộ hoặc `api.patch("lessons/1", changes)` để sửa một phần. `api.delete("lessons/1")` xóa bản ghi. Các thao tác ghi làm thay đổi trực tiếp `db.json`.
+- Mỗi hàm trả về Promise, nhận thêm tùy chọn cuối `{ signal }` để hủy. Sự kiện `api:loading` kết thúc khi mọi yêu cầu đã xong. `api:error` chứa `detail.error`, `method` và `path`, bỏ qua thao tác hủy.
+- ID dạng số. `correctIndex` và `optionIndex` tính từ 0. Điểm theo thang 10, `null` khi chờ chấm.
+- Tài khoản thử gồm `demo1@example.test` (admin), `demo2@example.test` (teacher), `demo3@example.test` (student), mật khẩu mẫu `Demo123!`. Chỉ dùng dữ liệu giả trên máy cá nhân vì JSON Server không kiểm soát quyền truy cập.
+
+### Làm bài tập TASK-16
+
+Chạy `npm run api`, mở [Luyện tập](pages/practice.html?demo=student) bằng Live Server trên localhost. Khi chưa có ChemSession, demo cục bộ sử dụng sinh viên 3, lớp HH01.
+
+- Tự luyện có 3 câu nhập số và lời giải, không gửi điểm. Nhập 0,10 cho bài NaCl đầu tiên. Máy tính dùng ChemPeriodicTable của TASK-10. Thử NaCl, 5,844 g và 250 mL để nhận 0,1 mol và 0,4 mol/L.
+- Chọn chương để làm bài đã công bố cho lớp và còn hạn. Trang đọc chapters, assignments, questions và elements. Sau câu cuối, trang gửi POST attempts gồm studentId, assignmentId, answers, score (0–10), status graded và submittedAt. Làm lại tạo lượt mới. Đổi bài sẽ bỏ câu trả lời chưa lưu.
+- Thử bỏ trống, nhập công thức sai hoặc thể tích 0. Tắt API để thử tải lỗi, bật lại và chọn Thử lại. Nếu lỗi lưu, chọn Thử lưu lại trước khi đổi bài.
+- Phần lọc theo lớp và chấm điểm chạy trên trình duyệt cho bản mô phỏng. Khi triển khai thực tế, máy chủ cần xác thực, kiểm tra quyền, hạn và chấm điểm.
+
+[Thẻ TASK-16](https://trello.com/c/ogaiZR6H) · [Mockup S06](design/mockups/sv1/task-04.svg)
+
+### Thư viện phân tử TASK-13
+
+Chạy npm run api, mở [thư viện](pages/molecule-library.html) bằng Live Server hoặc chọn Thư viện phân tử trên trang chủ. Trang dùng API molecules và elements, ChemLayout và [module TASK-09](docs/molecule-module.md). Năm bản ghi mẫu chưa có trường công khai nên được hiển thị. Bộ lọc phía trình duyệt không thay cho kiểm soát quyền ở máy chủ.
+
+- Thử nước, nuoc, H2O hoặc H₂O. Chọn Thẳng để so sánh CO₂ và O₂. Xóa bộ lọc để xem đủ năm mẫu.
+- Chọn 2D để xem sơ đồ liên kết, dùng Tab hoặc chạm vào nguyên tử. Mô hình 3D hỗ trợ kéo, phím mũi tên, phóng to và đặt lại. Sơ đồ phẳng minh họa liên kết, không dùng để đo góc.
+- Thử từ khóa không khớp, tắt API rồi tải lại, bật lại và chọn Thử lại. Đăng nhập chờ TASK-26. Học bài do TASK-14 cung cấp.
+
+[Thẻ TASK-13](https://trello.com/c/c18OXbKB) · [Mockup S03](design/mockups/sv1/task-04.svg)
+
+### Học bài tương tác · TASK-14
+
+Chạy npm run api và Live Server. Trên localhost, mở [khóa học mẫu](pages/courses.html?demo=student), đăng ký một khóa rồi chọn Vào học. Phiên sinh viên mẫu dùng ID 3. Đăng ký và tiến độ ghi vào db.json, nên dùng bản sao khi thử. Khi tích hợp TASK-26, cung cấp window.ChemSession.user và logout như TASK-12. JSON Server không thay thế kiểm soát quyền trên máy chủ.
+
+- [Trang bài học](pages/lesson-view.html) chỉ hiển thị bài đã xuất bản của khóa đã đăng ký. Chọn chương và bài, xoay phân tử, tra nguyên tố và xem hai thí nghiệm ảo từng bước.
+- Chọn Đánh dấu đã học và tải lại. Trang lưu completedAt trong lessonProgress theo studentId và lessonId. Chỉ tính bài đang xuất bản, mỗi bài một lần. Mở [bài liên kết trong nước và máy tính mol](pages/lesson-water.html) từ đầu trang để dùng học liệu TASK-10.
+- [Trello TASK-14](https://trello.com/c/sP3vTUzU) · [Thiết kế S04](design/mockups/sv1/task-04.svg)
+
+### Cân bằng phương trình TASK-15
+
+Chạy `npm run api` và mở [trang S05](pages/equation-balancer.html?demo=student) bằng Live Server trên localhost. Khi chưa tích hợp ChemSession, tham số demo=student chỉ dùng trên máy cục bộ với sinh viên mẫu 3. JSON Server giả lập không kiểm soát quyền ở máy chủ.
+
+- Chọn Fe + O₂ → Fe₂O₃ rồi bấm Cân bằng. Kiểm tra tỉ lệ 4 : 3 : 2 và số nguyên tử mỗi vế (4 Fe, 6 O). Thử sao chép và dùng lại từ lịch sử.
+- Nhập tối đa 8 chất trung hòa mỗi vế, không kèm hệ số. Hỗ trợ ngoặc tròn, ngoặc vuông và chỉ số Unicode. Chưa hỗ trợ ion, hiđrat hoặc hệ có nhiều tỉ lệ độc lập. Công cụ kiểm tra bảo toàn nguyên tử, không dự đoán phản ứng có xảy ra hay không.
+- Thử Xx, ngoặc sai hoặc thiếu nguyên tố ở một vế. Tắt API để kiểm tra lỗi lưu, bật lại rồi thử lại. GET và POST balancerHistory dùng studentId, left, right, result, createdAt. Trang hiển thị 5 kết quả mới nhất của sinh viên.
+
+[Thẻ TASK-15](https://trello.com/c/w3YypBSL) · [Mockup S05](design/mockups/sv1/task-04.svg)
 
 ## Bảng kiểm kê màn hình (cập nhật)
 
 Tổng cộng **23 màn hình** (SV1: 8 · SV2: 4 · SV3: 11). Chi tiết thành phần, trạng thái bắt buộc và liên kết dữ liệu xem tại [docs/screen-list.md](docs/screen-list.md).
 
-| Mã | Vai trò | Màn hình | Tệp HTML | CRUD | Phụ trách | Trello | Trạng thái hiện tại (25/12/2026) |
+| Mã | Vai trò | Màn hình | Tệp HTML | CRUD | Phụ trách | Trello | Trên `dev` tại `e2afd0c` |
 |---|---|---|---|---|---|---|---|
-| S01 | Khách | Trang chủ | `index.html` | R | SV1 | [TASK-11](https://trello.com/c/t8kLKzA9) | 🟡 Có PR #6 đang mở (`feature/index`) |
-| S02 | Khách | Danh sách khóa học | `pages/courses.html` | R/C | SV1 | TASK-12 | ⚪ Chưa có code trên repo |
-| S03 | Khách | Thư viện phân tử | `pages/molecule-library.html` | R | SV1 | TASK-13 | ⚪ Chưa có code trên repo |
-| S04 | Sinh viên | Học bài tương tác | `pages/lesson-view.html` | R/C/U\* | SV1 | TASK-14 | ⚪ Chưa có code trên repo |
-| S05 | Sinh viên | Cân bằng phương trình | `pages/equation-balancer.html` | R/C/U | SV1 | TASK-15 | ⚪ Chưa có code trên repo |
-| S06 | Sinh viên | Làm bài tập | `pages/practice.html` | R/C | SV1 | TASK-16 | ⚪ Chưa có code trên repo |
-| S07 | Sinh viên | Làm đề kiểm tra | `pages/exam-taking.html` | R/C | SV1 | TASK-17 | ⚪ Chưa có code trên repo |
-| S08 | Sinh viên | Bảng điểm & tiến độ | `pages/my-progress.html` | R | SV1 | TASK-18 | ⚪ Chưa có code trên repo |
-| S09 | Giảng viên | Soạn bài giảng | `pages/lesson-editor.html` | C/R/U/D | SV2 | TASK-19 | ⚪ Chưa có code (có mockup tại PR #1) |
-| S10 | Giảng viên | Thiết kế phân tử | `pages/molecule-editor.html` | C/R/U/D | SV2 | TASK-20 | ⚪ Chưa có code (có mockup tại PR #1) |
-| S11 | Giảng viên | Quản lý bài & chấm | `pages/assignment-manager.html` | C/R/U | SV2 | TASK-21 | ⚪ Chưa có code (có mockup tại PR #1) |
-| S12 | Giảng viên | Thống kê lớp học | `pages/class-stats.html` | R | SV2 | TASK-22 | ⚪ Chưa có code (có mockup tại PR #1) |
-| S13 | Quản trị viên | Quản lý tài khoản | `pages/admin-users.html` | C/R/U/D | SV3 | TASK-23 | ⚪ Chưa có code (mockup `sv3/` đang rỗng 1 byte) |
-| S14 | Quản trị viên | Quản lý chương | `pages/admin-topics.html` | C/R/U/D | SV3 | TASK-24 | ⚪ Chưa có code (mockup `sv3/` đang rỗng 1 byte) |
-| S15 | Quản trị viên | Bảng điều khiển admin | `pages/admin-dashboard.html` | R/U | SV3 | TASK-25 | ⚪ Chưa có code (mockup `sv3/` đang rỗng 1 byte) |
-| S16 | Dùng chung | Đăng nhập | `pages/login.html` | R | SV3 | TASK-26 | ⚪ Chưa có code (mockup `sv3/` đang rỗng 1 byte) |
-| S17 | Dùng chung | Đăng ký | `pages/register.html` | C | SV3 | TASK-26 | ⚪ Chưa có code (mockup `sv3/` đang rỗng 1 byte) |
-| S18 | Dùng chung | Quên mật khẩu | `pages/forgot-password.html` | C | SV3 | TASK-26 | ⚪ Chưa có code (mockup `sv3/` đang rỗng 1 byte) |
-| S19 | Dùng chung | 403 Không có quyền | `pages/403.html` | – | SV3 | TASK-26 | ⚪ Chưa có code (mockup `sv3/` đang rỗng 1 byte) |
-| S20 | Dùng chung | Hồ sơ cá nhân | `pages/profile.html` | R/U | SV3 | TASK-27 | ⚪ Chưa có code (mockup `sv3/` đang rỗng 1 byte) |
-| S21 | Dùng chung | Cài đặt | `pages/settings.html` | R/U | SV3 | TASK-27 | ⚪ Chưa có code (mockup `sv3/` đang rỗng 1 byte) |
-| S22 | Dùng chung | Thông báo | `pages/notifications.html` | R/U | SV3 | TASK-27 | ⚪ Chưa có code (mockup `sv3/` đang rỗng 1 byte) |
-| S23 | Dùng chung | 404 Không tìm thấy trang | `pages/404.html` | – | SV3 | TASK-27 | ⚪ Chưa có code (mockup `sv3/` đang rỗng 1 byte) |
+| S01 | Khách | Trang chủ | `index.html` | R | SV1 | [TASK-11](https://trello.com/c/t8kLKzA9) | [Có tệp](index.html) |
+| S02 | Khách | Danh sách khóa học | `pages/courses.html` | R/C | SV1 | TASK-12 | [Có tệp](pages/courses.html) |
+| S03 | Khách | Thư viện phân tử | `pages/molecule-library.html` | R | SV1 | TASK-13 | [Có tệp](pages/molecule-library.html) |
+| S04 | Sinh viên | Học bài tương tác | `pages/lesson-view.html` | R/C/U | SV1 | TASK-14 | [Có tệp](pages/lesson-view.html) |
+| S05 | Sinh viên | Cân bằng phương trình | `pages/equation-balancer.html` | R/C/U | SV1 | TASK-15 | [Có tệp](pages/equation-balancer.html) |
+| S06 | Sinh viên | Làm bài tập | `pages/practice.html` | R/C | SV1 | TASK-16 | [Có tệp](pages/practice.html) |
+| S07 | Sinh viên | Làm đề kiểm tra | `pages/exam-taking.html` | R/C | SV1 | TASK-17 | [Có tệp](pages/exam-taking.html) |
+| S08 | Sinh viên | Bảng điểm & tiến độ | `pages/my-progress.html` | R | SV1 | TASK-18 | [Có tệp](pages/my-progress.html) |
+| S09 | Giảng viên | Soạn bài giảng | `pages/lesson-editor.html` | C/R/U/D | SV2 | TASK-19 | [Có tệp](pages/lesson-editor.html) |
+| S10 | Giảng viên | Thiết kế phân tử | `pages/molecule-editor.html` | C/R/U/D | SV2 | TASK-20 | Chờ PR #36 |
+| S11 | Giảng viên | Quản lý bài & chấm | `pages/assignment-manager.html` | C/R/U | SV2 | TASK-21 | [Có tệp](pages/assignment-manager.html) |
+| S12 | Giảng viên | Thống kê lớp học | `pages/class-stats.html` | R | SV2 | TASK-22 | [Có tệp](pages/class-stats.html) |
+| S13 | Quản trị viên | Quản lý tài khoản | `pages/admin-users.html` | C/R/U/D | SV3 | TASK-23 | [Có tệp](pages/admin-users.html) |
+| S14 | Quản trị viên | Quản lý chương | `pages/admin-topics.html` | C/R/U/D | SV3 | TASK-24 | [Có tệp](pages/admin-topics.html) |
+| S15 | Quản trị viên | Bảng điều khiển admin | `pages/admin-dashboard.html` | R/U | SV3 | TASK-25 | [Có tệp](pages/admin-dashboard.html) |
+| S16 | Dùng chung | Đăng nhập | `pages/login.html` | R | SV3 | TASK-26 | [Có tệp](pages/login.html) |
+| S17 | Dùng chung | Đăng ký | `pages/register.html` | C | SV3 | TASK-26 | [Có tệp](pages/register.html) |
+| S18 | Dùng chung | Quên mật khẩu | `pages/forgot-password.html` | C | SV3 | TASK-26 | [Có tệp](pages/forgot-password.html) |
+| S19 | Dùng chung | 403 Không có quyền | `pages/403.html` | – | SV3 | TASK-26 | [Có tệp](pages/403.html) |
+| S20 | Dùng chung | Hồ sơ cá nhân | `pages/profile.html` | R/U | SV3 | TASK-27 | [Có tệp](pages/profile.html) |
+| S21 | Dùng chung | Cài đặt | `pages/settings.html` | R/U | SV3 | TASK-27 | [Có tệp](pages/settings.html) |
+| S22 | Dùng chung | Thông báo | `pages/notifications.html` | R/U | SV3 | TASK-27 | [Có tệp](pages/notifications.html) |
+| S23 | Dùng chung | 404 Không tìm thấy trang | `pages/404.html` | – | SV3 | TASK-27 | [Có tệp](pages/404.html) |
 
-> \* Ghi chú S04: trên `dev` ghi `R/U`; PR #2 (`docs/task-02-screen-flows`) đề xuất cập nhật thành `R/C/U` vì tạo bản ghi `lessonProgress` mới khi bấm **Đã học**.  
-> **Cảnh báo:** Trên nhánh `dev`, 12 tệp trong `design/mockups/sv3/` (`mockups.css` và 11 tệp `.html`) hiện chỉ có kích thước **1 byte** (rỗng). SV3 cần kiểm tra và đẩy lại nội dung thực tế.
+Xem [hướng dẫn soạn bài](docs/lesson-editor.md), [quản lý bài](docs/assignment-manager.md), [thống kê](docs/class-stats.md) và [sinh câu hỏi](docs/ai-question-gen.md).
 
 ## Kiểm tra video OBS (`SVx-yy-screen-name.mp4`)
 
@@ -189,9 +285,9 @@ Quy tắc đặt tên bắt buộc: **`SVx-yy-screen-name.mp4`**, trong đó:
 - `yy`: số thứ tự màn hình 2 chữ số (`01` → `23`, khớp `S01` → `S23`).
 - `screen-name`: tên tệp màn hình viết thường, nối bằng dấu gạch ngang (`kebab-case`).
 
-**Kết quả kiểm tra toàn bộ 12 nhánh trên GitHub (ngày 25/12/2026): `0 / 23` video OBS.** Không có tệp `.mp4`, `.mov`, `.mkv`, `.webm`, `.avi` nào được commit vào repository (nếu nhóm lưu video trên Google Drive / YouTube thì cần dán link vào cột **Link video** bên dưới).
+Trên `dev` tại `e2afd0c` chưa có tệp MP4 nào trong 23 video cần nộp. Chưa kiểm tra kho video bên ngoài.
 
-| Mã | Phụ trách | Tên tệp chuẩn | Trello | Có trên repo? | Link video |
+| Mã | Phụ trách | Tên tệp chuẩn | Trello | Có trên dev tại e2afd0c? | Link video |
 |---|---|---|---|---|---|
 | S01 | SV1 | `SV1-01-index.mp4` | TASK-11 | ❌ Chưa | _cập nhật_ |
 | S02 | SV1 | `SV1-02-courses.mp4` | TASK-12 | ❌ Chưa | _cập nhật_ |
@@ -223,18 +319,7 @@ Quy tắc đặt tên bắt buộc: **`SVx-yy-screen-name.mp4`**, trong đó:
 
 ## Tình trạng Pull Request
 
-| PR | Nhánh nguồn → đích | Tác giả | Nội dung | Trạng thái |
-|---|---|---|---|---|
-| #1 | `design/sv2-mockups` → `dev` | `pduc88368` | TASK-05: Mockup 4 màn hình giảng viên (`.fig`, PNG, prototype) | Open (Draft) |
-| #2 | `docs/task-02-screen-flows` → `dev` | `pduc88368` | TASK-02: Hoàn thiện bảng màn hình & luồng người dùng | Open |
-| #3 | `design/design-system` → `dev` | `nguyenducan2007bg-rgb` | TASK-03: Design System | Merged |
-| #4 | `dev` → `main` | `nguyenducan2007bg-rgb` | Đồng bộ `dev` vào `main` | Merged |
-| #5 | `design/sv1-mockups` → `dev` | `la-anhduy` | TASK-04: Wireframe & mockup 8 màn hình Khách + Sinh viên (SVG) | Open |
-| #6 | `feature/index` → `dev` | `la-anhduy` | TASK-11: Trang chủ `index.html` và bài học mẫu | Open |
-| #7 | `feature/mock-api` → `dev` | `pduc88368` | TASK-07: Dữ liệu mẫu (63 bản ghi) & `js/api.js` | Open |
-| #8 | `design/task-03-completion` → `dev` | `pduc88368` | TASK-03: Bổ sung bảng màu nguyên tố & thư viện Figma | Open |
-| #9 | `feature/layout-nav` → `dev` | `pduc88368` | TASK-08: Bố cục responsive & điều hướng 4 vai trò | Open |
-| #10 | `design/sv3-mockups` → `dev` | `nguyenducan2007bg-rgb` | TASK-06: Mockup Admin & User (lưu ý: các tệp HTML/CSS hiện 1 byte) | Merged |
+Theo dõi [PR đang mở](https://github.com/pduc88368/se122-chemstudio--team03/pulls) và [lịch sử tích hợp vào dev](https://github.com/pduc88368/se122-chemstudio--team03/commits/dev/). PR #20 đã vào nhánh soạn bài sau khi #19 được gộp. [PR #36](https://github.com/pduc88368/se122-chemstudio--team03/pull/36) đưa S10 vào `dev`.
 
 ## Quy tắc làm việc với Git
 

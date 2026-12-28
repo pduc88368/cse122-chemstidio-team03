@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hồ sơ cá nhân · ChemStudio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/shared-pages.css">
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/modules/shared-pages.js"></script>
+</head>
+<body data-shared-page="profile">
+<main id="main" class="shared-page">
+  <header class="sp-header">
+    <div>
+      <h1>Hồ sơ cá nhân</h1>
+      <p class="sp-subtitle">Xem và cập nhật thông tin tài khoản của bạn trên ChemStudio.</p>
+    </div>
+    <div class="sp-header-actions">
+      <button type="button" class="btn btn-secondary" id="theme-toggle" aria-pressed="false">Chế độ tối</button>
+      <a class="btn btn-secondary" href="settings.html">Cài đặt &amp; Mật khẩu</a>
+    </div>
+  </header>
+
+  <div class="sp-alert sp-alert-info" id="demo-notice" role="status" hidden></div>
+
+  <div class="loading sp-state" id="state-loading" role="status" aria-live="polite">
+    <span class="sp-spinner" aria-hidden="true"></span>
+    <span>Đang tải thông tin hồ sơ từ mock API…</span>
+  </div>
+
+  <div class="error-message sp-state" id="state-error" role="alert" hidden>
+    <div>
+      <strong>Không tải được thông tin hồ sơ.</strong>
+      <p id="error-detail">Hãy kiểm tra JSON Server đang chạy tại <code>http://localhost:3000</code>.</p>
+    </div>
+    <button type="button" class="btn btn-danger btn-sm" id="btn-retry">Thử lại</button>
+  </div>
+
+  <div id="profile-content" class="sp-content" hidden>
+    <div class="sp-alert" id="profile-alert" role="status" hidden></div>
+
+    <section class="card sp-card" aria-labelledby="profile-form-heading">
+      <div class="sp-profile-banner">
+        <span class="sp-avatar" id="prof-avatar" aria-hidden="true">SV</span>
+        <div class="sp-profile-meta">
+          <h2 id="prof-display-name">Đang tải…</h2>
+          <p id="prof-display-email">—</p>
+          <div class="sp-badges">
+            <span class="badge badge-primary" id="prof-role-badge">Sinh viên</span>
+            <span class="badge badge-success" id="prof-status-badge">Đang hoạt động</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="profile-form-heading">Chỉnh sửa thông tin</h2>
+      <form id="profile-form" class="sp-form" novalidate>
+        <div class="sp-form-grid">
+          <div class="sp-field">
+            <label for="prof-name">Họ và tên <span aria-hidden="true">*</span></label>
+            <input class="form-control" id="prof-name" name="name" type="text" maxlength="80" required aria-describedby="err-name">
+            <span class="sp-field-error" id="err-name" role="alert"></span>
+          </div>
+
+          <div class="sp-field">
+            <label for="prof-email">Email (chỉ đọc)</label>
+            <input class="form-control" id="prof-email" name="email" type="email" disabled aria-describedby="email-hint">
+            <span class="sp-hint" id="email-hint">Email dùng để đăng nhập nên không tự thay đổi.</span>
+          </div>
+
+          <div class="sp-field">
+            <label for="prof-phone">Số điện thoại</label>
+            <input class="form-control" id="prof-phone" name="phone" type="tel" maxlength="16" placeholder="0901234567" aria-describedby="err-phone">
+            <span class="sp-field-error" id="err-phone" role="alert"></span>
+          </div>
+
+          <div class="sp-field" id="prof-class-field">
+            <label for="prof-class">Mã lớp</label>
+            <input class="form-control" id="prof-class" name="classId" type="text" maxlength="20" placeholder="HH01" aria-describedby="err-class">
+            <span class="sp-field-error" id="err-class" role="alert"></span>
+          </div>
+
+          <div class="sp-field sp-field-full">
+            <label for="prof-dept">Khoa / Đơn vị</label>
+            <input class="form-control" id="prof-dept" name="department" type="text" maxlength="100" placeholder="Ví dụ: Khoa Công nghệ Phần mềm · Nhóm 03" aria-describedby="err-dept">
+            <span class="sp-field-error" id="err-dept" role="alert"></span>
+          </div>
+
+          <div class="sp-field sp-field-full">
+            <label for="prof-bio">Giới thiệu ngắn</label>
+            <textarea class="form-control" id="prof-bio" name="bio" rows="3" maxlength="300" placeholder="Ghi chú ngắn về bản thân hoặc lớp học…" aria-describedby="err-bio"></textarea>
+            <span class="sp-field-error" id="err-bio" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="sp-form-actions">
+          <button type="submit" class="btn" id="btn-save-profile">Lưu thay đổi</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset-profile">Khôi phục</button>
+          <a class="btn btn-secondary" href="settings.html">Sang Cài đặt →</a>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+</body>
+</html>

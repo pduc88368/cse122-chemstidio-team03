@@ -1,1 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S19 – 403 Không có quyền truy cập · ChemStudio (TASK-06)</title>
+  <link rel="stylesheet" href="mockups.css">
+</head>
+<body data-view="mockup" data-viewport="desktop">
+  <div class="mockup-toolbar" role="region" aria-label="Thanh điều khiển bản thiết kế">
+    <div class="mockup-toolbar__title">
+      <span class="mockup-toolbar__tag">S19</span>
+      <span>403 – Không có quyền truy cập</span>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Chế độ:</span>
+      <button class="tb-btn" type="button" data-set-view="mockup" aria-pressed="true">Mockup</button>
+      <button class="tb-btn" type="button" data-set-view="wireframe" aria-pressed="false">Wireframe</button>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Khung:</span>
+      <button class="tb-btn" type="button" data-set-viewport="desktop" aria-pressed="true">Desktop</button>
+      <button class="tb-btn" type="button" data-set-viewport="mobile" aria-pressed="false">Mobile 375px</button>
+    </div>
+    <button class="tb-btn" type="button" data-action="toggle-theme" data-label-light="🌙 Tối" data-label-dark="☀️ Sáng">🌙 Tối</button>
+  </div>
 
+  <div class="mockup-stage">
+    <div class="error-shell">
+      <header class="app-header">
+        <a class="brand" href="admin-dashboard.html">
+          <span class="brand__icon" aria-hidden="true">⚗</span>
+          <span>ChemStudio <span class="header-brand-sub">Học Hóa trực quan</span></span>
+        </a>
+        <div class="header-actions">
+          <a class="btn btn--secondary btn--sm" href="login.html">Đăng nhập</a>
+        </div>
+      </header>
+
+      <main class="error-main">
+        <section class="error-card" role="alert" aria-labelledby="err403-title">
+          <svg width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+            <circle cx="44" cy="44" r="40" fill="var(--color-danger-soft)" stroke="var(--color-danger)" stroke-width="2"/>
+            <rect x="28" y="40" width="32" height="24" rx="5" fill="var(--color-surface)" stroke="var(--color-danger)" stroke-width="3"/>
+            <path d="M35 40v-7a9 9 0 0 1 18 0v7" stroke="var(--color-danger)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="44" cy="52" r="3" fill="var(--color-danger)"/>
+          </svg>
+          <p class="error-code error-code--danger">403</p>
+          <h1 id="err403-title">Bạn không có quyền truy cập trang này</h1>
+          <p class="text-muted">Vai trò hiện tại không được phép mở khu vực này theo ma trận phân quyền của ChemStudio. Nếu cần cấp quyền, vui lòng liên hệ Quản trị viên.</p>
+          <div class="error-actions">
+            <a class="btn" href="admin-dashboard.html">Về trang chính</a>
+            <a class="btn btn--secondary" href="login.html">Đăng nhập tài khoản khác</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>ChemStudio · BTL-05 CSE122 Nhóm 03</span>
+        <span>S19 · Trang lỗi phân quyền (TASK-06)</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="mockups.js"></script>
+</body>
+</html>

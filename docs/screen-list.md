@@ -1,6 +1,6 @@
 # Bảng kiểm kê màn hình
 
-Danh sách toàn bộ màn hình cần xây dựng để nghiệp vụ chạy từ đầu đến cuối. Mỗi dòng = 1 tệp HTML = 1 thẻ Trello = 1 video OBS.
+Danh sách toàn bộ màn hình cần xây dựng để nghiệp vụ chạy từ đầu đến cuối. Mỗi dòng tương ứng với một tệp HTML và một video OBS. TASK-26 và TASK-27 mỗi thẻ phụ trách nhiều màn hình.
 
 Xem thêm: [Sơ đồ trang](sitemap.md) · [Luồng người dùng](user-flows.md)
 
@@ -11,7 +11,7 @@ Xem thêm: [Sơ đồ trang](sitemap.md) · [Luồng người dùng](user-flows.
 | S01 | Khách | Giới thiệu khóa | Xem bài & mẫu phân tử công khai | Trang chủ | index.html | R | SV1 | TASK-11 |
 | S02 | Khách | Biết thông tin khóa & đăng ký | Xem, lọc danh sách khóa | Danh sách khóa học | pages/courses.html | R/C | SV1 | TASK-12 |
 | S03 | Khách | Xem học liệu mẫu | Duyệt thư viện mô hình phân tử | Thư viện phân tử | pages/molecule-library.html | R | SV1 | TASK-13 |
-| S04 | Sinh viên | Học bài trực quan | Xem bài giảng kèm mô hình, mô phỏng | Học bài tương tác | pages/lesson-view.html | R/U | SV1 | TASK-14 |
+| S04 | Sinh viên | Học bài trực quan | Xem bài giảng kèm mô hình, mô phỏng | Học bài tương tác | pages/lesson-view.html | R/C/U | SV1 | TASK-14 |
 | S05 | Sinh viên | Cân bằng phương trình | Nhập phản ứng, cân bằng, kiểm tra | Cân bằng phương trình | pages/equation-balancer.html | R/C/U | SV1 | TASK-15 |
 | S06 | Sinh viên | Luyện tập | Làm bài tập có lời giải | Làm bài tập | pages/practice.html | R/C | SV1 | TASK-16 |
 | S07 | Sinh viên | Kiểm tra kiến thức | Làm đề có giờ, nộp bài | Làm đề kiểm tra | pages/exam-taking.html | R/C | SV1 | TASK-17 |
@@ -42,29 +42,29 @@ Cột **Trạng thái** liệt kê các trạng thái giao diện bắt buộc p
 
 | Mã | Thành phần chính | Dữ liệu (db.json) | Trạng thái | Đi tới |
 |---|---|---|---|---|
-| S01 | Banner giới thiệu, thẻ khóa nổi bật, 3 phân tử mẫu, nút Đăng ký | courses, molecules | Đang tải, Lỗi | S02, S03, S16, S17 |
-| S02 | Ô tìm kiếm, lọc theo học kỳ, card khóa học, modal syllabus, form đăng ký khóa | courses, chapters | Đang tải, Rỗng (không khớp bộ lọc), Lỗi, Thành công (đã đăng ký) | S17 (chưa đăng nhập), S04 |
-| S03 | Lưới phân tử, tìm theo công thức/tên, lọc theo hình dạng, khung xem SVG + tooltip nguyên tử | molecules, elements | Đang tải, Rỗng, Lỗi | S04 |
-| S04 | Mục lục chương, nội dung bài, mô hình phân tử, bảng tuần hoàn, mô phỏng phản ứng từng bước, nút "Đã học" | chapters, lessons, molecules, elements | Đang tải, Rỗng (chương chưa có bài), Lỗi, Hoàn thành (đã học) | S05, S06, S08 |
-| S05 | Ô nhập chất tham gia / sản phẩm, nút Cân bằng, bảng đếm nguyên tử 2 vế, lịch sử | elements, balancerHistory | Lỗi (công thức sai), Thành công (đã cân bằng), Rỗng (chưa có lịch sử) | S06 |
+| S01 | Banner giới thiệu, thẻ khóa nổi bật, 3 phân tử mẫu, nút Đăng ký | courses, molecules | Đang tải, Rỗng, Lỗi | S02, S03, S16, S17 |
+| S02 | Ô tìm kiếm, lọc theo học kỳ, card khóa học, modal syllabus, form đăng ký khóa | courses, chapters, enrollments | Đang tải, Rỗng (không khớp bộ lọc), Lỗi, Thành công (đã đăng ký) | S16 hoặc S17 (khách), S04 (sinh viên đã đăng ký khóa) |
+| S03 | Lưới phân tử, tìm theo công thức/tên, lọc theo hình dạng, khung xem SVG + tooltip nguyên tử | molecules, elements | Đang tải, Rỗng, Lỗi | S16 (khách), S04 (sinh viên) |
+| S04 | Mục lục chương, nội dung bài, mô hình phân tử, bảng tuần hoàn, mô phỏng phản ứng từng bước, nút "Đã học" | chapters, lessons, molecules, elements, enrollments, lessonProgress | Đang tải, Rỗng (chương chưa có bài), Lỗi, Hoàn thành (đã học) | S02, S05, S06, S08 |
+| S05 | Ô nhập chất tham gia / sản phẩm, nút Cân bằng, bảng đếm nguyên tử 2 vế, lịch sử | elements, balancerHistory | Đang tải, Lỗi (công thức sai), Thành công (đã cân bằng), Rỗng (chưa có lịch sử) | S06 |
 | S06 | Danh sách bài tập theo chương, khung làm bài, máy tính mol/nồng độ, lời giải | assignments, questions, elements | Đang tải, Rỗng, Thành công/Sai, Hoàn thành | S08 |
-| S07 | Thông tin đề, đồng hồ đếm ngược, câu hỏi, điều hướng câu, nút Nộp, kết quả | exams, questions, attempts | Đang tải, Vô hiệu hóa (đề chưa mở/đã đóng), Đang chờ (chờ chấm), Hoàn thành (đã nộp) | S08 |
-| S08 | Thẻ tổng quan điểm, thanh tiến độ theo chương, bảng lịch sử làm bài, lọc chương | attempts, chapters, lessons | Đang tải, Rỗng (chưa làm bài nào), Lỗi | S04, S07 |
+| S07 | Thông tin đề, đồng hồ đếm ngược, câu hỏi, điều hướng câu, nút Nộp, kết quả | exams, questions, attempts | Đang tải, Rỗng, Lỗi, Vô hiệu hóa (đề chưa mở/đã đóng), Đang chờ (chờ chấm), Hoàn thành (đã nộp) | S08 |
+| S08 | Thẻ tổng quan điểm, thanh tiến độ theo chương, bảng lịch sử làm bài, lọc chương | attempts, chapters, lessons, enrollments, lessonProgress | Đang tải, Rỗng (chưa làm bài nào), Lỗi | S04, S07 |
 
 ### SV2 – Giảng viên
 
 | Mã | Thành phần chính | Dữ liệu (db.json) | Trạng thái | Đi tới |
 |---|---|---|---|---|
-| S09 | Danh sách bài giảng, form soạn bài (tiêu đề, chương, nội dung), chọn phân tử nhúng, nút Lưu nháp / Xuất bản / Đóng | lessons, chapters, molecules | Đang tải, Rỗng, Lỗi (validation), Thành công, Đã hủy/Lưu trữ (đóng bài) | S10, S04 (xem trước) |
+| S09 | Danh sách bài giảng, form soạn bài (tiêu đề, chương, nội dung), chọn phân tử nhúng, nút Lưu nháp / Xuất bản / Đóng | lessons, chapters, molecules | Đang tải, Rỗng, Lỗi (validation), Thành công, Đã hủy/Lưu trữ (đóng bài) | S10, S11 qua menu, xem trước ngay tại S09 (dùng giao diện S04) |
 | S10 | Danh sách mô hình, khung vẽ: chọn nguyên tố, đặt nguyên tử, nối liên kết, chọn hình dạng, xem trước | molecules, elements | Đang tải, Rỗng, Lỗi (validation), Thành công, Đã hủy/Lưu trữ | S09 |
-| S11 | Tab Ngân hàng câu hỏi / Bài tập / Đề kiểm tra / Chấm bài; form tạo đề, giao lớp, đặt thời gian; bảng bài nộp, ô điểm + nhận xét | questions, assignments, exams, attempts | Đang tải, Rỗng, Đang chờ (chưa chấm), Hoàn thành (đã chấm), Đã hủy (đề bị hủy) | S12 |
+| S11 | Tab Ngân hàng câu hỏi / Bài tập / Đề kiểm tra / Chấm bài; form tạo đề, giao lớp, đặt thời gian; bảng bài nộp, ô điểm + nhận xét | questions, assignments, exams, attempts | Đang tải, Rỗng, Lỗi tải hoặc lưu (giữ điểm và nhận xét, cho phép thử lại), Đang chờ (chưa chấm), Hoàn thành (đã chấm), Đã hủy (đề bị hủy) | S09 qua menu, S12 |
 | S12 | Thẻ số liệu, biểu đồ phân bố điểm, bảng độ khó câu hỏi, danh sách SV yếu theo chương, bộ lọc lớp/đề | attempts, questions, users, chapters | Đang tải, Rỗng (chưa có bài nộp), Lỗi | S11 |
 
 ### SV3 – Quản trị viên + Dùng chung
 
 | Mã | Thành phần chính | Dữ liệu (db.json) | Trạng thái | Đi tới |
 |---|---|---|---|---|
-| S13 | Bảng tài khoản, tìm kiếm, lọc theo vai trò/trạng thái, nút Duyệt / Từ chối / Vô hiệu hóa, gán vai trò, hộp xác nhận | users | Đang tải, Rỗng, Đang chờ (chờ duyệt), Bị từ chối, Vô hiệu hóa | S15 |
+| S13 | Bảng tài khoản, tìm kiếm, lọc theo vai trò/trạng thái, nút Duyệt / Từ chối / Vô hiệu hóa, gán vai trò, hộp xác nhận | users | Đang tải, Rỗng, Lỗi, Đang chờ (chờ duyệt), Bị từ chối, Vô hiệu hóa | S15 |
 | S14 | Danh sách chương theo khóa, form thêm/sửa chương, sắp xếp thứ tự, hủy chương | courses, chapters, lessons | Đang tải, Rỗng, Lỗi, Đã hủy/Lưu trữ | S15 |
 | S15 | Thẻ số liệu (người dùng theo vai trò, bài giảng, mô hình, đề), biểu đồ hoạt động, form cấu hình | users, lessons, molecules, exams, settings | Đang tải, Lỗi, Thành công (lưu cấu hình) | S13, S14 |
 | S16 | Form email + mật khẩu, nhớ đăng nhập, liên kết Quên mật khẩu / Đăng ký | users | Lỗi (sai thông tin), Vô hiệu hóa (tài khoản bị khóa), Đang chờ (chưa được duyệt) | Trang chính theo vai trò, S17, S18 |
@@ -73,12 +73,32 @@ Cột **Trạng thái** liệt kê các trạng thái giao diện bắt buộc p
 | S19 | Thông báo không có quyền, nút về trang chính | – | – | Trang chính theo vai trò |
 | S20 | Ảnh đại diện, thông tin cá nhân, form sửa | users | Đang tải, Lỗi (validation), Thành công | S21 |
 | S21 | Đổi mật khẩu, bật/tắt chế độ tối, tùy chọn thông báo | users, settings | Lỗi (mật khẩu cũ sai), Thành công | S20 |
-| S22 | Danh sách thông báo, lọc đã đọc/chưa đọc, đánh dấu tất cả đã đọc | notifications | Đang tải, Rỗng | Trang liên quan đến thông báo |
+| S22 | Danh sách thông báo, lọc đã đọc/chưa đọc, đánh dấu tất cả đã đọc | notifications | Đang tải, Rỗng, Lỗi | Trang liên quan đến thông báo |
 | S23 | Thông báo trang không tồn tại, nút về trang chủ | – | – | S01 |
 
-## 3. Quy ước chung cho mọi màn hình
+## 3. Đăng ký khóa học và tiến độ
+
+| Màn hình | Tập dữ liệu trong `db.json` | Quy tắc |
+|---|---|---|
+| S02 | `enrollments` gồm `id`, `studentId`, `courseId`, `enrolledAt` | Mỗi sinh viên chỉ đăng ký một lần cho mỗi khóa. Nếu đã có bản ghi, hiện **Vào học**. |
+| S04 | `lessonProgress` gồm `id`, `studentId`, `lessonId`, `completedAt` | Khi chọn **Đã học**, tạo hoặc cập nhật một bản ghi cho cặp sinh viên và bài học. Chỉ cập nhật giao diện sau khi lưu thành công. |
+| S08 | `enrollments`, `chapters`, `lessons`, `lessonProgress` | Với từng khóa đã đăng ký, chia số bài đã học còn xuất bản cho tổng số bài đang xuất bản. Đếm mỗi bài một lần. Nếu mẫu số bằng 0, hiện **Chưa có bài giảng**. |
+
+`studentId`, `courseId` và `lessonId` lần lượt tham chiếu đến `users.id`, `courses.id` và `lessons.id`. Thời gian lưu theo ISO 8601. Điểm bài làm lấy từ `attempts` riêng với tiến độ học bài.
+
+## 4. Quy ước chung cho mọi màn hình
 
 - Header và menu dùng chung (TASK-08), menu đổi theo vai trò đang đăng nhập.
 - Trang của vai trò nào thì kiểm tra vai trò đó khi tải trang; sai vai trò → chuyển tới `403.html`, chưa đăng nhập → chuyển tới `login.html`.
 - Mọi danh sách lấy từ mock API đều có trạng thái **Đang tải**, **Rỗng**, **Lỗi**.
 - Với dữ liệu nghiệp vụ, thay "Xóa" bằng **Hủy / Lưu trữ / Đóng / Vô hiệu hóa**.
+
+## 5. Hướng dẫn kiểm thử S08 · Bảng điểm và tiến độ TASK-18
+
+Chạy `npm run api` và mở [trang S08](../pages/my-progress.html?demo=student) bằng Live Server trên localhost. Bản thử dùng sinh viên 3 khi chưa có ChemSession. Trang chỉ đọc dữ liệu. JSON Server mô phỏng cần được thay bằng máy chủ kiểm tra quyền khi triển khai.
+
+- Chọn chương để lọc cả trang. Điểm trung bình tính theo các lượt đã chấm có điểm từ 0 đến 10, kể cả lần làm lại. Bộ lọc trạng thái chỉ áp dụng cho lịch sử. Chọn tên bài để xem chi tiết và nhận xét.
+- Tiến độ tính theo bài đang xuất bản trong các khóa đã đăng ký. Mỗi bài có completedAt được tính một lần. Chưa có bài giảng thì không tính phần trăm. Nút Tiếp tục học dẫn tới bài chưa hoàn thành của TASK-14.
+- Dữ liệu ban đầu có điểm thi nhưng chưa có đăng ký. Thử đăng ký qua TASK-12, đánh dấu đã học qua TASK-14 rồi tải lại. Tắt API để kiểm tra lỗi và bật lại để thử lại.
+
+[Thẻ TASK-18](https://trello.com/c/jfXc4UTs) · [Mockup S08](../design/mockups/sv1/task-04.svg)

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bảng điều khiển quản trị · ChemStudio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin-dashboard.css">
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/modules/admin-dashboard.js"></script>
+</head>
+<body>
+<main id="main" class="admin-dashboard">
+  <header class="ad-header">
+    <div>
+      <h1>Bảng điều khiển quản trị</h1>
+      <p class="ad-subtitle" id="header-subtitle">Báo cáo tổng quan người dùng, học liệu Hóa học, hoạt động làm bài và cấu hình hệ thống.</p>
+    </div>
+    <div class="ad-header-actions">
+      <button type="button" class="btn btn-secondary" id="theme-toggle" aria-pressed="false">Chế độ tối</button>
+      <button type="button" class="btn btn-secondary" id="btn-refresh">Làm mới</button>
+      <a class="btn btn-secondary" href="admin-topics.html">Quản lý chương</a>
+      <a class="btn" href="admin-users.html">Quản lý tài khoản</a>
+    </div>
+  </header>
+
+  <div class="loading ad-state" id="state-loading" role="status" aria-live="polite">
+    <span class="ad-spinner" aria-hidden="true"></span>
+    <span>Đang tải số liệu tổng quan và cấu hình từ mock API…</span>
+  </div>
+
+  <div class="error-message ad-state" id="state-error" role="alert" hidden>
+    <div>
+      <strong>Không tải được số liệu bảng điều khiển.</strong>
+      <p id="error-detail">Hãy kiểm tra JSON Server đang chạy tại <code>http://localhost:3000</code>.</p>
+    </div>
+    <button type="button" class="btn btn-danger btn-sm" id="btn-retry">Thử lại</button>
+  </div>
+
+  <div id="dashboard-content" class="ad-content" hidden>
+    <section class="ad-kpis" id="kpi-grid" aria-label="Số liệu tổng quan" aria-live="polite"></section>
+
+    <div class="ad-main-grid">
+      <section class="card ad-card" aria-labelledby="activity-heading">
+        <div class="ad-card-head">
+          <div>
+            <h2 id="activity-heading">Biểu đồ hoạt động</h2>
+            <p class="ad-muted" id="chart-caption">Số lượt nộp bài theo ngày từ dữ liệu <code>attempts</code>.</p>
+          </div>
+          <div class="ad-chart-tabs" role="group" aria-label="Chọn dữ liệu biểu đồ">
+            <button type="button" class="ad-tab is-active" id="tab-attempts" aria-pressed="true">Bài nộp</button>
+            <button type="button" class="ad-tab" id="tab-content" aria-pressed="false">Học liệu</button>
+          </div>
+        </div>
+
+        <div id="chart-empty" class="empty-state ad-inline-empty" hidden>
+          <p><strong>Chưa có dữ liệu hoạt động để vẽ biểu đồ.</strong></p>
+          <p class="ad-muted">Biểu đồ sẽ cập nhật ngay khi sinh viên nộp bài kiểm tra.</p>
+        </div>
+
+        <div id="chart-container" class="ad-chart-wrap"></div>
+      </section>
+
+      <section class="card ad-card" aria-labelledby="roles-heading">
+        <div class="ad-card-head">
+          <div>
+            <h2 id="roles-heading">Người dùng theo vai trò</h2>
+            <p class="ad-muted">Phân bổ từ danh sách <code>users</code>.</p>
+          </div>
+          <a class="ad-link" href="admin-users.html">Chi tiết →</a>
+        </div>
+        <div id="roles-bars" class="ad-bars" aria-live="polite"></div>
+
+        <hr class="ad-divider">
+
+        <h3 class="ad-subheading">Trạng thái tài khoản</h3>
+        <div id="status-pills" class="ad-status-pills"></div>
+      </section>
+    </div>
+
+    <div class="ad-main-grid">
+      <section class="card ad-card" aria-labelledby="recent-heading">
+        <div class="ad-card-head">
+          <div>
+            <h2 id="recent-heading">Lượt làm bài gần đây</h2>
+            <p class="ad-muted">5 lượt nộp / chấm điểm mới nhất.</p>
+          </div>
+          <span class="badge badge-primary" id="attempts-count-badge">0 lượt</span>
+        </div>
+
+        <div id="recent-empty" class="empty-state ad-inline-empty" hidden>
+          <p><strong>Chưa có lượt làm bài nào.</strong></p>
+          <p class="ad-muted">Khi sinh viên nộp bài ở S07, lịch sử mới nhất sẽ hiển thị ở đây.</p>
+        </div>
+
+        <div class="ad-table-wrap" id="recent-wrap" hidden>
+          <table class="table ad-table">
+            <caption class="ad-sr-only">5 lượt làm bài gần đây</caption>
+            <thead>
+              <tr>
+                <th scope="col">Sinh viên</th>
+                <th scope="col">Đề kiểm tra</th>
+                <th scope="col">Điểm</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col">Thời gian</th>
+              </tr>
+            </thead>
+            <tbody id="recent-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card ad-card" aria-labelledby="settings-heading">
+        <div class="ad-card-head">
+          <div>
+            <h2 id="settings-heading">Cấu hình hệ thống</h2>
+            <p class="ad-muted" id="settings-updated">Lưu trực tiếp vào <code>settings</code> trong <code>db.json</code>.</p>
+          </div>
+          <span class="badge badge-muted">R/U</span>
+        </div>
+
+        <div class="ad-alert ad-alert-success" id="settings-success" role="status" hidden></div>
+        <div class="error-message ad-alert" id="settings-error" role="alert" hidden></div>
+
+        <form id="settings-form" class="ad-form" novalidate>
+          <div class="ad-field">
+            <label for="cfg-site-name">Tên hệ thống <span aria-hidden="true">*</span></label>
+            <input class="form-control" id="cfg-site-name" name="siteName" type="text" maxlength="80" required aria-describedby="err-site-name">
+            <span class="ad-field-error" id="err-site-name" role="alert"></span>
+          </div>
+
+          <div class="ad-field">
+            <label for="cfg-semester">Học kỳ mặc định</label>
+            <input class="form-control" id="cfg-semester" name="defaultSemester" type="text" maxlength="30" placeholder="HK1 2026-2027" aria-describedby="err-semester">
+            <span class="ad-field-error" id="err-semester" role="alert"></span>
+          </div>
+
+          <div class="ad-form-row">
+            <div class="ad-field">
+              <label for="cfg-pass-score">Điểm đạt (0–10) <span aria-hidden="true">*</span></label>
+              <input class="form-control" id="cfg-pass-score" name="defaultPassScore" type="number" min="0" max="10" step="0.5" required aria-describedby="err-pass-score">
+              <span class="ad-field-error" id="err-pass-score" role="alert"></span>
+            </div>
+
+            <div class="ad-field">
+              <label for="cfg-duration">Thời lượng đề (phút) <span aria-hidden="true">*</span></label>
+              <input class="form-control" id="cfg-duration" name="defaultExamDuration" type="number" min="5" max="180" step="5" required aria-describedby="err-duration">
+              <span class="ad-field-error" id="err-duration" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="ad-switches">
+            <label class="ad-switch">
+              <span>
+                <strong>Cho phép đăng ký mới</strong>
+                <small>Hiển thị biểu mẫu đăng ký (S17) cho khách.</small>
+              </span>
+              <input id="cfg-allow-reg" type="checkbox">
+            </label>
+            <label class="ad-switch">
+              <span>
+                <strong>Yêu cầu Admin duyệt tài khoản</strong>
+                <small>Tài khoản mới ở trạng thái <code>pending</code> chờ duyệt tại S13.</small>
+              </span>
+              <input id="cfg-require-approval" type="checkbox">
+            </label>
+            <label class="ad-switch">
+              <span>
+                <strong>Chế độ bảo trì</strong>
+                <small>Tạm thông báo bảo trì cho người dùng khi cập nhật hệ thống.</small>
+              </span>
+              <input id="cfg-maintenance" type="checkbox">
+            </label>
+          </div>
+
+          <div class="ad-form-actions">
+            <button type="submit" class="btn" id="btn-save-settings">Lưu cấu hình</button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-settings">Khôi phục đã lưu</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

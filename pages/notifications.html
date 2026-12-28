@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thông báo · ChemStudio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/shared-pages.css">
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/modules/shared-pages.js"></script>
+</head>
+<body data-shared-page="notifications">
+<main id="main" class="shared-page">
+  <header class="sp-header">
+    <div>
+      <h1>Thông báo</h1>
+      <p class="sp-subtitle">Theo dõi cập nhật bài học, đề kiểm tra, điểm số và đánh dấu đã đọc.</p>
+    </div>
+    <div class="sp-header-actions">
+      <button type="button" class="btn btn-secondary" id="theme-toggle" aria-pressed="false">Chế độ tối</button>
+      <button type="button" class="btn btn-secondary" id="btn-refresh">Làm mới</button>
+      <button type="button" class="btn" id="btn-mark-all">Đánh dấu tất cả đã đọc</button>
+    </div>
+  </header>
+
+  <div class="sp-alert sp-alert-info" id="demo-notice" role="status" hidden></div>
+
+  <section class="card sp-card" aria-labelledby="notif-heading">
+    <h2 id="notif-heading" class="au-sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Danh sách thông báo</h2>
+
+    <div class="sp-tabs" role="tablist" aria-label="Lọc trạng thái thông báo">
+      <button type="button" class="sp-tab is-active" id="tab-all" role="tab" aria-selected="true">Tất cả (0)</button>
+      <button type="button" class="sp-tab" id="tab-unread" role="tab" aria-selected="false">Chưa đọc (0)</button>
+      <button type="button" class="sp-tab" id="tab-read" role="tab" aria-selected="false">Đã đọc (0)</button>
+    </div>
+
+    <div class="loading sp-state" id="state-loading" role="status" aria-live="polite">
+      <span class="sp-spinner" aria-hidden="true"></span>
+      <span>Đang tải danh sách thông báo…</span>
+    </div>
+
+    <div class="error-message sp-state" id="state-error" role="alert" hidden>
+      <div>
+        <strong>Không tải được thông báo.</strong>
+        <p id="error-detail">Hãy kiểm tra JSON Server đang chạy tại <code>http://localhost:3000</code>.</p>
+      </div>
+      <button type="button" class="btn btn-danger btn-sm" id="btn-retry">Thử lại</button>
+    </div>
+
+    <div class="empty-state sp-state" id="state-empty" hidden>
+      <p><strong id="empty-title">Bạn chưa có thông báo nào.</strong></p>
+      <p class="sp-subtitle">Các cập nhật mới từ ChemStudio sẽ hiển thị tại đây.</p>
+      <button type="button" class="btn btn-secondary" id="btn-empty-all" hidden>Xem tất cả thông báo</button>
+    </div>
+
+    <ul class="sp-notif-list" id="notif-list" hidden></ul>
+  </section>
+</main>
+</body>
+</html>

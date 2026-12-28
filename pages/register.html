@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Đăng ký tài khoản · ChemStudio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/modules/auth.js"></script>
+</head>
+<body class="auth-page" data-auth-page="register">
+  <a class="auth-skip" href="#main">Đến nội dung chính</a>
+
+  <header class="auth-header">
+    <a class="auth-brand" href="../index.html">
+      <span class="auth-brand-icon" aria-hidden="true">⚗</span>
+      <span class="auth-brand-text">ChemStudio</span>
+    </a>
+    <div class="auth-header-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="theme-toggle" aria-pressed="false">Chế độ tối</button>
+      <a class="btn btn-secondary btn-sm" href="login.html">Đăng nhập</a>
+    </div>
+  </header>
+
+  <main id="main" class="auth-main">
+    <section class="auth-card" aria-labelledby="register-heading">
+      <div class="auth-card-head">
+        <span class="auth-brand-icon" style="width:48px;height:48px;font-size:22px" aria-hidden="true">⚗</span>
+        <h1 id="register-heading">Tạo tài khoản ChemStudio</h1>
+        <p class="auth-subtitle">Tài khoản đăng ký sẽ ở trạng thái chờ Quản trị viên duyệt tại S13 trước khi đăng nhập.</p>
+      </div>
+
+      <div class="auth-alert" id="register-alert" role="alert" hidden></div>
+
+      <div class="auth-loading" id="register-loading" role="status" hidden>
+        <span class="auth-spinner" aria-hidden="true"></span>
+        <span>Đang gửi yêu cầu đăng ký lên mock API…</span>
+      </div>
+
+      <div class="auth-result-box" id="register-result" role="status" hidden>
+        <strong id="register-result-title">Đã gửi yêu cầu đăng ký</strong>
+        <p id="register-result-text" style="margin:0"></p>
+        <div class="auth-actions">
+          <a class="btn" href="login.html">Quay lại Đăng nhập</a>
+          <a class="btn btn-secondary" href="../index.html">Về trang chủ</a>
+        </div>
+      </div>
+
+      <form class="auth-form" id="register-form" novalidate>
+        <div class="auth-field">
+          <label for="reg-name">Họ và tên <span aria-hidden="true">*</span></label>
+          <input class="form-control" id="reg-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Nguyễn Văn A" required aria-describedby="err-reg-name">
+          <span class="auth-field-error" id="err-reg-name" role="alert"></span>
+        </div>
+
+        <div class="auth-field">
+          <label for="reg-email">Email <span aria-hidden="true">*</span></label>
+          <input class="form-control" id="reg-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="sinhvien@example.test" required aria-describedby="err-reg-email">
+          <span class="auth-field-error" id="err-reg-email" role="alert"></span>
+        </div>
+
+        <div class="auth-form-row">
+          <div class="auth-field">
+            <label for="reg-role">Vai trò <span aria-hidden="true">*</span></label>
+            <select class="form-control" id="reg-role" name="role" required aria-describedby="err-reg-role">
+              <option value="student">Sinh viên</option>
+              <option value="teacher">Giảng viên</option>
+            </select>
+            <span class="auth-field-error" id="err-reg-role" role="alert"></span>
+          </div>
+
+          <div class="auth-field" id="reg-class-field">
+            <label for="reg-class">Mã lớp (tùy chọn)</label>
+            <input class="form-control" id="reg-class" name="classId" type="text" maxlength="20" placeholder="Ví dụ: HH01" aria-describedby="err-reg-class">
+            <span class="auth-field-error" id="err-reg-class" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="reg-password">Mật khẩu <span aria-hidden="true">*</span></label>
+          <div class="auth-password-row">
+            <input class="form-control" id="reg-password" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" required aria-describedby="err-reg-password">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-reg-pwd" aria-pressed="false">Hiện</button>
+          </div>
+          <span class="auth-field-error" id="err-reg-password" role="alert"></span>
+        </div>
+
+        <div class="auth-field">
+          <label for="reg-password2">Nhập lại mật khẩu <span aria-hidden="true">*</span></label>
+          <div class="auth-password-row">
+            <input class="form-control" id="reg-password2" name="password2" type="password" minlength="6" autocomplete="new-password" placeholder="Xác nhận mật khẩu" required aria-describedby="err-reg-password2">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-reg-pwd2" aria-pressed="false">Hiện</button>
+          </div>
+          <span class="auth-field-error" id="err-reg-password2" role="alert"></span>
+        </div>
+
+        <p class="auth-hint">Quyền Quản trị viên chỉ được cấp bởi Admin trong trang Quản lý tài khoản (S13).</p>
+
+        <button type="submit" class="btn btn-block" id="btn-register-submit">Gửi yêu cầu đăng ký</button>
+      </form>
+
+      <div class="auth-links">
+        <span>Đã có tài khoản? <a href="login.html"><strong>Đăng nhập</strong></a></span>
+        <a href="../index.html">← Trang chủ</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="auth-footer">
+    <span>ChemStudio · BTL-05 CSE122 Nhóm 03</span>
+    <span>Đăng ký mock API (TASK-26)</span>
+  </footer>
+</body>
+</html>

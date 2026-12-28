@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Đăng nhập · ChemStudio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/modules/auth.js"></script>
+</head>
+<body class="auth-page" data-auth-page="login">
+  <a class="auth-skip" href="#main">Đến nội dung chính</a>
+
+  <header class="auth-header">
+    <a class="auth-brand" href="../index.html">
+      <span class="auth-brand-icon" aria-hidden="true">⚗</span>
+      <span class="auth-brand-text">ChemStudio</span>
+    </a>
+    <div class="auth-header-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="theme-toggle" aria-pressed="false">Chế độ tối</button>
+      <a class="btn btn-secondary btn-sm" href="register.html">Đăng ký</a>
+    </div>
+  </header>
+
+  <main id="main" class="auth-main">
+    <section class="auth-card" aria-labelledby="login-heading">
+      <div class="auth-card-head">
+        <span class="auth-brand-icon" style="width:48px;height:48px;font-size:22px" aria-hidden="true">⚗</span>
+        <h1 id="login-heading">Đăng nhập ChemStudio</h1>
+        <p class="auth-subtitle">Đăng nhập bằng tài khoản của bạn để vào đúng không gian theo vai trò.</p>
+      </div>
+
+      <div class="auth-session-box" id="session-box" hidden>
+        <p id="session-info" style="margin:0"></p>
+        <div class="auth-actions">
+          <a class="btn btn-sm" id="btn-go-home" href="../index.html">Về trang chính</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-logout-now">Đăng xuất</button>
+        </div>
+      </div>
+
+      <div class="auth-alert" id="login-alert" role="alert" hidden></div>
+
+      <div class="auth-loading" id="login-loading" role="status" hidden>
+        <span class="auth-spinner" aria-hidden="true"></span>
+        <span>Đang xác thực tài khoản qua mock API…</span>
+      </div>
+
+      <form class="auth-form" id="login-form" novalidate>
+        <div class="auth-field">
+          <label for="login-email">Email <span aria-hidden="true">*</span></label>
+          <input class="form-control" id="login-email" name="email" type="email" autocomplete="email" placeholder="ten@example.test" required aria-describedby="err-email">
+          <span class="auth-field-error" id="err-email" role="alert"></span>
+        </div>
+
+        <div class="auth-field">
+          <label for="login-password">Mật khẩu <span aria-hidden="true">*</span></label>
+          <div class="auth-password-row">
+            <input class="form-control" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required aria-describedby="err-password">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-pwd" aria-pressed="false">Hiện</button>
+          </div>
+          <span class="auth-field-error" id="err-password" role="alert"></span>
+        </div>
+
+        <div class="auth-inline-row">
+          <label class="auth-checkbox">
+            <input type="checkbox" id="login-remember" checked>
+            <span>Ghi nhớ đăng nhập</span>
+          </label>
+          <a href="forgot-password.html">Quên mật khẩu?</a>
+        </div>
+
+        <button type="submit" class="btn btn-block" id="btn-login-submit">Đăng nhập</button>
+      </form>
+
+      <div class="auth-demo" aria-label="Tài khoản mẫu để kiểm thử">
+        <p class="auth-demo-title">Tài khoản thử nhanh (mật khẩu: Demo123!)</p>
+        <div class="auth-demo-grid">
+          <button type="button" class="auth-chip" data-demo-email="demo1@example.test">Admin</button>
+          <button type="button" class="auth-chip" data-demo-email="demo2@example.test">Giảng viên</button>
+          <button type="button" class="auth-chip" data-demo-email="demo3@example.test">Sinh viên</button>
+          <button type="button" class="auth-chip" data-demo-email="demo7@example.test">Chờ duyệt</button>
+          <button type="button" class="auth-chip" data-demo-email="demo8@example.test">Bị khóa</button>
+        </div>
+      </div>
+
+      <div class="auth-links">
+        <span>Chưa có tài khoản? <a href="register.html"><strong>Đăng ký ngay</strong></a></span>
+        <a href="../index.html">← Trang chủ</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="auth-footer">
+    <span>ChemStudio · BTL-05 CSE122 Nhóm 03</span>
+    <span>Xác thực mock API (TASK-26)</span>
+  </footer>
+</body>
+</html>
