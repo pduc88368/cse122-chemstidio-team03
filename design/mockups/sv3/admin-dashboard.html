@@ -1,1 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S15 – Bảng điều khiển Admin · ChemStudio (TASK-06)</title>
+  <link rel="stylesheet" href="mockups.css">
+</head>
+<body data-view="mockup" data-viewport="desktop">
+  <div class="mockup-toolbar" role="region" aria-label="Thanh điều khiển bản thiết kế">
+    <div class="mockup-toolbar__title">
+      <span class="mockup-toolbar__tag">S15</span>
+      <span>Bảng điều khiển Admin</span>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Chế độ:</span>
+      <button class="tb-btn" type="button" data-set-view="mockup" aria-pressed="true">Mockup</button>
+      <button class="tb-btn" type="button" data-set-view="wireframe" aria-pressed="false">Wireframe</button>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Khung:</span>
+      <button class="tb-btn" type="button" data-set-viewport="desktop" aria-pressed="true">Desktop</button>
+      <button class="tb-btn" type="button" data-set-viewport="mobile" aria-pressed="false">Mobile 375px</button>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Trạng thái:</span>
+      <button class="tb-btn is-active" type="button" data-set-state="default">Mặc định</button>
+      <button class="tb-btn" type="button" data-set-state="loading">Đang tải</button>
+      <button class="tb-btn" type="button" data-set-state="error">Lỗi</button>
+      <button class="tb-btn" type="button" data-set-state="success">Thành công</button>
+    </div>
+    <button class="tb-btn" type="button" data-action="toggle-theme" data-label-light="🌙 Tối" data-label-dark="☀️ Sáng">🌙 Tối</button>
+  </div>
 
+  <div class="mockup-stage">
+    <div class="app-shell">
+      <header class="app-header">
+        <button class="menu-toggle" type="button" data-action="open-drawer" aria-label="Mở menu">☰</button>
+        <a class="brand" href="admin-dashboard.html">
+          <span class="brand__icon" aria-hidden="true">⚗</span>
+          <span>ChemStudio <span class="header-brand-sub">Quản trị hệ thống · SV3</span></span>
+        </a>
+        <div class="header-actions">
+          <a class="icon-btn" href="notifications.html" aria-label="Thông báo">🔔<span class="notif-dot" aria-hidden="true"></span></a>
+          <a class="icon-btn" href="profile.html">
+            <span class="avatar" aria-hidden="true">AN</span>
+            <span class="header-user-name">Nguyễn Đức An</span>
+          </a>
+        </div>
+      </header>
+
+      <aside class="app-sidebar" aria-label="Điều hướng chính">
+        <div>
+          <p class="nav-section__title">Quản trị viên</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="admin-dashboard.html" aria-current="page"><span class="nav-link__inner">📊 Bảng điều khiển</span></a></li>
+            <li><a class="nav-link" href="admin-users.html"><span class="nav-link__inner">👥 Tài khoản</span><span class="nav-count">3</span></a></li>
+            <li><a class="nav-link" href="admin-topics.html"><span class="nav-link__inner">📚 Chương học</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-section__title">Tài khoản</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="profile.html"><span class="nav-link__inner">👤 Hồ sơ</span></a></li>
+            <li><a class="nav-link" href="settings.html"><span class="nav-link__inner">⚙️ Cài đặt</span></a></li>
+            <li><a class="nav-link" href="notifications.html"><span class="nav-link__inner">🔔 Thông báo</span><span class="nav-count">2</span></a></li>
+            <li><a class="nav-link" href="login.html"><span class="nav-link__inner">↪ Đăng xuất</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-section__title">Trang hệ thống</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="403.html"><span class="nav-link__inner">⛔ 403</span></a></li>
+            <li><a class="nav-link" href="404.html"><span class="nav-link__inner">🔍 404</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="app-main">
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+          <a href="admin-dashboard.html">Trang chủ Admin</a>
+          <span aria-hidden="true">/</span>
+          <span>Bảng điều khiển (S15)</span>
+        </nav>
+
+        <div class="page-header">
+          <div class="page-header__meta">
+            <h1>Bảng điều khiển quản trị</h1>
+            <p class="text-muted">Tổng quan người dùng, học liệu Hóa học và cấu hình hệ thống (nguồn: <code>users</code>, <code>lessons</code>, <code>molecules</code>, <code>exams</code>, <code>settings</code>).</p>
+          </div>
+          <div class="page-header__actions">
+            <a class="btn btn--secondary" href="admin-users.html">Duyệt tài khoản (3)</a>
+            <a class="btn" href="admin-topics.html">Quản lý chương</a>
+          </div>
+        </div>
+
+        <div data-state-panel="loading" class="loading" role="status">
+          <div class="spinner" aria-hidden="true"></div>
+          <p><strong>Đang tải số liệu tổng quan…</strong></p>
+          <p class="text-muted">Vui lòng chờ trong khi hệ thống đọc dữ liệu từ JSON Server.</p>
+        </div>
+
+        <div data-state-panel="error">
+          <div class="error-message" role="alert">
+            <span><strong>Không tải được số liệu quản trị.</strong> Vui lòng kiểm tra kết nối <code>http://localhost:3000</code> và thử lại.</span>
+            <button class="btn btn--sm btn--danger" type="button" data-set-state="default">Thử lại</button>
+          </div>
+        </div>
+
+        <div data-state-panel="success">
+          <div class="alert alert-success" role="status">
+            <span><strong>Đã lưu cấu hình hệ thống thành công.</strong> Các thay đổi đã được áp dụng cho toàn bộ vai trò.</span>
+            <button class="btn btn--sm btn--secondary" type="button" data-set-state="default">Đóng</button>
+          </div>
+        </div>
+
+        <div data-state-panel="default success" class="stack">
+          <section class="kpi-grid" aria-label="Số liệu tổng quan">
+            <article class="kpi-card">
+              <span class="kpi-card__label">Tổng người dùng</span>
+              <span class="kpi-card__value">128</span>
+              <span class="kpi-card__trend">108 SV · 17 GV · 3 Admin</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-card__label">Bài giảng xuất bản</span>
+              <span class="kpi-card__value">24</span>
+              <span class="kpi-card__trend">5 chương đang mở</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-card__label">Mô hình phân tử</span>
+              <span class="kpi-card__value">18</span>
+              <span class="kpi-card__trend">H₂O, CO₂, CH₄, NH₃…</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-card__label">Đề kiểm tra</span>
+              <span class="kpi-card__value">11</span>
+              <span class="kpi-card__trend">3 tài khoản chờ duyệt</span>
+            </article>
+          </section>
+
+          <div class="grid-2">
+            <section class="card" aria-labelledby="chart-heading">
+              <div class="card__head">
+                <h2 id="chart-heading">Hoạt động 6 tuần gần nhất</h2>
+                <span class="badge badge-primary">Học kỳ 1 · 2026</span>
+              </div>
+              <svg class="chart-svg" viewBox="0 0 520 220" role="img" aria-label="Biểu đồ hoạt động bài học và bài nộp 6 tuần gần nhất">
+                <line x1="40" y1="20" x2="40" y2="180" stroke="var(--color-border)" stroke-width="1"/>
+                <line x1="40" y1="180" x2="500" y2="180" stroke="var(--color-border)" stroke-width="1"/>
+                <line x1="40" y1="130" x2="500" y2="130" stroke="var(--color-border)" stroke-dasharray="4 4"/>
+                <line x1="40" y1="80" x2="500" y2="80" stroke="var(--color-border)" stroke-dasharray="4 4"/>
+                <line x1="40" y1="30" x2="500" y2="30" stroke="var(--color-border)" stroke-dasharray="4 4"/>
+
+                <text x="32" y="184" text-anchor="end" font-size="11" fill="var(--color-muted)">0</text>
+                <text x="32" y="134" text-anchor="end" font-size="11" fill="var(--color-muted)">20</text>
+                <text x="32" y="84" text-anchor="end" font-size="11" fill="var(--color-muted)">40</text>
+                <text x="32" y="34" text-anchor="end" font-size="11" fill="var(--color-muted)">60</text>
+
+                <!-- Bars: T1..T6 -->
+                <rect x="64" y="120" width="20" height="60" rx="4" fill="var(--color-primary)"/>
+                <rect x="88" y="140" width="20" height="40" rx="4" fill="var(--color-success)"/>
+                <rect x="140" y="95" width="20" height="85" rx="4" fill="var(--color-primary)"/>
+                <rect x="164" y="118" width="20" height="62" rx="4" fill="var(--color-success)"/>
+                <rect x="216" y="75" width="20" height="105" rx="4" fill="var(--color-primary)"/>
+                <rect x="240" y="102" width="20" height="78" rx="4" fill="var(--color-success)"/>
+                <rect x="292" y="60" width="20" height="120" rx="4" fill="var(--color-primary)"/>
+                <rect x="316" y="88" width="20" height="92" rx="4" fill="var(--color-success)"/>
+                <rect x="368" y="52" width="20" height="128" rx="4" fill="var(--color-primary)"/>
+                <rect x="392" y="70" width="20" height="110" rx="4" fill="var(--color-success)"/>
+                <rect x="444" y="40" width="20" height="140" rx="4" fill="var(--color-primary)"/>
+                <rect x="468" y="64" width="20" height="116" rx="4" fill="var(--color-success)"/>
+
+                <text x="86" y="202" text-anchor="middle" font-size="12" fill="var(--color-muted)">Tuần 1</text>
+                <text x="162" y="202" text-anchor="middle" font-size="12" fill="var(--color-muted)">Tuần 2</text>
+                <text x="238" y="202" text-anchor="middle" font-size="12" fill="var(--color-muted)">Tuần 3</text>
+                <text x="314" y="202" text-anchor="middle" font-size="12" fill="var(--color-muted)">Tuần 4</text>
+                <text x="390" y="202" text-anchor="middle" font-size="12" fill="var(--color-muted)">Tuần 5</text>
+                <text x="466" y="202" text-anchor="middle" font-size="12" fill="var(--color-muted)">Tuần 6</text>
+              </svg>
+              <div class="chart-legend">
+                <span><i class="chart-swatch" style="background: var(--color-primary)"></i> Lượt học bài</span>
+                <span><i class="chart-swatch" style="background: var(--color-success)"></i> Bài kiểm tra đã nộp</span>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="config-heading">
+              <div class="card__head">
+                <h2 id="config-heading">Cấu hình hệ thống</h2>
+                <span class="badge badge-muted">settings</span>
+              </div>
+              <form class="form-stack" data-demo-form data-submit-state="success" data-submit-message="Đã lưu cấu hình hệ thống (mô phỏng).">
+                <div class="form-group">
+                  <label class="form-label" for="sys-name">Tên hệ thống</label>
+                  <input class="form-control" id="sys-name" type="text" value="ChemStudio – CSE122 Nhóm 03" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pass-score">Điểm đạt mặc định (thang 10)</label>
+                  <input class="form-control" id="pass-score" type="number" min="0" max="10" step="0.5" value="5.0" required>
+                </div>
+                <div>
+                  <label class="switch-row">
+                    <span>
+                      <strong>Cho phép đăng ký mới</strong><br>
+                      <span class="text-muted">Tài khoản đăng ký cần Admin duyệt ở S13.</span>
+                    </span>
+                    <input type="checkbox" checked>
+                  </label>
+                  <label class="switch-row">
+                    <span>
+                      <strong>Bật chế độ bảo trì</strong><br>
+                      <span class="text-muted">Tạm khóa quyền nộp bài trong lúc cập nhật.</span>
+                    </span>
+                    <input type="checkbox">
+                  </label>
+                </div>
+                <div class="form-row-inline">
+                  <button class="btn" type="submit">Lưu cấu hình</button>
+                  <button class="btn btn--secondary" type="reset">Khôi phục</button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span>ChemStudio · BTL-05 CSE122 Nhóm 03</span>
+        <span>TASK-06 Mockup · SV3 Nguyễn Đức An</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
+    <div class="mobile-drawer__backdrop" data-action="close-drawer"></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__head">
+        <strong>ChemStudio</strong>
+        <button class="icon-btn" type="button" data-action="close-drawer" aria-label="Đóng menu">✕</button>
+      </div>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="admin-dashboard.html" aria-current="page">📊 Bảng điều khiển (S15)</a></li>
+        <li><a class="nav-link" href="admin-users.html">👥 Tài khoản (S13)</a></li>
+        <li><a class="nav-link" href="admin-topics.html">📚 Chương học (S14)</a></li>
+        <li><a class="nav-link" href="profile.html">👤 Hồ sơ (S20)</a></li>
+        <li><a class="nav-link" href="settings.html">⚙️ Cài đặt (S21)</a></li>
+        <li><a class="nav-link" href="notifications.html">🔔 Thông báo (S22)</a></li>
+        <li><a class="nav-link" href="login.html">↪ Đăng xuất (S16)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="mockups.js"></script>
+</body>
+</html>

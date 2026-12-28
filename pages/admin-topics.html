@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quản lý chương học · ChemStudio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin-topics.css">
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/modules/admin-topics.js"></script>
+</head>
+<body>
+<main id="main" class="admin-topics">
+  <header class="at-header">
+    <div>
+      <h1>Quản lý chương trình học</h1>
+      <p class="at-subtitle">Tạo, sửa, hủy/lưu trữ chương và sắp xếp thứ tự chương, bài giảng bằng nút lên/xuống hoặc kéo thả.</p>
+    </div>
+    <div class="at-header-actions">
+      <button type="button" class="btn btn-secondary" id="theme-toggle" aria-pressed="false">Chế độ tối</button>
+      <a class="btn btn-secondary" href="admin-dashboard.html">Bảng điều khiển</a>
+      <button type="button" class="btn" id="btn-add-chapter">+ Thêm chương</button>
+    </div>
+  </header>
+
+  <section class="at-kpis" id="kpi-strip" aria-label="Thống kê nhanh chương trình" aria-live="polite"></section>
+
+  <section class="card at-panel" aria-labelledby="at-list-heading">
+    <div class="at-toolbar">
+      <h2 id="at-list-heading" class="at-sr-only">Danh sách chương và bài giảng</h2>
+      <div class="at-search">
+        <label for="search-input">Tìm kiếm</label>
+        <input class="form-control" id="search-input" type="search" placeholder="Tên chương hoặc bài giảng (không dấu)…" autocomplete="off">
+      </div>
+      <div class="at-filter">
+        <label for="course-filter">Khóa học</label>
+        <select class="form-control" id="course-filter">
+          <option value="all">Tất cả khóa học</option>
+        </select>
+      </div>
+      <div class="at-filter">
+        <label for="status-filter">Trạng thái</label>
+        <select class="form-control" id="status-filter">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="active">Đang mở</option>
+          <option value="archived">Đã hủy / Lưu trữ</option>
+        </select>
+      </div>
+      <div class="at-toolbar-btns">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-filters">Xóa lọc</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh">Làm mới</button>
+      </div>
+    </div>
+
+    <div class="at-meta-row">
+      <p class="at-summary" id="result-summary" role="status" aria-live="polite"></p>
+      <p class="at-drag-hint">Mẹo: Chọn một khóa học cụ thể để kéo thả hoặc bấm ↑/↓ sắp xếp thứ tự chương. Kéo thả hoặc bấm ↑/↓ bên trong từng chương để sắp xếp bài giảng.</p>
+    </div>
+
+    <div class="loading at-state" id="state-loading" role="status" aria-live="polite">
+      <span class="at-spinner" aria-hidden="true"></span>
+      <span>Đang tải khóa học, chương và bài giảng từ mock API…</span>
+    </div>
+
+    <div class="error-message at-state" id="state-error" role="alert" hidden>
+      <div>
+        <strong id="error-title">Không tải được dữ liệu chương trình.</strong>
+        <p id="error-detail">Hãy kiểm tra JSON Server đang chạy tại <code>http://localhost:3000</code>.</p>
+      </div>
+      <button type="button" class="btn btn-danger btn-sm" id="btn-retry">Thử lại</button>
+    </div>
+
+    <div class="empty-state at-state" id="state-empty" hidden>
+      <p><strong id="empty-title">Chưa có chương nào.</strong></p>
+      <p id="empty-detail">Thử đổi từ khóa tìm kiếm, đặt lại bộ lọc hoặc tạo chương đầu tiên.</p>
+      <div class="at-empty-actions">
+        <button type="button" class="btn btn-secondary" id="btn-empty-clear">Xóa bộ lọc</button>
+        <button type="button" class="btn" id="btn-empty-add">+ Thêm chương</button>
+      </div>
+    </div>
+
+    <div class="at-list" id="topics-list" hidden></div>
+  </section>
+</main>
+
+<!-- Modal Thêm / Chỉnh sửa chương -->
+<dialog id="chapter-modal" class="at-dialog" aria-labelledby="chapter-modal-title">
+  <form id="chapter-form" novalidate>
+    <div class="at-dialog-head">
+      <h2 id="chapter-modal-title">Thêm chương mới</h2>
+      <button type="button" class="btn btn-secondary btn-sm" data-close-dialog="chapter-modal" aria-label="Đóng biểu mẫu">✕</button>
+    </div>
+
+    <div class="error-message at-form-alert" id="form-error" role="alert" hidden></div>
+
+    <div class="at-form-grid">
+      <div class="at-field at-field-full">
+        <label for="chapter-course">Khóa học <span aria-hidden="true">*</span></label>
+        <select class="form-control" id="chapter-course" name="courseId" required aria-describedby="err-course"></select>
+        <span class="at-field-error" id="err-course" role="alert"></span>
+      </div>
+
+      <div class="at-field at-field-full">
+        <label for="chapter-title">Tên chương <span aria-hidden="true">*</span></label>
+        <input class="form-control" id="chapter-title" name="title" type="text" maxlength="100" required placeholder="Ví dụ: Dung dịch và phản ứng oxi hóa – khử" aria-describedby="err-title">
+        <span class="at-field-error" id="err-title" role="alert"></span>
+      </div>
+
+      <div class="at-field">
+        <label for="chapter-order">Thứ tự <span aria-hidden="true">*</span></label>
+        <input class="form-control" id="chapter-order" name="order" type="number" min="1" step="1" value="1" required aria-describedby="err-order">
+        <span class="at-field-error" id="err-order" role="alert"></span>
+      </div>
+
+      <div class="at-field">
+        <label for="chapter-status">Trạng thái <span aria-hidden="true">*</span></label>
+        <select class="form-control" id="chapter-status" name="status" required aria-describedby="err-status">
+          <option value="active">Đang mở</option>
+          <option value="archived">Đã hủy / Lưu trữ</option>
+        </select>
+        <span class="at-field-error" id="err-status" role="alert"></span>
+      </div>
+
+      <div class="at-field at-field-full">
+        <label for="chapter-desc">Mô tả mục tiêu (tùy chọn)</label>
+        <textarea class="form-control" id="chapter-desc" name="description" maxlength="300" rows="3" placeholder="Tóm tắt kiến thức trọng tâm để giảng viên soạn bài ở S09…" aria-describedby="err-desc"></textarea>
+        <span class="at-field-error" id="err-desc" role="alert"></span>
+      </div>
+    </div>
+
+    <div class="at-dialog-actions">
+      <button type="button" class="btn btn-secondary" data-close-dialog="chapter-modal">Hủy</button>
+      <button type="submit" class="btn" id="btn-save-chapter">Lưu chương</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal Xác nhận thao tác -->
+<dialog id="confirm-modal" class="at-dialog at-dialog-sm" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+  <div class="at-dialog-head">
+    <h2 id="confirm-title">Xác nhận thao tác</h2>
+    <button type="button" class="btn btn-secondary btn-sm" data-close-dialog="confirm-modal" aria-label="Đóng hộp xác nhận">✕</button>
+  </div>
+  <p id="confirm-message" class="at-confirm-text"></p>
+  <p id="confirm-note" class="at-hint" hidden></p>
+  <div class="at-dialog-actions">
+    <button type="button" class="btn btn-secondary" data-close-dialog="confirm-modal">Hủy</button>
+    <button type="button" class="btn" id="btn-confirm-ok">Xác nhận</button>
+  </div>
+</dialog>
+</body>
+</html>

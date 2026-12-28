@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bài tập và chấm bài · ChemStudio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/assignment-manager.css">
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/modules/question-generator.js"></script>
+  <script defer src="../js/modules/assignment-manager.js"></script>
+</head>
+<body>
+<main id="main" class="am">
+  <header class="am-row"><h1>Bài tập và kiểm tra</h1><button class="am-primary" id="create" hidden></button></header>
+  <p id="loading" role="status">Đang tải dữ liệu…</p>
+  <button id="retry" hidden>Thử lại</button>
+  <section id="panel" hidden>
+    <nav id="sections" aria-label="Quản lý bài tập">
+      <button data-page="questions">Ngân hàng câu hỏi</button>
+      <button data-page="assignments">Bài tập</button>
+      <button data-page="exams">Đề kiểm tra</button>
+      <button data-page="attempts">Chấm bài <span id="pending"></span></button>
+    </nav>
+    <section id="generator" hidden aria-labelledby="gen-title">
+      <h2 id="gen-title">Gợi ý câu hỏi Hóa học</h2>
+      <form id="gen-form">
+        <label>Chương<select id="gen-chapter" required></select></label>
+        <label>Dạng bài<select id="gen-type">
+          <option value="balance">Cân bằng phương trình</option><option value="calculate">Tính toán hóa học</option>
+        </select></label>
+        <label>Độ khó<select id="gen-level">
+          <option value="easy">Dễ</option><option value="medium">Trung bình</option><option value="hard">Khó</option>
+        </select></label>
+        <label>Nguồn<select id="gen-source">
+          <option value="sample">Mẫu có sẵn</option><option value="ollama">AI cục bộ · Ollama</option>
+        </select></label>
+        <label id="model-field" hidden>Tên mô hình Ollama<input id="gen-model" placeholder="Ví dụ qwen2.5:3b" maxlength="100"></label>
+        <button id="generate" class="am-primary">Tạo câu hỏi</button>
+        <button type="button" id="stop" hidden>Hủy tạo</button>
+      </form>
+      <p id="gen-status" role="status"></p>
+    </section>
+    <div id="notice" role="alert"></div>
+    <div class="am-box">
+      <div class="am-row am-controls">
+        <input type="search" id="search" aria-label="Tìm kiếm">
+        <select id="filter" aria-label="Lọc danh sách"></select>
+        <span id="count" role="status"></span>
+      </div>
+      <table><thead id="columns"></thead><tbody id="rows"></tbody></table>
+      <p id="empty" hidden>Chưa có dữ liệu phù hợp.</p>
+    </div>
+  </section>
+  <dialog id="modal" aria-labelledby="heading">
+    <form id="editor">
+      <h2 id="heading"></h2>
+      <div id="fields"></div>
+      <p role="alert" id="error"></p>
+      <footer class="am-row">
+        <button id="back" type="button">Quay lại</button>
+        <button id="save" class="am-primary">Lưu</button>
+      </footer>
+    </form>
+  </dialog>
+</main>
+</body>
+</html>

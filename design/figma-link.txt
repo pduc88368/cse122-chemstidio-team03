@@ -1,1 +1,20 @@
-Figma: (dán link Figma của nhóm vào đây)
+TASK-03 · ChemStudio · Hệ thống thiết kế
+https://www.figma.com/design/DhQTm7bmYsMsuelvJCQWWL/ChemStudio?node-id=2-116
+
+Bản dự phòng để nhập vào Figma · design/ChemStudio-TASK-03.fig
+Bảng mẫu SVG · design/task-03.svg
+Tài liệu · docs/design-system.md
+
+TASK-04 · SV1 · Khách & Sinh viên (S01–S08)
+https://www.figma.com/design/VnnNO4kCYEaryOn7X02Eap/ChemStudio---TASK-04-Mockups--SV1--Kh%C3%A1ch---Sinh-vi%C3%AAn-?node-id=32-5
+Bảng mẫu SVG · design/mockups/sv1/task-04.svg
+Hướng dẫn · design/mockups/sv1/README.md
+
+TASK-05 · SV2 · Giảng viên (S09–S12)
+Tệp thiết kế: design/mockups/sv2/ChemStudio-TASK-05.fig
+Ảnh và hướng dẫn: design/mockups/sv2/README.md
+
+TASK-06 · SV3 · Quản trị viên & Dùng chung (S13–S23 · TASK-23 → TASK-27)
+Bảng mô phỏng vector nhập trực tiếp Figma / Canva: design/mockups/sv3/task-06.svg
+Bản wireframe & mockup HTML tương tác (11 màn hình): design/mockups/sv3/README.md
+Link Figma trực tuyến (SV3): (kéo thả design/mockups/sv3/task-06.svg vào Figma rồi dán link chia sẻ tại đây nếu cần bản online)

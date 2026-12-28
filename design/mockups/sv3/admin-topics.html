@@ -1,1 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S14 – Quản lý chương học · ChemStudio (TASK-06)</title>
+  <link rel="stylesheet" href="mockups.css">
+</head>
+<body data-view="mockup" data-viewport="desktop">
+  <div class="mockup-toolbar" role="region" aria-label="Thanh điều khiển bản thiết kế">
+    <div class="mockup-toolbar__title">
+      <span class="mockup-toolbar__tag">S14</span>
+      <span>Quản lý chương học</span>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Chế độ:</span>
+      <button class="tb-btn" type="button" data-set-view="mockup" aria-pressed="true">Mockup</button>
+      <button class="tb-btn" type="button" data-set-view="wireframe" aria-pressed="false">Wireframe</button>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Khung:</span>
+      <button class="tb-btn" type="button" data-set-viewport="desktop" aria-pressed="true">Desktop</button>
+      <button class="tb-btn" type="button" data-set-viewport="mobile" aria-pressed="false">Mobile 375px</button>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Trạng thái:</span>
+      <button class="tb-btn is-active" type="button" data-set-state="default">Mặc định</button>
+      <button class="tb-btn" type="button" data-set-state="loading">Đang tải</button>
+      <button class="tb-btn" type="button" data-set-state="empty">Rỗng</button>
+      <button class="tb-btn" type="button" data-set-state="error">Lỗi</button>
+      <button class="tb-btn" type="button" data-set-state="archived">Đã hủy / Lưu trữ</button>
+    </div>
+    <button class="tb-btn" type="button" data-action="toggle-theme" data-label-light="🌙 Tối" data-label-dark="☀️ Sáng">🌙 Tối</button>
+  </div>
 
+  <div class="mockup-stage">
+    <div class="app-shell">
+      <header class="app-header">
+        <button class="menu-toggle" type="button" data-action="open-drawer" aria-label="Mở menu">☰</button>
+        <a class="brand" href="admin-dashboard.html">
+          <span class="brand__icon" aria-hidden="true">⚗</span>
+          <span>ChemStudio <span class="header-brand-sub">Quản trị hệ thống · SV3</span></span>
+        </a>
+        <div class="header-actions">
+          <a class="icon-btn" href="notifications.html" aria-label="Thông báo">🔔<span class="notif-dot" aria-hidden="true"></span></a>
+          <a class="icon-btn" href="profile.html">
+            <span class="avatar" aria-hidden="true">AN</span>
+            <span class="header-user-name">Nguyễn Đức An</span>
+          </a>
+        </div>
+      </header>
+
+      <aside class="app-sidebar" aria-label="Điều hướng chính">
+        <div>
+          <p class="nav-section__title">Quản trị viên</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="admin-dashboard.html"><span class="nav-link__inner">📊 Bảng điều khiển</span></a></li>
+            <li><a class="nav-link" href="admin-users.html"><span class="nav-link__inner">👥 Tài khoản</span><span class="nav-count">3</span></a></li>
+            <li><a class="nav-link" href="admin-topics.html" aria-current="page"><span class="nav-link__inner">📚 Chương học</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-section__title">Tài khoản</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="profile.html"><span class="nav-link__inner">👤 Hồ sơ</span></a></li>
+            <li><a class="nav-link" href="settings.html"><span class="nav-link__inner">⚙️ Cài đặt</span></a></li>
+            <li><a class="nav-link" href="notifications.html"><span class="nav-link__inner">🔔 Thông báo</span><span class="nav-count">2</span></a></li>
+            <li><a class="nav-link" href="login.html"><span class="nav-link__inner">↪ Đăng xuất</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="app-main">
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+          <a href="admin-dashboard.html">Bảng điều khiển</a>
+          <span aria-hidden="true">/</span>
+          <span>Quản lý chương (S14)</span>
+        </nav>
+
+        <div class="page-header">
+          <div class="page-header__meta">
+            <h1>Quản lý chương trình học</h1>
+            <p class="text-muted">Tạo, chỉnh sửa, sắp xếp thứ tự và lưu trữ chương theo khóa học (nguồn: <code>courses</code>, <code>chapters</code>, <code>lessons</code>).</p>
+          </div>
+          <div class="page-header__actions">
+            <a class="btn btn--secondary" href="admin-dashboard.html">Về tổng quan</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <section class="card" aria-labelledby="chapters-heading">
+            <div class="card__head">
+              <h2 id="chapters-heading">Danh sách chương</h2>
+              <select class="form-control" style="width: auto;" aria-label="Chọn khóa học">
+                <option>Hóa học đại cương 1</option>
+                <option>Hóa học hữu cơ cơ bản</option>
+                <option>Cân bằng phản ứng &amp; Dung dịch</option>
+              </select>
+            </div>
+
+            <div data-state-panel="loading" class="loading" role="status">
+              <div class="spinner" aria-hidden="true"></div>
+              <p><strong>Đang tải danh sách chương…</strong></p>
+            </div>
+
+            <div data-state-panel="empty" class="empty-state">
+              <p><strong>Khóa học này chưa có chương nào.</strong></p>
+              <p class="text-muted">Sử dụng biểu mẫu bên cạnh để thêm chương đầu tiên.</p>
+              <button class="btn btn--secondary" type="button" data-set-state="default">Xem dữ liệu mẫu</button>
+            </div>
+
+            <div data-state-panel="error">
+              <div class="error-message" role="alert">
+                <span><strong>Không tải được danh sách chương.</strong> Hãy kiểm tra kết nối mock API.</span>
+                <button class="btn btn--sm btn--danger" type="button" data-set-state="default">Thử lại</button>
+              </div>
+            </div>
+
+            <div data-state-panel="archived" class="alert alert-warning" role="status">
+              <span>Đang hiển thị cả chương <strong>Đã hủy / Lưu trữ</strong> (dữ liệu bài giảng vẫn được bảo toàn).</span>
+              <button class="btn btn--sm btn--secondary" type="button" data-set-state="default">Ẩn chương lưu trữ</button>
+            </div>
+
+            <div data-state-panel="default archived" class="topic-list">
+              <article class="topic-item">
+                <div class="item-lead">
+                  <span class="topic-item__order">1</span>
+                  <div>
+                    <h3>Cấu tạo nguyên tử và liên kết hóa học</h3>
+                    <p class="text-muted">6 bài giảng · 4 mô hình phân tử · <span class="badge badge-success">Đang mở</span></p>
+                  </div>
+                </div>
+                <div class="table-actions">
+                  <button class="btn btn--sm btn--secondary" type="button" aria-label="Di chuyển lên" data-toast="Đã ở vị trí đầu tiên." data-toast-kind="warning">↑</button>
+                  <button class="btn btn--sm btn--secondary" type="button" aria-label="Di chuyển xuống" data-toast="Đã đổi thứ tự chương (mô phỏng).">↓</button>
+                  <button class="btn btn--sm btn--secondary" type="button" data-toast="Đã nạp thông tin vào biểu mẫu sửa.">Sửa</button>
+                  <button class="btn btn--sm btn--danger" type="button" data-confirm-title="Lưu trữ chương học" data-confirm-message="Chương sẽ chuyển sang trạng thái Đã hủy/Lưu trữ để giảng viên không thêm bài mới." data-confirm-ok="Lưu trữ" data-confirm-kind="warning">Lưu trữ</button>
+                </div>
+              </article>
+
+              <article class="topic-item">
+                <div class="item-lead">
+                  <span class="topic-item__order">2</span>
+                  <div>
+                    <h3>Bảng tuần hoàn và định luật tuần hoàn</h3>
+                    <p class="text-muted">5 bài giảng · 2 bài tập · <span class="badge badge-success">Đang mở</span></p>
+                  </div>
+                </div>
+                <div class="table-actions">
+                  <button class="btn btn--sm btn--secondary" type="button" aria-label="Di chuyển lên" data-toast="Đã đổi thứ tự chương (mô phỏng).">↑</button>
+                  <button class="btn btn--sm btn--secondary" type="button" aria-label="Di chuyển xuống" data-toast="Đã đổi thứ tự chương (mô phỏng).">↓</button>
+                  <button class="btn btn--sm btn--secondary" type="button" data-toast="Đã nạp thông tin vào biểu mẫu sửa.">Sửa</button>
+                  <button class="btn btn--sm btn--danger" type="button" data-confirm-title="Lưu trữ chương học" data-confirm-message="Chương sẽ chuyển sang trạng thái Đã hủy/Lưu trữ." data-confirm-ok="Lưu trữ" data-confirm-kind="warning">Lưu trữ</button>
+                </div>
+              </article>
+
+              <article class="topic-item">
+                <div class="item-lead">
+                  <span class="topic-item__order">3</span>
+                  <div>
+                    <h3>Cân bằng phương trình và tính theo mol</h3>
+                    <p class="text-muted">7 bài giảng · 3 đề kiểm tra · <span class="badge badge-success">Đang mở</span></p>
+                  </div>
+                </div>
+                <div class="table-actions">
+                  <button class="btn btn--sm btn--secondary" type="button" aria-label="Di chuyển lên" data-toast="Đã đổi thứ tự chương (mô phỏng).">↑</button>
+                  <button class="btn btn--sm btn--secondary" type="button" aria-label="Di chuyển xuống" data-toast="Đã đổi thứ tự chương (mô phỏng).">↓</button>
+                  <button class="btn btn--sm btn--secondary" type="button" data-toast="Đã nạp thông tin vào biểu mẫu sửa.">Sửa</button>
+                  <button class="btn btn--sm btn--danger" type="button" data-confirm-title="Lưu trữ chương học" data-confirm-message="Chương sẽ chuyển sang trạng thái Đã hủy/Lưu trữ." data-confirm-ok="Lưu trữ" data-confirm-kind="warning">Lưu trữ</button>
+                </div>
+              </article>
+
+              <article class="topic-item topic-item--archived">
+                <div class="item-lead">
+                  <span class="topic-item__order">4</span>
+                  <div>
+                    <h3>Chuyên đề cũ: Phản ứng nhiệt hạch (2025)</h3>
+                    <p class="text-muted">2 bài giảng · <span class="badge badge-muted">Đã hủy / Lưu trữ</span></p>
+                  </div>
+                </div>
+                <div class="table-actions">
+                  <button class="btn btn--sm btn--success" type="button" data-toast="Đã khôi phục chương học.">Khôi phục</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="topic-form-heading">
+            <div class="card__head">
+              <h2 id="topic-form-heading">Thêm / Sửa chương</h2>
+              <span class="badge badge-primary">Biểu mẫu</span>
+            </div>
+            <form class="form-stack" data-demo-form data-submit-message="Đã lưu chương học (dữ liệu mô phỏng).">
+              <div class="form-group">
+                <label class="form-label" for="course-select">Khóa học</label>
+                <select class="form-control" id="course-select">
+                  <option>Hóa học đại cương 1</option>
+                  <option>Hóa học hữu cơ cơ bản</option>
+                  <option>Cân bằng phản ứng &amp; Dung dịch</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="topic-title">Tên chương *</label>
+                <input class="form-control" id="topic-title" type="text" placeholder="Ví dụ: Dung dịch và phản ứng oxi hóa – khử" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="topic-order">Thứ tự hiển thị</label>
+                <input class="form-control" id="topic-order" type="number" min="1" value="4">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="topic-desc">Mô tả mục tiêu</label>
+                <textarea class="form-control" id="topic-desc" placeholder="Tóm tắt kiến thức trọng tâm để giảng viên biên soạn bài ở S09…"></textarea>
+              </div>
+              <div class="form-row-inline">
+                <button class="btn" type="submit">Lưu chương</button>
+                <button class="btn btn--secondary" type="reset">Làm mới</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span>ChemStudio · BTL-05 CSE122 Nhóm 03</span>
+        <span>TASK-06 Mockup · SV3 Nguyễn Đức An</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="mock-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h2 id="modal-title" data-modal-title>Xác nhận</h2>
+      <p class="text-muted" data-modal-message>Nội dung xác nhận.</p>
+      <div class="modal__actions">
+        <button class="btn btn--secondary" type="button" data-modal-close>Hủy</button>
+        <button class="btn btn--danger" type="button" data-modal-confirm>Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
+    <div class="mobile-drawer__backdrop" data-action="close-drawer"></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__head">
+        <strong>ChemStudio</strong>
+        <button class="icon-btn" type="button" data-action="close-drawer" aria-label="Đóng menu">✕</button>
+      </div>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="admin-dashboard.html">📊 Bảng điều khiển (S15)</a></li>
+        <li><a class="nav-link" href="admin-users.html">👥 Tài khoản (S13)</a></li>
+        <li><a class="nav-link" href="admin-topics.html" aria-current="page">📚 Chương học (S14)</a></li>
+        <li><a class="nav-link" href="profile.html">👤 Hồ sơ (S20)</a></li>
+        <li><a class="nav-link" href="settings.html">⚙️ Cài đặt (S21)</a></li>
+        <li><a class="nav-link" href="notifications.html">🔔 Thông báo (S22)</a></li>
+        <li><a class="nav-link" href="login.html">↪ Đăng xuất (S16)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="mockups.js"></script>
+</body>
+</html>

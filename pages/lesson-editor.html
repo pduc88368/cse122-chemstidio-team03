@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soạn bài giảng · ChemStudio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/molecule.css">
+  <link rel="stylesheet" href="../css/lesson-editor.css">
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/modules/molecule.js"></script>
+  <link rel="stylesheet" href="../css/molecule-editor.css">
+  <script defer src="../js/modules/molecule-editor.js"></script>
+  <script defer src="../js/modules/lesson-editor.js"></script>
+</head>
+<body>
+<main id="main" class="le">
+  <header class="le-row">
+    <h1>Soạn bài giảng</h1>
+    <button id="create" class="primary" disabled>＋ Tạo bài mới</button>
+  </header>
+  <div id="loading" role="status">Đang tải học liệu…</div>
+  <div id="failure" hidden>
+    <p role="alert" id="reason"></p>
+    <button id="retry">Thử lại</button>
+  </div>
+  <div id="workspace" hidden>
+    <aside aria-label="Danh sách bài giảng">
+      <div class="le-row"><h2>Bài giảng</h2><span id="count"></span></div>
+      <select id="filter" aria-label="Lọc theo chương"></select>
+      <input id="search" type="search" placeholder="Tìm bài giảng…" aria-label="Tìm bài giảng">
+      <div id="lessons"></div>
+    </aside>
+    <form id="editor" novalidate>
+      <fieldset id="fields">
+        <div class="le-row">
+          <span id="badge"></span>
+          <button type="button" id="preview">Xem trước</button>
+        </div>
+        <div class="le-columns">
+        <div>
+        <label for="title">Tiêu đề bài giảng</label>
+        <input id="title" required maxlength="150" placeholder="Nhập tên bài giảng">
+        <label for="chapter">Chương</label>
+        <select id="chapter" required></select>
+        <label for="content">Nội dung bài học</label>
+        <textarea id="content" required rows="6" placeholder="Nhập nội dung và hướng dẫn cho sinh viên…"></textarea>
+        </div>
+        <div>
+        <label for="model">Mô hình phân tử</label>
+        <select id="model"></select>
+        <button type="button" id="design">＋ Tạo mô hình</button>
+        <div id="viewer"></div>
+        </div>
+        </div>
+        <div class="le-actions">
+          <button type="button" id="archive">Đóng bài</button>
+          <button value="draft" id="draft">Lưu nháp</button>
+          <button value="published" id="publish" class="primary">Xuất bản</button>
+        </div>
+      </fieldset>
+      <p id="error" role="alert"></p>
+      <p id="progress" role="status"></p>
+    </form>
+  </div>
+  <dialog id="reader" aria-labelledby="heading">
+    <div class="le-row"><strong>Góc nhìn sinh viên</strong><button id="back">Quay lại soạn bài</button></div>
+    <p id="section"></p>
+    <h2 id="heading"></h2>
+    <p id="bodyText"></p>
+    <div id="modelPreview"></div>
+  </dialog>
+</main>
+<dialog id="designer" aria-label="Thiết kế phân tử"></dialog>
+</body>
+</html>

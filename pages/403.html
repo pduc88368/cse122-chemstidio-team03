@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>403 – Không có quyền truy cập · ChemStudio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <script defer src="../js/modules/auth.js"></script>
+</head>
+<body class="auth-page" data-auth-page="403">
+  <a class="auth-skip" href="#main">Đến nội dung chính</a>
+
+  <header class="auth-header">
+    <a class="auth-brand" href="../index.html">
+      <span class="auth-brand-icon" aria-hidden="true">⚗</span>
+      <span class="auth-brand-text">ChemStudio</span>
+    </a>
+    <div class="auth-header-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="theme-toggle" aria-pressed="false">Chế độ tối</button>
+      <a class="btn btn-secondary btn-sm" href="login.html">Đăng nhập</a>
+    </div>
+  </header>
+
+  <main id="main" class="auth-main">
+    <section class="auth-card auth-card-wide" role="alert" aria-labelledby="forbidden-heading">
+      <svg width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+        <circle cx="44" cy="44" r="40" fill="var(--auth-danger-bg)" stroke="var(--color-danger)" stroke-width="2"/>
+        <rect x="28" y="40" width="32" height="24" rx="5" fill="var(--color-surface)" stroke="var(--color-danger)" stroke-width="3"/>
+        <path d="M35 40v-7a9 9 0 0 1 18 0v7" stroke="var(--color-danger)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="44" cy="52" r="3" fill="var(--color-danger)"/>
+      </svg>
+
+      <p class="auth-error-code">403</p>
+      <h1 id="forbidden-heading">Bạn không có quyền truy cập trang này</h1>
+      <p class="auth-subtitle">Tài khoản hiện tại không khớp với vai trò được phép theo ma trận phân quyền của ChemStudio.</p>
+
+      <p class="auth-error-detail" id="forbidden-detail">Vai trò hiện tại: Khách</p>
+
+      <div class="auth-actions">
+        <a class="btn" id="btn-403-home" href="../index.html">Về trang chủ</a>
+        <button type="button" class="btn btn-secondary" id="btn-403-switch">Đăng nhập tài khoản khác</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="auth-footer">
+    <span>ChemStudio · BTL-05 CSE122 Nhóm 03</span>
+    <span>Chặn sai quyền truy cập (TASK-26)</span>
+  </footer>
+</body>
+</html>

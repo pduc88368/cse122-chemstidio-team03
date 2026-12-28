@@ -1,1 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S13 – Quản lý tài khoản · ChemStudio (TASK-06)</title>
+  <link rel="stylesheet" href="mockups.css">
+</head>
+<body data-view="mockup" data-viewport="desktop">
+  <div class="mockup-toolbar" role="region" aria-label="Thanh điều khiển bản thiết kế">
+    <div class="mockup-toolbar__title">
+      <span class="mockup-toolbar__tag">S13</span>
+      <span>Quản lý tài khoản</span>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Chế độ:</span>
+      <button class="tb-btn" type="button" data-set-view="mockup" aria-pressed="true">Mockup</button>
+      <button class="tb-btn" type="button" data-set-view="wireframe" aria-pressed="false">Wireframe</button>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Khung:</span>
+      <button class="tb-btn" type="button" data-set-viewport="desktop" aria-pressed="true">Desktop</button>
+      <button class="tb-btn" type="button" data-set-viewport="mobile" aria-pressed="false">Mobile 375px</button>
+    </div>
+    <div class="mockup-toolbar__group">
+      <span class="mockup-toolbar__label">Trạng thái:</span>
+      <button class="tb-btn is-active" type="button" data-set-state="default">Mặc định</button>
+      <button class="tb-btn" type="button" data-set-state="loading">Đang tải</button>
+      <button class="tb-btn" type="button" data-set-state="empty">Rỗng</button>
+      <button class="tb-btn" type="button" data-set-state="error">Lỗi</button>
+      <button class="tb-btn" type="button" data-set-state="pending">Chờ duyệt</button>
+      <button class="tb-btn" type="button" data-set-state="rejected">Bị từ chối</button>
+      <button class="tb-btn" type="button" data-set-state="disabled">Vô hiệu hóa</button>
+    </div>
+    <button class="tb-btn" type="button" data-action="toggle-theme" data-label-light="🌙 Tối" data-label-dark="☀️ Sáng">🌙 Tối</button>
+  </div>
 
+  <div class="mockup-stage">
+    <div class="app-shell">
+      <header class="app-header">
+        <button class="menu-toggle" type="button" data-action="open-drawer" aria-label="Mở menu">☰</button>
+        <a class="brand" href="admin-dashboard.html">
+          <span class="brand__icon" aria-hidden="true">⚗</span>
+          <span>ChemStudio <span class="header-brand-sub">Quản trị hệ thống · SV3</span></span>
+        </a>
+        <div class="header-actions">
+          <a class="icon-btn" href="notifications.html" aria-label="Thông báo">🔔<span class="notif-dot" aria-hidden="true"></span></a>
+          <a class="icon-btn" href="profile.html">
+            <span class="avatar" aria-hidden="true">AN</span>
+            <span class="header-user-name">Nguyễn Đức An</span>
+          </a>
+        </div>
+      </header>
+
+      <aside class="app-sidebar" aria-label="Điều hướng chính">
+        <div>
+          <p class="nav-section__title">Quản trị viên</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="admin-dashboard.html"><span class="nav-link__inner">📊 Bảng điều khiển</span></a></li>
+            <li><a class="nav-link" href="admin-users.html" aria-current="page"><span class="nav-link__inner">👥 Tài khoản</span><span class="nav-count">3</span></a></li>
+            <li><a class="nav-link" href="admin-topics.html"><span class="nav-link__inner">📚 Chương học</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-section__title">Tài khoản</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="profile.html"><span class="nav-link__inner">👤 Hồ sơ</span></a></li>
+            <li><a class="nav-link" href="settings.html"><span class="nav-link__inner">⚙️ Cài đặt</span></a></li>
+            <li><a class="nav-link" href="notifications.html"><span class="nav-link__inner">🔔 Thông báo</span><span class="nav-count">2</span></a></li>
+            <li><a class="nav-link" href="login.html"><span class="nav-link__inner">↪ Đăng xuất</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="app-main">
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+          <a href="admin-dashboard.html">Bảng điều khiển</a>
+          <span aria-hidden="true">/</span>
+          <span>Quản lý tài khoản (S13)</span>
+        </nav>
+
+        <div class="page-header">
+          <div class="page-header__meta">
+            <h1>Quản lý tài khoản</h1>
+            <p class="text-muted">Duyệt, từ chối, vô hiệu hóa và gán vai trò người dùng (nguồn: <code>users</code>). Thay xóa cứng bằng Vô hiệu hóa.</p>
+          </div>
+          <div class="page-header__actions">
+            <a class="btn btn--secondary" href="admin-dashboard.html">Về tổng quan</a>
+            <button class="btn" type="button" data-confirm-title="Thêm tài khoản mới" data-confirm-message="Tạo tài khoản nội bộ và gửi thông báo kích hoạt (mô phỏng)?" data-confirm-ok="Tạo tài khoản">+ Thêm tài khoản</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="filter-bar">
+            <input class="form-control" type="search" placeholder="Tìm theo họ tên hoặc email…" aria-label="Tìm tài khoản">
+            <select class="form-control" aria-label="Lọc theo vai trò">
+              <option value="">Tất cả vai trò</option>
+              <option value="student">Sinh viên</option>
+              <option value="teacher">Giảng viên</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+            <select class="form-control" aria-label="Lọc theo trạng thái">
+              <option value="">Tất cả trạng thái</option>
+              <option value="pending">Chờ duyệt</option>
+              <option value="active">Hoạt động</option>
+              <option value="rejected">Bị từ chối</option>
+              <option value="disabled">Vô hiệu hóa</option>
+            </select>
+          </div>
+
+          <div data-state-panel="loading" class="loading" role="status">
+            <div class="spinner" aria-hidden="true"></div>
+            <p><strong>Đang tải danh sách tài khoản…</strong></p>
+          </div>
+
+          <div data-state-panel="empty" class="empty-state">
+            <p><strong>Không tìm thấy tài khoản nào khớp bộ lọc.</strong></p>
+            <p class="text-muted">Thử thay đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc.</p>
+            <button class="btn btn--secondary" type="button" data-set-state="default">Xóa bộ lọc</button>
+          </div>
+
+          <div data-state-panel="error">
+            <div class="error-message" role="alert">
+              <span><strong>Không thể tải dữ liệu người dùng.</strong> Máy chủ mock API không phản hồi.</span>
+              <button class="btn btn--sm btn--danger" type="button" data-set-state="default">Thử lại</button>
+            </div>
+          </div>
+
+          <div data-state-panel="pending" class="alert alert-warning" role="status">
+            <span>Đang lọc các tài khoản ở trạng thái <strong>Chờ duyệt (pending)</strong>.</span>
+            <button class="btn btn--sm btn--secondary" type="button" data-set-state="default">Hiện tất cả</button>
+          </div>
+
+          <div data-state-panel="rejected" class="alert alert-info" role="status">
+            <span>Đang lọc các tài khoản <strong>Bị từ chối (rejected)</strong>.</span>
+            <button class="btn btn--sm btn--secondary" type="button" data-set-state="default">Hiện tất cả</button>
+          </div>
+
+          <div data-state-panel="disabled" class="alert alert-warning" role="status">
+            <span>Đang lọc các tài khoản <strong>Vô hiệu hóa (disabled)</strong>.</span>
+            <button class="btn btn--sm btn--secondary" type="button" data-set-state="default">Hiện tất cả</button>
+          </div>
+
+          <div data-state-panel="default pending rejected disabled" class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Người dùng</th>
+                  <th>Email</th>
+                  <th>Vai trò</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Trần Minh Khoa</strong></td>
+                  <td>khoa.tm@example.test</td>
+                  <td>
+                    <select class="form-control" style="padding: 6px 8px; width: auto;" aria-label="Vai trò của Trần Minh Khoa">
+                      <option selected>Sinh viên</option>
+                      <option>Giảng viên</option>
+                      <option>Quản trị viên</option>
+                    </select>
+                  </td>
+                  <td><span class="badge badge-warning">Chờ duyệt</span></td>
+                  <td class="table-actions">
+                    <button class="btn btn--sm btn--success" type="button" data-confirm-title="Duyệt tài khoản" data-confirm-message="Xác nhận duyệt tài khoản Trần Minh Khoa?" data-confirm-ok="Duyệt" data-confirm-toast="Đã duyệt tài khoản Trần Minh Khoa.">Duyệt</button>
+                    <button class="btn btn--sm btn--danger" type="button" data-confirm-title="Từ chối tài khoản" data-confirm-message="Bạn chắc chắn muốn từ chối tài khoản này?" data-confirm-ok="Từ chối" data-confirm-kind="warning" data-confirm-toast="Đã từ chối tài khoản Trần Minh Khoa.">Từ chối</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Lã Anhduy</strong></td>
+                  <td>demo3@example.test</td>
+                  <td><span class="badge badge-primary">Sinh viên</span></td>
+                  <td><span class="badge badge-success">Hoạt động</span></td>
+                  <td class="table-actions">
+                    <button class="btn btn--sm btn--secondary" type="button" data-confirm-title="Vô hiệu hóa tài khoản" data-confirm-message="Tài khoản sẽ tạm khóa đăng nhập nhưng vẫn giữ lịch sử học tập." data-confirm-ok="Vô hiệu hóa" data-confirm-kind="warning" data-confirm-toast="Đã vô hiệu hóa tài khoản.">Vô hiệu hóa</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Đúc Phạm Minh</strong></td>
+                  <td>demo2@example.test</td>
+                  <td><span class="badge badge-primary">Giảng viên</span></td>
+                  <td><span class="badge badge-success">Hoạt động</span></td>
+                  <td class="table-actions">
+                    <button class="btn btn--sm btn--secondary" type="button" data-confirm-title="Vô hiệu hóa tài khoản" data-confirm-message="Tạm khóa quyền đăng nhập của giảng viên?" data-confirm-ok="Vô hiệu hóa" data-confirm-kind="warning">Vô hiệu hóa</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Phạm Thu Hà</strong></td>
+                  <td>ha.pt@example.test</td>
+                  <td><span class="badge badge-muted">Giảng viên</span></td>
+                  <td><span class="badge badge-danger">Bị từ chối</span></td>
+                  <td class="table-actions">
+                    <button class="btn btn--sm btn--success" type="button" data-toast="Đã chuyển lại trạng thái Chờ duyệt.">Xem xét lại</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Vũ Quang Huy</strong></td>
+                  <td>huy.vq@example.test</td>
+                  <td><span class="badge badge-muted">Sinh viên</span></td>
+                  <td><span class="badge badge-muted">Vô hiệu hóa</span></td>
+                  <td class="table-actions">
+                    <button class="btn btn--sm btn--secondary" type="button" data-toast="Đã kích hoạt lại tài khoản Vũ Quang Huy.">Kích hoạt lại</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>ChemStudio · BTL-05 CSE122 Nhóm 03</span>
+        <span>TASK-06 Mockup · SV3 Nguyễn Đức An</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="mock-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h2 id="modal-title" data-modal-title>Xác nhận</h2>
+      <p class="text-muted" data-modal-message>Nội dung xác nhận.</p>
+      <div class="modal__actions">
+        <button class="btn btn--secondary" type="button" data-modal-close>Hủy</button>
+        <button class="btn" type="button" data-modal-confirm>Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
+    <div class="mobile-drawer__backdrop" data-action="close-drawer"></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__head">
+        <strong>ChemStudio</strong>
+        <button class="icon-btn" type="button" data-action="close-drawer" aria-label="Đóng menu">✕</button>
+      </div>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="admin-dashboard.html">📊 Bảng điều khiển (S15)</a></li>
+        <li><a class="nav-link" href="admin-users.html" aria-current="page">👥 Tài khoản (S13)</a></li>
+        <li><a class="nav-link" href="admin-topics.html">📚 Chương học (S14)</a></li>
+        <li><a class="nav-link" href="profile.html">👤 Hồ sơ (S20)</a></li>
+        <li><a class="nav-link" href="settings.html">⚙️ Cài đặt (S21)</a></li>
+        <li><a class="nav-link" href="notifications.html">🔔 Thông báo (S22)</a></li>
+        <li><a class="nav-link" href="login.html">↪ Đăng xuất (S16)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="mockups.js"></script>
+</body>
+</html>
