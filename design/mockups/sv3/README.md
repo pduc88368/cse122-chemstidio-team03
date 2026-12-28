@@ -34,4 +34,10 @@ Mở bất kỳ tệp `.html` nào trong thư mục này trực tiếp trên tr�
 - `mockups.css`: Biến màu sáng/tối, layout shell (header, sidebar, drawer mobile, breadcrumb, footer), auth/error layout, component dùng chung (`.btn`, `.card`, `.form-control`, `.badge`, `.table`, `.toast`, `.modal`), state panel (`.loading`, `.empty-state`, `.error-message`) và chế độ Wireframe.
 - `mockups.js`: Xử lý chuyển đổi Mockup/Wireframe, Light/Dark, Desktop/Mobile, State panel, mobile drawer, modal xác nhận và toast mô phỏng.
 
-> **Lưu ý:** Các tệp này là bản wireframe & mockup tương tác tĩnh (dữ liệu mô phỏng), làm đầu vào cho các task triển khai thực tế TASK-23 → TASK-27. Nếu nhóm có bản vẽ Figma trực tuyến cho SV3, vui lòng bổ sung liên kết tại `design/figma-link.txt`.
+## Bản mô phỏng Figma / Canva (`task-06.svg`)
+
+- Tệp vector **[`task-06.svg`](task-06.svg)** (`2400×1930`, dùng màu hex trực tiếp theo Design System TASK-03) tổng hợp đầy đủ **11 màn hình S13–S23** (Desktop + Mobile 375px), phục vụ trực tiếp **TASK-23 → TASK-27**, kèm các bảng trạng thái **Đang tải / Rỗng / Lỗi / Chế độ tối & màu nguyên tố H/O/C/N**.
+- **Cách nhập vào Figma:** mở file Figma mới → kéo thả `task-06.svg` trực tiếp vào canvas (Figma tự tách lớp chữ và hình vector để chỉnh sửa).
+- **Cách nhập vào Canva:** vào **Uploads → Upload files** → chọn `task-06.svg` → kéo vào trang thiết kế.
+
+> **Lưu ý:** Các tệp HTML và `task-06.svg` là bản wireframe & mockup dùng làm đầu vào cho TASK-23 → TASK-27. Nếu cần bản Figma chia sẻ trực tuyến, kéo thả `task-06.svg` vào Figma rồi dán link vào `design/figma-link.txt`.
