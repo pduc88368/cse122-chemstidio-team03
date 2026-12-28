@@ -102,3 +102,17 @@ Chạy `npm run api` và mở [trang S08](../pages/my-progress.html?demo=student
 - Dữ liệu ban đầu có điểm thi nhưng chưa có đăng ký. Thử đăng ký qua TASK-12, đánh dấu đã học qua TASK-14 rồi tải lại. Tắt API để kiểm tra lỗi và bật lại để thử lại.
 
 [Thẻ TASK-18](https://trello.com/c/jfXc4UTs) · [Mockup S08](../design/mockups/sv1/task-04.svg)
+
+## 6. Hướng dẫn kiểm thử S13–S23 · Nhóm màn hình SV3 (TASK-23 → TASK-27)
+
+Chạy `npm run api` (JSON Server cổng 3000) và mở từng trang qua Live Server trên localhost. Toàn bộ màn hình SV3 dùng chung Design System TASK-03 (Light/Dark mode `data-theme="dark"`), `window.api` (TASK-07) và `ChemLayout` (TASK-08, trừ các trang xác thực/lỗi độc lập).
+
+| Task | Màn hình | Tệp triển khai | Cách kiểm thử nhanh | Trạng thái |
+|---|---|---|---|---|
+| [TASK-23](https://trello.com/c/7GSF13h1) | S13 Quản lý tài khoản | `pages/admin-users.html`, `css/admin-users.css`, `js/modules/admin-users.js` | Tìm không dấu, lọc vai trò/trạng thái, thêm/sửa tài khoản, gán vai trò, duyệt / từ chối / vô hiệu hóa / kích hoạt lại qua modal xác nhận, thử tắt API kiểm tra nút Thử lại. | Đã gộp `dev` ([PR #29](https://github.com/pduc88368/se122-chemstudio--team03/pull/29)) |
+| [TASK-24](https://trello.com/c/BebJLvnW) | S14 Quản lý chương | `pages/admin-topics.html`, `css/admin-topics.css`, `js/modules/admin-topics.js` | Lọc theo khóa học, thêm/sửa chương, hủy/lưu trữ/khôi phục có xác nhận, kéo thả hoặc bấm `↑ / ↓` đổi thứ tự chương và bài giảng bên trong chương. | Đã gộp `dev` ([PR #30](https://github.com/pduc88368/se122-chemstudio--team03/pull/30)) |
+| [TASK-25](https://trello.com/c/c4sSFqZv) | S15 Bảng điều khiển admin | `pages/admin-dashboard.html`, `css/admin-dashboard.css`, `js/modules/admin-dashboard.js` | Xem 4 thẻ KPI, tỷ lệ vai trò, chuyển biểu đồ **Bài nộp** / **Học liệu**, bảng 5 lượt làm bài gần đây, chỉnh & lưu `settings` (kiểm tra validation điểm đạt `0–10` và thời lượng `5–180`). | Đã gộp `dev` ([PR #32](https://github.com/pduc88368/se122-chemstudio--team03/pull/32)) |
+| [TASK-26](https://trello.com/c/cadTpCs8) | S16–S19 Xác thực & 403 | `pages/login.html`, `register.html`, `forgot-password.html`, `403.html`, `css/auth.css`, `js/modules/auth.js` | Thử 5 chip tài khoản mẫu (`Demo123!`), kiểm tra lưu `localStorage` (`chemstudio-session`), đăng ký trùng email / chờ duyệt, quên mật khẩu, truy cập `403.html?page=admin-users.html&required=admin&role=student`. | Đã gộp `dev` ([PR #33](https://github.com/pduc88368/se122-chemstudio--team03/pull/33)) |
+| [TASK-27](https://trello.com/c/5DpfKpNj) | S20–S23 Dùng chung & 404 | `pages/profile.html`, `settings.html`, `notifications.html`, `404.html`, `css/shared-pages.css`, `js/modules/shared-pages.js` | Sửa hồ sơ (`PATCH /users/:id`), đổi mật khẩu sai/đúng, bật tắt Dark Mode, lọc & đánh dấu đã đọc thông báo (`PATCH /notifications/:id`), kiểm tra trang `404.html` với hình phân tử H₂O. | Đã gộp `dev` ([PR #34](https://github.com/pduc88368/se122-chemstudio--team03/pull/34)) |
+
+Mockup tham khảo: [design/mockups/sv3/README.md](../design/mockups/sv3/README.md) (PR #28).
