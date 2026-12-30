@@ -126,11 +126,7 @@
 }
 
 /* States */
-.ad-state[hidden],
-.ad-content[hidden],
-.ad-inline-empty[hidden],
-.ad-table-wrap[hidden],
-.ad-alert[hidden] {
+.admin-dashboard :is(.ad-state, .ad-content, .ad-inline-empty, .ad-table-wrap, .ad-alert)[hidden] {
   display: none;
 }
 
