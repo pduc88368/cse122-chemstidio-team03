@@ -231,8 +231,8 @@ button.at-kpi[aria-pressed="true"] {
 }
 
 /* States */
-.at-state[hidden] {
-  display: none;
+.admin-topics [hidden] {
+  display: none !important;
 }
 
 .at-panel .loading {

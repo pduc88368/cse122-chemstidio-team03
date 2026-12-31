@@ -105,10 +105,9 @@
 }
 
 /* Alerts & States */
-.sp-state[hidden],
-.sp-alert[hidden],
-.sp-content[hidden] {
-  display: none;
+.shared-page [hidden],
+.err404-page [hidden] {
+  display: none !important;
 }
 
 .sp-content {

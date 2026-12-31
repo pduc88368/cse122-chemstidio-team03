@@ -126,12 +126,8 @@
 }
 
 /* States */
-.ad-state[hidden],
-.ad-content[hidden],
-.ad-inline-empty[hidden],
-.ad-table-wrap[hidden],
-.ad-alert[hidden] {
-  display: none;
+.admin-dashboard [hidden] {
+  display: none !important;
 }
 
 .ad-content {

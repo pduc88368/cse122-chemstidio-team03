@@ -219,8 +219,8 @@
 }
 
 /* States */
-.au-state[hidden] {
-  display: none;
+.admin-users [hidden] {
+  display: none !important;
 }
 
 .au-panel .loading {
